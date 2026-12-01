@@ -37,13 +37,13 @@ placeUnsafe = function(book, slot, choices, missing)
   if entry then ns.ActionSlot.PlaceSpell(slot, entry); placed = placed + 1 else missing[#missing + 1] = name end
 end
 
--- Turns on the bars Lazy uses (Action Bar 2 to 7). Only one way, never both: the game's settings send
--- the whole bar mask at once, and a second, direct call right after would read the old mask (the
--- server hasn't answered yet) and switch bars off again.
+-- Turns on Action Bars 2 to 8; the Edit Mode layout decides which of them show. Only one way, never
+-- both: the game's settings send the whole bar mask at once, and a second, direct call right after
+-- would read the old mask (the server hasn't answered yet) and switch bars off again.
 local function showBars()
   if Settings and Settings.SetValue then
     local ok = true
-    for bar = 2, 7 do
+    for bar = 2, 8 do
       ok = pcall(Settings.SetValue, "PROXY_SHOW_ACTIONBAR_" .. bar, true) and ok
     end
     if ok then return end
@@ -51,8 +51,8 @@ local function showBars()
   if SetActionBarToggles and GetActionBarToggles then
     -- Modern clients: one value per bar 2-8. Classic: bars 2-5, then "always show buttons".
     local toggles = { GetActionBarToggles() }
-    local bars = select("#", GetActionBarToggles()) >= 7 and 6 or 4
-    for i = 1, bars do toggles[i] = true end -- bar 8 (modern) and "always show" (Classic) stay as they are
+    local bars = select("#", GetActionBarToggles()) >= 7 and 7 or 4
+    for i = 1, bars do toggles[i] = true end -- Classic: "always show" stays as it is
     SetActionBarToggles(unpack(toggles))
     if MultiActionBar_Update then MultiActionBar_Update() end
   end
