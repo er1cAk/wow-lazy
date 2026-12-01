@@ -11,7 +11,14 @@ ns.RegisterModule({
     if #unknown > 0 then ns.Log.Print("unknown settings skipped: " .. table.concat(unknown, ", ")) end
   end,
 
+  -- Every setting you changed from the game default (the baseline for CVars.lua).
+  -- Falls back to the settings already in CVars.lua if the client can't list its CVars.
   export = function()
-    ns.Copy.Show("Current settings: paste into Modules/Settings/CVars.lua", ns.CVar.Export(ns.Settings.cvars))
+    local text, count = ns.CVar.ExportChanged(ns.Settings.skip)
+    if text then
+      ns.Copy.Show(count .. " settings differ from the game default: paste into Modules/Settings/CVars.lua", text)
+    else
+      ns.Copy.Show("Current settings: paste into Modules/Settings/CVars.lua", ns.CVar.Export(ns.Settings.cvars))
+    end
   end,
 })

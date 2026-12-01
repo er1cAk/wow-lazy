@@ -26,7 +26,7 @@ Erik's personal plug-and-play UI setup for WoW: Forever. Goal: install on any co
 | `Modules/ActionBars/Races/*.lua` | One file per race (Erik wants each combination reviewable on its own), `ns.ActionBars.RACES.<RACETOKEN> = { V = combat, B = utility }` (Modes bar). Keyed by upper-case `UnitRace` token (Undead = SCOURGE). Unknown token (Skyborne guessed) falls back to trying every race. Names from pre-launch guides. |
 | `Modules/ActionBars/ActionBars.lua` | Module `bars`: `placeClass`, `placeRace`, `placeItems` via Lib helpers. |
 | `Modules/Settings/CVars.lua` | `ns.Settings.cvars`: CVar = value. |
-| `Modules/Settings/Settings.lua` | Module `settings` (order 5): sets known CVars, lists unknown; `export` shows current values. |
+| `Modules/Settings/Settings.lua` | Module `settings` (order 5): sets known CVars, lists unknown; `export` copies every CVar that differs from its default (`C_Console.GetAllCommands` + `GetCVarDefault`), minus `ns.Settings.skip` patterns (graphics, account); falls back to the managed list. |
 | `Modules/EditMode/Layout.lua` | `ns.EditMode = { name, layout }`: Erik pastes his Edit Mode export string here. |
 | `Modules/EditMode/EditMode.lua` | Module `editmode` (order 30): imports the string as an Account layout named `name` (replacing an existing one), saves, activates (index offset by preset count). `export` copies the active custom layout. No-op if `C_EditMode` is missing. |
 | `Modules/RaidFrames/Options.lua` | `ns.RaidFrames = { cvars, clickCasting = {} }`: native raid frame CVars. |

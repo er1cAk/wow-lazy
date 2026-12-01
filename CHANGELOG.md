@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- `/lazy export settings` now copies every setting you changed from the game default (graphics and account values left out), to use as the baseline in `CVars.lua`.
 - New docs for players: `docs/DESIGN.md` (why it's built this way) and `docs/play/` (how to fight, one guide per class: Druid, Warrior, Priest, Paladin, Hunter, Shaman, Mage).
 - Buttons now sit in keyboard order: Fight bar Q W R T · A G · Z X C, Shift/Ctrl bars Q W R T G. Each key keeps its job.
 - Class and race files are written by key, in keyboard rows (`Q = "Shred",  W = "Claw"`), so a file reads like your keyboard. Leave a key out for an empty button.

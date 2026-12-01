@@ -55,7 +55,7 @@ Run `/lazy` once on each character. Run it again whenever you learn new spells.
 | `/lazy bars` | Action bars only (for the current character) |
 | `/lazy export editmode` | Copy your current Edit Mode layout, to paste into the repo |
 | `/lazy export raidframes` | Copy your current raid frame options and click casting |
-| `/lazy export settings` | Copy your current values of the managed options |
+| `/lazy export settings` | Copy every setting you changed from the game default (graphics and account values left out) |
 | `/lazy help` | Lists all parts |
 
 ## The layout
@@ -134,7 +134,7 @@ Dependencies only point one way: Modules use Lib and Core; Lib uses Core; Core u
 - **Change a key:** edit `Modules/Keybinds/Layout.lua`.
 - **Change a race's racials:** edit `Modules/ActionBars/Races/<Race>.lua`.
 - **Change a class's spells:** edit `Modules/ActionBars/Classes/<Class>.lua`. Spells are written by the key you press, in keyboard rows (`Q = "Shred",  W = "Claw"`). Leave a key out to keep it empty. Use `{"Spell A", "Spell B"}` for fallbacks. Run `python3 tools/gen_classes_md.py` afterwards to refresh `docs/CLASSES.md`.
-- **Change game options:** edit `Modules/Settings/CVars.lua`. `/lazy export settings` shows your current values.
+- **Change game options:** edit `Modules/Settings/CVars.lua`. To start from your own setup, type `/lazy export settings` and paste the result in; or send the `SET` lines from `WTF/Config.wtf`.
 - **Save your bar positions:** arrange the UI in Edit Mode and save it as a custom layout, type `/lazy export editmode`, copy the string into `Modules/EditMode/Layout.lua`, commit and release. Every computer gets the same layout on the next `/lazy`.
 - **Click casting:** edit `Modules/RaidFrames/ClickCasting/<Class>.lua`, or set it up in the game's Click Casting window and copy it with `/lazy export raidframes`. There's a file for every class.
 - **Add a new part of the UI:** create `Modules/<Name>/` with a data file and a logic file that calls
