@@ -40,7 +40,7 @@ Shift+3, Shift+4 and Shift+5 are not shown but target party 2–4. Ctrl+1–5 dr
 Every button sits at its key's spot: one small keyboard per layer side by side, Shift on the left, plain in the middle, Ctrl on the right; rows are the keyboard's rows, columns its columns. Movement keys and keys without a button are empty spots, never filled by something else. A strict picture is easier on the mind: you never translate between the bar and your hand. The plain layer, used most, sits in the middle of the screen.
 
 **5. Forms don't change the keys.**
-In Cat, Bear, Battle Stance or rogue Stealth, only the Fight keys change, and every key keeps its job. W is Claw in Cat and Lacerate in Bear: both are "your main button".
+In Cat, Bear, Battle Stance or rogue Stealth, the Fight keys change, and every key keeps its job. W is Claw in Cat and Lacerate in Bear: both are "your main button". Shift and Ctrl stay the same, except where the form can't cast the caster spell: there the key does the same job with the form's own spell (Shift Q, emergency: Healing Touch, Cower in Cat, Frenzied Regeneration in Bear).
 
 **6. Native first.**
 Blizzard's own raid frames, click casting, Edit Mode and bags instead of extra addons. Fewer addons, fewer things to break after a patch.
@@ -63,6 +63,7 @@ Lazy never acts in combat and automates nothing in a fight. It only arranges thi
 - **Bottom-row Fight keys use a small macro.** The game swaps only the main bar for forms, and the main bar holds the top and home rows. Z X C sit on their own bar, so where their spell differs by form, Lazy writes one character macro per key that picks the spell by form.
 - **Displaced game keys move to Ctrl + right hand.** Sit, sheathe, nameplates, reply and the rest are out-of-combat actions, so they go where the right hand reaches them with Ctrl held. Lazy reads what was on each key before it changes anything and reports every move.
 - **Keys Lazy doesn't use stay the game's.** A Tauren's B cast Cultivation, a racial nobody presses, instead of opening the bags. Now keybinds are set after the bars, per character: a key with nothing on it gets the game's own action back, unless that action is a bar button or movement (then it's unbound). Item keys stay bound, since items come and go.
+- **Shift and Ctrl follow the form where they'd be dead.** Caster heals and buffs can't be cast in Cat or Bear, so those keys did nothing there, while Cower, Frenzied Regeneration, Challenging Roar and Track Humanoids had no key at all. A Shift or Ctrl plan can name a form's own spell for a key; Lazy writes one macro for that key, like Z X C.
 - **Movement works with any layer key held.** E S D F are bound with Shift and Ctrl too; otherwise the game's Ctrl+S (mute) would fire while you strafe with the Ctrl bar.
 - **Old number binds are cleared.** The game's 4–0 keys still pressed buttons (Rip showed up on 4). `/lazy` unbinds them.
 - **Forms live on 1 2 3, the stance bar is hidden.** The stance bar orders forms by when you learned them, and classes without forms would get dead keys. 1 2 3 is the same for everyone.

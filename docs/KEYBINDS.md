@@ -29,7 +29,7 @@ Behind it, 7 of the game's 8 bars, each 6 buttons wide (the empty 6th column is 
 | Action Bar 3, 2 rows | Ctrl top + home rows | Ctrl + Q W R T, G (Hearthstone) |
 | Action Bar 5 | Ctrl bottom row | Ctrl + Z X C V: yours |
 
-Z X C sit on the bottom-row bar, which the game doesn't swap for forms. Where a class's Z, X or C spell differs by form, Lazy makes one character macro for that key that picks the spell by form (`Lazy Key X`: `/cast [bonusbar:1] Shifting Power; [bonusbar:3] Enrage; Innervate`). Where it's the same in every form, the spell goes on the button.
+Z X C sit on the bottom-row bar, which the game doesn't swap for forms. Where a class's Z, X or C spell differs by form, Lazy makes one character macro for that key that picks the spell by form (`Lazy Key X`: `/cast [bonusbar:1] Shifting Power; [bonusbar:3] Enrage; Innervate`). Where it's the same in every form, the spell goes on the button. Shift and Ctrl keys a class gives a form's own spell work the same way (`Lazy Key Shift Q`).
 
 ## Same key, same job, every class
 
@@ -52,7 +52,7 @@ Z X C sit on the bottom-row bar, which the game doesn't swap for forms. Where a 
 | **B** (extra) | | character panel | all bags |
 | **E S D F** | move forward, left, back, right | | |
 
-When you change form or stance (Cat, Bear, Battle, Defensive, Berserker, rogue Stealth), only the Fight keys change, and each key keeps its job: W is Claw in Cat Form and Lacerate in Bear Form. Prowl doesn't get its own bar in Forever, so Cat W and R are small macros that cast Ravage and Pounce while you're prowling.
+When you change form or stance (Cat, Bear, Battle, Defensive, Berserker, rogue Stealth), the Fight keys change, and each key keeps its job: W is Claw in Cat Form and Lacerate in Bear Form. Shift and Ctrl stay the same, except a few keys where the form can't cast the caster spell and gets its own: a druid's Shift Q is Healing Touch, Cower in Cat and Frenzied Regeneration in Bear. Prowl doesn't get its own bar in Forever, so Cat W and R are small macros that cast Ravage and Pounce while you're prowling.
 
 Every class, key by key: [CLASSES.md](CLASSES.md). How to fight with it: [play/](play/README.md). Why it's built this way: [DESIGN.md](DESIGN.md).
 

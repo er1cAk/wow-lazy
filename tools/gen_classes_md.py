@@ -21,17 +21,18 @@ def parse_value(s, i):
         while True:
             i = skip(s, i)
             if s[i] == "}": return (d if d else items), i + 1
-            m = re.match(r'(?:(\w+)|\["([^"]+)"\])\s*=\s*', s[i:])
+            m = re.match(r'(?:(\w+)|\["([^"]+)"\]|\[S\.(\w+)\])\s*=\s*', s[i:])
             if m:
-                k = m.group(1) or m.group(2); v, i = parse_value(s, i + m.end()); d[k] = v
+                k = m.group(1) or m.group(2) or m.group(3); v, i = parse_value(s, i + m.end()); d[k] = v
             else:
                 v, i = parse_value(s, i); items.append(v)
     raise ValueError(s[i:i+20])
 
 def class_plans(src):
-    """{ "MAIN": (comment, { key: entry }), "SHIFT": ..., ... } from a class file's source."""
+    """{ "MAIN": (comment, { key: entry }), "SHIFT": ..., ... } from a class file's source.
+    A Shift or Ctrl plan can hold form tables ("FORM3": { key: entry }): that form's own spells."""
     plans = {}
-    for m in re.finditer(r"(?:-- (.*)\n)?  \[S\.(\w+)\] = ", src):
+    for m in re.finditer(r"(?m)(?:^  -- (.*)\n)?^  \[S\.(\w+)\] = ", src):
         plans[m.group(2)] = (m.group(1) or "", parse_value(src, m.end())[0])
     return plans
 
@@ -60,15 +61,16 @@ def render(root):
     "| **Ctrl** | " + jobs(CTRL) + " |",
     "| **Shift** | " + jobs(SHIFT) + " |",
     "| **Fight** (bottom) | " + jobs(FIGHT) + " |\n",
-    "The Fight bar changes with your form or stance; the other three stay the same.\n"]
+    "The Fight bar changes with your form or stance. Shift and Ctrl stay the same, except a key a form gives its own spell (in brackets).\n"]
 
     for path in sorted(glob.glob(os.path.join(root, "Modules/ActionBars/Classes/*.lua"))):
         src = open(path).read()
         out.append(f"## {os.path.basename(path)[:-4]}\n")
         plans = class_plans(src)
         fights = [(k, v) for k, v in plans.items() if k == "MAIN" or k.startswith("FORM")]
+        names = [n.split(" (")[0].replace("Fight, ", "").replace("Fight", "no form") or k for k, (n, _) in fights]
+        form_name = {k: name for (k, _), name in zip(fights, names)}
         if fights:
-            names = [n.split(" (")[0].replace("Fight, ", "").replace("Fight", "no form") or k for k, (n, _) in fights]
             out.append("| Key | Job | " + " | ".join(names) + " |")
             out.append("|---" * (2 + len(fights)) + "|")
             for k, job in FIGHT:
@@ -76,7 +78,16 @@ def render(root):
             out.append("")
         for slot, title, row in (("SHIFT", "Shift +", SHIFT), ("CTRL", "Ctrl +", CTRL)):
             v = plans.get(slot, ("", {}))[1]
-            cells = [f"{k} {'Hearthstone' if slot == 'CTRL' and k == 'G' else show(v.get(k))}" for k, _ in row]
+            cells = []
+            for k, _ in row:
+                cell = f"{k} {'Hearthstone' if slot == 'CTRL' and k == 'G' else show(v.get(k))}"
+                own = {}  # spell -> forms that cast it on this key
+                for form in sorted(f for f in v if f.startswith("FORM")):
+                    if k in v[form]:
+                        own.setdefault(show(v[form][k]), []).append(form_name.get(form, form))
+                if own:
+                    cell += " (" + " · ".join(f"{', '.join(fs)}: {sp}" for sp, fs in own.items()) + ")"
+                cells.append(cell)
             out.append(f"**{title}** " + " · ".join(cells) + "  ")
         m = plans.get("MODES", ("", {}))[1]
         out.append("**Modes** " + " · ".join(f"{k} {show(m.get(k))}" for k in MODES) + " · V/B racials\n")

@@ -4,8 +4,9 @@
 #    Modules/ActionBars/Spells/<Class>.lua (the game's own data, from tools/gen_spells.py).
 # 2. No passive spell sits on a key or a click (it can't be cast, so the key would be dead).
 # 2b. A Fight bar spell can be cast in that bar's form or stance (Maul not on the Cat bar, Overpower not on
-#     the Defensive bar), from the spell data's notIn. Shared bars (Shift, Ctrl, Modes) and clicks work in
-#     every form on purpose; `python3 tools/check.py -v` lists where those can't be cast, as notes.
+#     the Defensive bar), from the spell data's notIn; so can a form's own Shift / Ctrl spell ([S.FORM3] in
+#     the Shift plan). Shared bars (Shift, Ctrl, Modes) and clicks work in every form on purpose;
+#     `python3 tools/check.py -v` lists where those can't be cast, as notes.
 # 3. docs/CLASSES.md matches the class files (rerun tools/gen_classes_md.py if not).
 # 4. wow-lazy.toc lists every Lua file, and every file it lists exists.
 # 5. Every Lua file parses (needs luac5.1 or luac; skipped with a note if neither is installed).
@@ -66,7 +67,14 @@ def check_names(spells):
         for bar, (_, keys) in class_plans(src).items():
             forms = FORM_BARS.get(token, {}).get(bar, ["no form"] if bar == "MAIN" else None)
             for key, entry in keys.items():
-                uses += [(f"{bar} {key}", n, forms) for n in names_in(entry)]
+                if key.startswith("FORM"):  # a form's own Shift / Ctrl spells: must work in that form
+                    if bar not in ("SHIFT", "CTRL") or key not in FORM_BARS.get(token, {}):
+                        errors.append(f"{rel(path)}: {bar} {key}: form tables only go inside SHIFT or CTRL, for a form the class has")
+                        continue
+                    for k, e in entry.items():
+                        uses += [(f"{bar} {key} {k}", n, FORM_BARS[token][key]) for n in names_in(e)]
+                else:
+                    uses += [(f"{bar} {key}", n, forms) for n in names_in(entry)]
         check_uses(path, token, uses, spells)
     for path in sorted(glob.glob(os.path.join(ROOT, "Modules/RaidFrames/ClickCasting/*.lua"))):
         src = open(path, encoding="utf-8").read()

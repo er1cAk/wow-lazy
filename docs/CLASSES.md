@@ -11,7 +11,7 @@ Same key, same job, on every class and in every form. Every button sits at its k
 | **Shift** | Q emergency · W heal / defend 1 · R heal / defend 2 · T crowd control · G dispel |
 | **Fight** (bottom) | Q opener · W builder · R second attack · T finisher · A interrupt / stealth · G execute / taunt · Z pull · X cooldown · C mobility |
 
-The Fight bar changes with your form or stance; the other three stay the same.
+The Fight bar changes with your form or stance. Shift and Ctrl stay the same, except a key a form gives its own spell (in brackets).
 
 ## Druid
 
@@ -27,8 +27,8 @@ The Fight bar changes with your form or stance; the other three stay the same.
 | **X** | cooldown | Innervate | Shifting Power | Shifting Power | Enrage |
 | **C** | mobility | Barkskin | Dash | Dash | Feral Charge |
 
-**Shift +** Q Healing Touch · W Rejuvenation · R Regrowth · T Entangling Roots · G Remove Curse / Abolish Poison / Cure Poison  
-**Ctrl +** Q Aquatic Form · W Mark of the Wild · R Thorns · T Demoralizing Roar · G Hearthstone  
+**Shift +** Q Healing Touch (Cat Form, prowling: Cower · Bear Form: Frenzied Regeneration) · W Rejuvenation · R Regrowth · T Entangling Roots (Bear Form: Challenging Roar) · G Remove Curse / Abolish Poison / Cure Poison  
+**Ctrl +** Q Aquatic Form · W Mark of the Wild · R Thorns (Cat Form, prowling: Track Humanoids) · T — (Bear Form: Demoralizing Roar) · G Hearthstone  
 **Modes** 1 Cat Form · 2 Dire Bear Form / Bear Form · 3 Moonkin Form / Travel Form · V/B racials
 
 ## Hunter
