@@ -17,7 +17,7 @@ Every button sits at its key's spot. One small keyboard per layer, side by side:
  Z X C V your combat items        Q-G Z X C fight · V B racials    Z X C V your everyday items
 ```
 
-Behind it, 7 of the game's 8 bars, each 6 buttons wide (the empty 6th column is the gap between layers):
+Behind it, the game's 8 bars. The grid bars are 6 buttons wide (the empty 6th column is the gap between layers):
 
 | Bar | Layer, rows | Keys |
 |---|---|---|
@@ -28,6 +28,7 @@ Behind it, 7 of the game's 8 bars, each 6 buttons wide (the empty 6th column is 
 | Action Bar 6 | Shift bottom row | Shift + Z X C V: yours |
 | Action Bar 3, 2 rows | Ctrl top + home rows | Ctrl + Q W R T, G (Hearthstone) |
 | Action Bar 5 | Ctrl bottom row | Ctrl + Z X C V: yours |
+| Action Bar 8, 3 rows of 4 | right of the Ctrl grid, outside it | no keys: yours, click only |
 
 Z X C sit on the bottom-row bar, which the game doesn't swap for forms. Where a class's Z, X or C spell differs by form, Lazy makes one character macro for that key that picks the spell by form (`Lazy Key X`: `/cast [bonusbar:1] Shifting Power; [bonusbar:3] Enrage; Innervate`). Where it's the same in every form, the spell goes on the button. Shift and Ctrl keys a class gives a form's own spell work the same way (`Lazy Key Shift Q`).
 
@@ -65,6 +66,7 @@ The keys below are **yours**: Lazy binds them but never fills or empties their b
 | **4 · 5** | plain number row | health potion · mana / rage potion |
 | **Shift + Z X C V** | Shift bottom row | bandage, trinket 1, trinket 2, spare (healthstone, explosive...) |
 | **Ctrl + Z X C V** | Ctrl bottom row | food and drink, well-fed food, elixirs / scrolls, quest item or fishing pole |
+| **click only** (12 buttons) | Action Bar 8, right of the Ctrl grid | anything you'd rather click than press: quest items, fishing pole, spare food, toys |
 
 Spellbook (P), talents (N), quest log (L) and map (M) keep their default keys.
 

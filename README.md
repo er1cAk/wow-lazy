@@ -82,12 +82,14 @@ Lazy: done: 3 ok, 1 warning, 0 failed, 1 skipped.
 The bars are a picture of your keyboard: every button sits at its key's spot, one small keyboard per layer side by side at the bottom of the screen: Shift on the left, plain in the middle, Ctrl on the right. Rows are the keyboard's rows, columns its columns; movement keys and keys without a button are empty spots. Every key has the **same job on every class and in every form**, so a new character or a new form needs no learning.
 
 ```
-      Shift                    plain                    Ctrl
+      Shift                    plain                    Ctrl                     click only
                          [1] [2] [3] [4] [5]
-[Q] [W]  ·  [R] [T]      [Q] [W]  ·  [R] [T]      [Q] [W]  ·  [R] [T]
- ·   ·   ·   ·  [G]      [A]  ·   ·   ·  [G]       ·   ·   ·   ·  [G]
-[Z] [X] [C] [V]  ·       [Z] [X] [C] [V] [B]      [Z] [X] [C] [V]  ·
+[Q] [W]  ·  [R] [T]      [Q] [W]  ·  [R] [T]      [Q] [W]  ·  [R] [T]      [ ] [ ] [ ] [ ]
+ ·   ·   ·   ·  [G]      [A]  ·   ·   ·  [G]       ·   ·   ·   ·  [G]      [ ] [ ] [ ] [ ]
+[Z] [X] [C] [V]  ·       [Z] [X] [C] [V] [B]      [Z] [X] [C] [V]  ·       [ ] [ ] [ ] [ ]
 ```
+
+**Click only:** 12 buttons without keys right of the Ctrl grid (Action Bar 8), yours, for anything you'd rather click: quest items, fishing pole, spare food.
 
 | Key | Plain | **Shift** + | **Ctrl** + |
 |---|---|---|---|
@@ -199,7 +201,7 @@ Gap: native frames show fewer of your own buffs than VuhDo, so a missing Mark of
 ## Limitations
 
 - Must be run **out of combat** (WoW blocks bar and binding changes in combat).
-- `/lazy bars` **empties the bars it manages first** (main bar and its form/stance versions, the bottom row, Shift and Ctrl bars, and keys 1 2 3), so nothing you placed by hand stays behind as a duplicate. Your items (4 5, Shift and Ctrl Z X C V) and bar 8 are never touched; the Edit Mode layout hides bar 8. Set `CLEAR_FIRST = false` in `Modules/ActionBars/Slots.lua` to keep what's there.
+- `/lazy bars` **empties the bars it manages first** (main bar and its form/stance versions, the bottom row, Shift and Ctrl bars, and keys 1 2 3), so nothing you placed by hand stays behind as a duplicate. Your items (4 5, Shift and Ctrl Z X C V) and the click-only buttons on bar 8 are never touched. Set `CLEAR_FIRST = false` in `Modules/ActionBars/Slots.lua` to keep what's there.
 - `/lazy bars` turns on the bars it uses (Action Bar 2, 3 and the right bar).
 - Prowl: Classic clients don't switch to a separate bar while prowling, so Cat Form W and R are small character macros (`Lazy Claw`, `Lazy Rake`) that cast Ravage / Pounce while stealthed. They use 2 of your 18 character macro slots.
 - Action bars and keybinds are saved **per character**, so run `/lazy` on each one (keybinds turn on the game's Character Specific Keybindings). A character that hasn't run it yet uses the binds an older Lazy saved for the whole account.

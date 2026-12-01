@@ -8,6 +8,7 @@
 --   BOTTOM  plain bottom row    Z X C (fight), V B (racials)
 --   SHIFT / CTRL                Q W R T, G for each layer
 --   ITEMS_SHIFT / ITEMS_CTRL    Shift / Ctrl Z X C V: YOUR items, never filled or cleared by Lazy
+--   bar 8 (slots 169-180)       click-only room for YOUR items, no keys, never touched by Lazy
 local _, ns = ...
 
 local SLOT = {
