@@ -1,7 +1,8 @@
-package-as: Lazy
+package-as: wow-lazy
 
 ignore:
   - docs
+  - assets
   - tools
   - CLAUDE.md
   - README.md

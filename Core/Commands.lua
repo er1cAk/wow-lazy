@@ -57,6 +57,15 @@ end
 local loginFrame = CreateFrame("Frame")
 loginFrame:RegisterEvent("PLAYER_LOGIN")
 loginFrame:SetScript("OnEvent", function()
+  -- The addon folder was renamed from "Lazy" to "wow-lazy" (v1.3.0). An old copy left in AddOns
+  -- would load too and run every setup twice.
+  local isLoaded = (C_AddOns and C_AddOns.IsAddOnLoaded) or IsAddOnLoaded
+  for _, old in ipairs({ "Lazy", "LazyBars" }) do
+    if old ~= ns.ADDON and isLoaded and isLoaded(old) then
+      Print("|cffff4444an old copy (" .. old .. ") is still installed.|r Delete Interface/AddOns/" .. old .. " and /reload.")
+    end
+  end
+
   for _, m in ipairs(ns.modules) do
     if m.onLogin then
       local report = run(m, "onLogin")
