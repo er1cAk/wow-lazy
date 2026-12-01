@@ -53,9 +53,9 @@ ns.ActionBars.CLASSES.DRUID = {
   },
   -- Resurrects are on the mouse: Shift+Middle Revive, Ctrl+Middle Rebirth on a party frame
   -- (RaidFrames/ClickCasting/Druid.lua).
-  -- Ctrl: buffs, utility (Cat R: Track Humanoids; Bear T: Demoralizing Roar, a shout like the warrior's)
+  -- Ctrl: buffs, utility (T: Nature's Grasp, Bear T: Demoralizing Roar, a shout like the warrior's; Cat R: Track Humanoids)
   [S.CTRL] = {
-    Q = "Aquatic Form",  W = "Mark of the Wild",  R = "Thorns",
+    Q = "Aquatic Form",  W = "Mark of the Wild",  R = "Thorns",  T = "Nature's Grasp",
     [S.FORM1] = { R = "Track Humanoids" },  -- Cat
     [S.FORM2] = { R = "Track Humanoids" },  -- prowling
     [S.FORM3] = { T = "Demoralizing Roar" },  -- Bear
