@@ -1,5 +1,27 @@
 # Changelog
 
+## [1.3.0](https://github.com/er1cAk/wow-lazy/compare/v1.2.2...v1.3.0) (2026-12-01)
+
+
+### Features
+
+* addon logo ([0ba2a06](https://github.com/er1cAk/wow-lazy/commit/0ba2a06a04dccc32bccbfc0e74537c97b3f4f7c0))
+* addon logo ([962870b](https://github.com/er1cAk/wow-lazy/commit/962870b9dd5c19b7878e2293c2f2fabd0efe7ca7))
+* addon logo ([d642a4b](https://github.com/er1cAk/wow-lazy/commit/d642a4b05aad2981520ff1dddd5647c95d5f2b52))
+* addon logo ([ef9e280](https://github.com/er1cAk/wow-lazy/commit/ef9e280059804592f4c5b46645072d5aa5abea1f))
+* rename the addon to wow-lazy (delete the old Interface/AddOns/Lazy folder after updating) ([0ba2a06](https://github.com/er1cAk/wow-lazy/commit/0ba2a06a04dccc32bccbfc0e74537c97b3f4f7c0))
+* rename the addon to wow-lazy (delete the old Interface/AddOns/Lazy folder after updating) ([962870b](https://github.com/er1cAk/wow-lazy/commit/962870b9dd5c19b7878e2293c2f2fabd0efe7ca7))
+* rename the addon to wow-lazy (delete the old Interface/AddOns/Lazy folder after updating) ([d642a4b](https://github.com/er1cAk/wow-lazy/commit/d642a4b05aad2981520ff1dddd5647c95d5f2b52))
+* rename the addon to wow-lazy (delete the old Interface/AddOns/Lazy folder after updating) ([ef9e280](https://github.com/er1cAk/wow-lazy/commit/ef9e280059804592f4c5b46645072d5aa5abea1f))
+
+
+### Fixes
+
+* **release:** attach release.json so WowUp sees new versions ([0ba2a06](https://github.com/er1cAk/wow-lazy/commit/0ba2a06a04dccc32bccbfc0e74537c97b3f4f7c0))
+* **release:** attach release.json so WowUp sees new versions ([962870b](https://github.com/er1cAk/wow-lazy/commit/962870b9dd5c19b7878e2293c2f2fabd0efe7ca7))
+* **release:** attach release.json so WowUp sees new versions ([d642a4b](https://github.com/er1cAk/wow-lazy/commit/d642a4b05aad2981520ff1dddd5647c95d5f2b52))
+* **release:** attach release.json so WowUp sees new versions ([ef9e280](https://github.com/er1cAk/wow-lazy/commit/ef9e280059804592f4c5b46645072d5aa5abea1f))
+
 ## [1.2.2](https://github.com/er1cAk/wow-lazy/compare/v1.2.1...v1.2.2) (2026-12-01)
 
 
