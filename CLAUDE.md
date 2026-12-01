@@ -24,8 +24,8 @@ Erik's personal plug-and-play UI setup for WoW: Forever. Goal: install on any co
 | `Modules/Settings/Settings.lua` | Module `settings` (order 5): sets known CVars, lists unknown; `export` shows current values. |
 | `Modules/EditMode/Layout.lua` | `ns.EditMode = { name, layout }`: Erik pastes his Edit Mode export string here. |
 | `Modules/EditMode/EditMode.lua` | Module `editmode` (order 30): imports the string as an Account layout named `name` (replacing an existing one), saves, activates (index offset by preset count). `export` copies the active custom layout. No-op if `C_EditMode` is missing. |
-| `docs/KEYBOARD.md` | Portable left-hand layout diagram, Oryx steps (Moonlander/Voyager), other keyboards. Keep in sync with `Modules/Keybinds/Layout.lua`. |
-| `docs/KEYBINDS.md` | In-game bind setup order and a no-addon `/run` fallback. |
+| `docs/KEYBOARD.md` | **Layer 1 (keyboard/Oryx):** which physical key sends which keystroke. Portable diagram, Oryx steps (Moonlander/Voyager). |
+| `docs/KEYBINDS.md` | **Layer 2 (WoW):** what each key, modifier and raid-frame click does; setup order; no-addon `/run` fallback. Keep in sync with `Modules/Keybinds/Layout.lua` and the click-casting files. |
 | `README.md` | User-facing description, structure, usage, limitations, known issues, roadmap. |
 | `CHANGELOG.md` | Version history. |
 | `.pkgmeta`, `.github/workflows/build-addon-release.yml` | Packaging and release. |

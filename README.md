@@ -24,13 +24,7 @@ If the addon list shows LazyBars as out of date, tick **Load out of date AddOns*
 
 ## First-time setup
 
-1. **Keyboard:** set up a gaming layer on your split keyboard (recommended). See [  Settings/                  /lazy settings
-    CVars.lua                game options to set  <- edit
-    Settings.lua             applies them
-  EditMode/                  /lazy editmode
-    Layout.lua               your exported Edit Mode string  <- edit
-    EditMode.lua             imports and activates it
-docs/KEYBOARD.md](docs/KEYBOARD.md) for the layout and the Moonlander / Voyager (Oryx) layer.
+1. **Keyboard:** set up a gaming layer on your split keyboard (recommended). Two layers: [docs/KEYBOARD.md](docs/KEYBOARD.md) is the keyboard (Oryx) layer, which key sends what; [docs/KEYBINDS.md](docs/KEYBINDS.md) is the WoW layer, what each key and click does.
 2. **Game options:** Esc → Options → Keybindings: turn **Character Specific Keybindings** off. Esc → Options → Action Bars: turn on **Action Bar 2** and **Action Bar 3** (do this on each character).
 3. **In game, out of combat:** type `/lazy`.
 
@@ -107,8 +101,14 @@ Modules/
     Classes/Druid.lua …      spells per slot, one file per class  <- edit
     Races/Tauren.lua …       racial actives, one file per race (V, B)  <- edit
     ActionBars.lua           applies the plan for your class
-docs/KEYBOARD.md             keyboard layout + Oryx layer (Moonlander, Voyager)
-docs/KEYBINDS.md             in-game binds, no-addon fallback
+  Settings/                  /lazy settings
+    CVars.lua                game options to set  <- edit
+    Settings.lua             applies them
+  EditMode/                  /lazy editmode
+    Layout.lua               your exported Edit Mode string  <- edit
+    EditMode.lua             imports and activates it
+docs/KEYBOARD.md             layer 1: keyboard / Oryx (Moonlander, Voyager)
+docs/KEYBINDS.md             layer 2: WoW keys + click casting, no-addon fallback
 ```
 
 Dependencies only point one way: Modules use Lib and Core; Lib uses Core; Core uses nothing.
