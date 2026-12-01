@@ -149,7 +149,7 @@ Commit and tag a new version; WowUp updates it on every computer.
 ## Native first
 
 The goal is as few addons as possible. LazyBars sets up Blizzard's own features instead:
-- **Party/raid frames + click casting** instead of VuhDo/HealBot (`/lazy raidframes`). Every class uses the same mouse scheme: Shift+Left quick heal, Shift+Right second heal, Ctrl+Left big heal, Ctrl+Right dispel, Middle second dispel, Alt+Left/Right buffs, Shift+Middle emergency or resurrect. Plain left click still targets.
+- **Party/raid frames + click casting** instead of VuhDo/HealBot (`/lazy raidframes`). Every class uses the same mouse scheme: Shift+Left quick heal, Shift+Right second heal, Ctrl+Left big heal, Ctrl+Right dispel, Middle second dispel, Shift+Ctrl+Left/Right buffs (no Alt needed), Shift+Middle emergency or resurrect. Plain left click still targets.
 - **Combined bags** instead of Bagnon, if Forever's client has the option (`combinedBags` in Settings).
 
 Gap: native frames show fewer of your own buffs than VuhDo, so a missing Mark of the Wild is slightly harder to spot.
