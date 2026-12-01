@@ -1,14 +1,21 @@
--- Modules/ActionBars/Slots.lua: first action slot of each bar (Classic numbering) and fixed items.
+-- Modules/ActionBars/Slots.lua: which action slots each bar uses (Classic numbering) and fixed items.
 -- Loaded first in this module; creates the module's data table.
+--
+-- Four bars, one per keyboard layer, stacked on screen in the same order:
+--   MODES  (top)     1 2 3 V B          forms / stances / auras / aspects / totems / pets, racials
+--   CTRL             Ctrl + W R Q T G   buffs and utility
+--   SHIFT            Shift + W R Q T G  heal, defend, control
+--   FIGHT  (bottom)  W R Q T G X C A Z  the rotation; swaps with form or stance (FORM1-3)
 local _, ns = ...
 
 local SLOT = {
-  MAIN = 1,   -- main bar, no form
-  FORM1 = 73, -- cat form / battle stance / rogue stealth
-  FORM2 = 85, -- druid prowl / defensive stance
-  FORM3 = 97, -- bear form / berserker stance
-  BAR2 = 61,  -- Action Bar 2 (bottom left)
-  BAR3 = 49,  -- Action Bar 3 (bottom right)
+  MAIN = 1,    -- fight bar, no form (caster / no stance)
+  FORM1 = 73,  -- fight bar in cat form / battle stance / rogue stealth
+  FORM2 = 85,  -- fight bar while prowling / defensive stance (only if the client swaps for it)
+  FORM3 = 97,  -- fight bar in bear form / berserker stance
+  SHIFT = 61,  -- Action Bar 2 (bottom left)
+  CTRL = 49,   -- Action Bar 3 (bottom right)
+  MODES = 25,  -- Action Bar 4 (right bar), turned horizontal by the Edit Mode layout
 }
 
 ns.ActionBars = {
@@ -18,12 +25,12 @@ ns.ActionBars = {
   -- (or by an older plan) is left behind as a duplicate. Your other bars are not touched.
   -- Set to false to keep whatever is already on them.
   CLEAR_FIRST = true,
-  MANAGED = { SLOT.MAIN, SLOT.FORM1, SLOT.FORM2, SLOT.FORM3, SLOT.BAR2, SLOT.BAR3 },
+  MANAGED = { SLOT.MAIN, SLOT.FORM1, SLOT.FORM2, SLOT.FORM3, SLOT.SHIFT, SLOT.CTRL, SLOT.MODES },
   BAR_SIZE = 12,
 
   CLASSES = {}, -- filled by Classes/*.lua, keyed by class token (DRUID, WARRIOR, ...)
   RACES = {},   -- filled by Races/*.lua, keyed by upper-case race token (TAUREN, SCOURGE, ...)
   ITEMS = {     -- slot = itemID
-    [SLOT.BAR3] = 6948, -- Hearthstone (Ctrl+G)
+    [SLOT.CTRL + 4] = 6948, -- Hearthstone (Ctrl+G)
   },
 }

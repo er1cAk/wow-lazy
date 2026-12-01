@@ -8,8 +8,9 @@ ns.RegisterModule({
   apply = function()
     local L = ns.Keybinds
     for key, action in pairs(L.movement) do SetBinding(key, action) end
-    for i, key in ipairs(L.main) do SetBinding(key, "ACTIONBUTTON" .. i) end
-    for i, key in ipairs(L.bar2) do SetBinding(key, "MULTIACTIONBAR1BUTTON" .. i) end
+    for _, bar in ipairs(L.bars) do
+      for i, key in ipairs(bar.keys) do SetBinding(key, bar.binding .. i) end
+    end
     for key, action in pairs(L.extra) do SetBinding(key, action) end
     SaveBindings(1) -- account-wide
   end,

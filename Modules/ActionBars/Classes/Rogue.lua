@@ -1,18 +1,22 @@
--- Modules/ActionBars/Classes/Rogue.lua: rogue action bar plan.
--- Each list is in key order: W, R, Q, T, G, X, C, A, Z (Bar 2: 1, 2, 3, Shift W/R/Q/T/G, Ctrl W/R/Q/T).
--- An entry is a spell name or {"First choice", "Fallback"}; the first known spell is used, highest rank.
+-- Modules/ActionBars/Classes/Rogue.lua: rogue action bars. Edit this.
+-- Same job per key on every class (see Keybinds/Layout.lua):
+--   Fight  W builder | R second attack | Q opener | T finisher | G execute/taunt | X cooldown | C mobility | A interrupt/stealth | Z pull
+--   Shift  W heal/defend 1 | R heal/defend 2 | Q emergency | T crowd control | G dispel / cleanse
+--   Ctrl   W buff 1 | R buff 2 | Q mount / travel | T food, water, conjure | G Hearthstone (automatic)
+--   Modes  1 2 3 forms / stances / auras / aspects / totems / pets   (V B = racials, see Races/)
+-- An entry is a spell name, {"First choice", "Fallback"}, or { normal = "Claw", stealth = "Ravage" }
+-- (one key, a different spell while stealthed). false = leave that button empty.
+-- The highest known rank is used; unlearned spells are skipped and listed in chat.
 local _, ns = ...
 local S = ns.ActionBars.SLOT
 
 ns.ActionBars.CLASSES.ROGUE = {
-  -- main bar
-  [S.MAIN] = {
-    "Sinister Strike", "Slice and Dice", "Backstab", "Eviscerate", "Rupture", {"Adrenaline Rush","Blade Flurry","Cold Blood"}, "Sprint", "Stealth", {"Throw","Shoot Bow","Shoot Gun","Shoot Crossbow"} },
-  -- Stealth
-  [S.FORM1] = {
-    "Cheap Shot", "Garrote", "Ambush", "Sap", "Pick Pocket", {"Cold Blood","Adrenaline Rush"}, "Sprint", "Stealth", "Distract" },
-  -- interrupts, defensives, CC
-  [S.BAR2] = {
-    "Kick", "Gouge", "Blind",
-    "Evasion", "Vanish", "Feint", "Kidney Shot", "Sap" },
+  -- Fight
+  [S.MAIN] = { "Sinister Strike", "Slice and Dice", "Backstab", "Eviscerate", "Rupture", { "Adrenaline Rush", "Blade Flurry", "Cold Blood" }, "Sprint", "Kick", { "Shoot Bow", "Shoot Gun", "Shoot Crossbow", "Throw" } },
+  -- Fight, stealthed (openers)
+  [S.FORM1] = { "Cheap Shot", "Garrote", "Ambush", "Sap", "Pick Pocket", { "Cold Blood", "Adrenaline Rush" }, "Sprint", "Stealth", "Distract" },
+  -- Shift: defend, control
+  [S.SHIFT] = { "Evasion", "Feint", "Vanish", { "Kidney Shot", "Gouge" }, "Cloak of Shadows" },
+  -- Modes: stealth and stuns
+  [S.MODES] = { "Stealth", "Blind", "Gouge" },
 }

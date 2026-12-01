@@ -1,6 +1,10 @@
 # Changelog
 
 ## Unreleased
+- **Four semantic bars**, one per keyboard layer, stacked and centered: Modes (1 2 3 forms/stances, V B racials), Ctrl (buffs, mount, food, Hearthstone), Shift (heal, defend, control, dispel), Fight (the rotation, swaps with form). Same key, same job on every class.
+- All nine class plans rewritten to that scheme; racials moved to the Modes bar.
+- Edit Mode layout in the repo: each bar shows exactly its buttons, unused bars hidden.
+- `docs/CLASSES.md`: every class, every key, generated from the class files.
 - Cat Form W/R become Claw/Ravage and Rake/Pounce macros that switch while prowling.
 - `/lazy bars` turns on Action Bar 2 and 3.
 - `/lazy bars` empties the bars it manages before placing spells, so old copies (e.g. a second Prowl or Mark of the Wild) disappear. `CLEAR_FIRST = false` keeps them.

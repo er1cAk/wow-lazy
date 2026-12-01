@@ -1,16 +1,22 @@
--- Modules/ActionBars/Classes/Shaman.lua: shaman action bar plan.
--- Each list is in key order: W, R, Q, T, G, X, C, A, Z (Bar 2: 1, 2, 3, Shift W/R/Q/T/G, Ctrl W/R/Q/T).
--- An entry is a spell name or {"First choice", "Fallback"}; the first known spell is used, highest rank.
+-- Modules/ActionBars/Classes/Shaman.lua: shaman action bars. Edit this.
+-- Same job per key on every class (see Keybinds/Layout.lua):
+--   Fight  W builder | R second attack | Q opener | T finisher | G execute/taunt | X cooldown | C mobility | A interrupt/stealth | Z pull
+--   Shift  W heal/defend 1 | R heal/defend 2 | Q emergency | T crowd control | G dispel / cleanse
+--   Ctrl   W buff 1 | R buff 2 | Q mount / travel | T food, water, conjure | G Hearthstone (automatic)
+--   Modes  1 2 3 forms / stances / auras / aspects / totems / pets   (V B = racials, see Races/)
+-- An entry is a spell name, {"First choice", "Fallback"}, or { normal = "Claw", stealth = "Ravage" }
+-- (one key, a different spell while stealthed). false = leave that button empty.
+-- The highest known rank is used; unlearned spells are skipped and listed in chat.
 local _, ns = ...
 local S = ns.ActionBars.SLOT
 
 ns.ActionBars.CLASSES.SHAMAN = {
-  -- main bar
-  [S.MAIN] = {
-    "Lightning Bolt", "Earth Shock", "Flame Shock", "Stormstrike", "Chain Lightning", {"Elemental Mastery","Shamanistic Rage"}, "Ghost Wolf", "Frost Shock", "Purge" },
-  -- totems, heals, shields, weapon
-  [S.BAR2] = {
-    "Searing Totem", {"Strength of Earth Totem","Stoneskin Totem"}, {"Mana Spring Totem","Healing Stream Totem"},
-    {"Lesser Healing Wave","Healing Wave"}, "Healing Wave", "Chain Heal", "Earthbind Totem", {"Cure Poison","Cure Disease"},
-    {"Water Shield","Lightning Shield"}, {"Windfury Weapon","Flametongue Weapon","Rockbiter Weapon"} },
+  -- Fight
+  [S.MAIN] = { "Lightning Bolt", "Flame Shock", "Stormstrike", "Chain Lightning", "Frost Shock", { "Elemental Mastery", "Shamanistic Rage" }, "Ghost Wolf", "Earth Shock", "Purge" },
+  -- Shift: heal, control
+  [S.SHIFT] = { { "Lesser Healing Wave", "Healing Wave" }, "Chain Heal", "Healing Wave", "Earthbind Totem", { "Cure Poison", "Cure Disease" } },
+  -- Ctrl: shields, weapon, utility
+  [S.CTRL] = { { "Water Shield", "Lightning Shield" }, { "Windfury Weapon", "Flametongue Weapon", "Rockbiter Weapon" }, false, "Water Walking" },
+  -- Modes: totems
+  [S.MODES] = { "Searing Totem", { "Strength of Earth Totem", "Stoneskin Totem" }, { "Mana Spring Totem", "Healing Stream Totem" } },
 }

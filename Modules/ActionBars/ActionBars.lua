@@ -25,16 +25,16 @@ local function place(book, slot, choices, missing)
   if entry then ns.ActionSlot.PlaceSpell(slot, entry) else missing[#missing + 1] = name end
 end
 
--- Turns on the bars LazyBars uses (Action Bar 2 and 3), on modern and Classic clients.
+-- Turns on the bars LazyBars uses (Action Bar 2, 3 and the right bar), on modern and Classic clients.
 local function showBars()
   if Settings and Settings.SetValue then
-    for _, key in ipairs({ "PROXY_SHOW_ACTIONBAR_2", "PROXY_SHOW_ACTIONBAR_3" }) do
+    for _, key in ipairs({ "PROXY_SHOW_ACTIONBAR_2", "PROXY_SHOW_ACTIONBAR_3", "PROXY_SHOW_ACTIONBAR_4" }) do
       pcall(Settings.SetValue, key, true)
     end
   end
   if SetActionBarToggles and GetActionBarToggles then
-    local _, _, right, left, always = GetActionBarToggles()
-    SetActionBarToggles(true, true, right, left, always)
+    local _, _, _, left, always = GetActionBarToggles()
+    SetActionBarToggles(true, true, true, left, always) -- bottom left, bottom right, right
     if MultiActionBar_Update then MultiActionBar_Update() end
   end
 end
@@ -44,7 +44,9 @@ local function placeClass(book, missing)
   local plan = AB.CLASSES[class]
   if not plan then ns.Log.Print("no action bar plan for class " .. tostring(class) .. " yet.") return end
   for start, list in pairs(plan) do
-    for i, choices in ipairs(list) do place(book, start + i - 1, choices, missing) end
+    for i, choices in ipairs(list) do
+      if choices then place(book, start + i - 1, choices, missing) end -- false = empty button
+    end
   end
 end
 

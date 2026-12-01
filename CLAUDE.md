@@ -18,11 +18,11 @@ Erik's personal plug-and-play UI setup for WoW: Forever. Goal: install on any co
 | `Lib/Macro.lua` | `ns.Macro.Ensure(name, body)` (per-character `LB ` macros), `StealthBody`. |
 | `Lib/ActionSlot.lua` | `ns.ActionSlot.PlaceSpell(slot, entry)`, `PlaceMacro`, `PlaceItem(slot, itemID)`, `Clear(slot)`, `ClearRange(first, count)`. |
 | `Lib/Spellbook.lua` | `ns.Spellbook.Scan/FindFirst/Pickup` (entries carry `spellID`; `FindFirst` resolves a name or fallback list) (modern C_SpellBook + Classic fallback). Stateless. |
-| `Modules/Keybinds/Layout.lua` | `ns.Keybinds` data: main/bar2 key lists, ESDF movement, extra binds. |
+| `Modules/Keybinds/Layout.lua` | `ns.Keybinds.bars` (binding prefix + keys per bar), ESDF movement, Shift+1–5 targeting. |
 | `Modules/Keybinds/Keybinds.lua` | Module `binds`: applies the layout, `SaveBindings(1)`. |
 | `Modules/ActionBars/Slots.lua` | Creates `ns.ActionBars` with `SLOT`, `CLEAR_FIRST`/`MANAGED`/`BAR_SIZE` (bars emptied before placing), `CLASSES = {}`, `RACES = {}`, `ITEMS` (Hearthstone). Loads first in the module. |
-| `Modules/ActionBars/Classes/*.lua` | One file per class, `ns.ActionBars.CLASSES.<CLASS> = { [S.MAIN] = {...}, ... }`. |
-| `Modules/ActionBars/Races/*.lua` | One file per race (Erik wants each combination reviewable on its own), `ns.ActionBars.RACES.<RACETOKEN> = { [S.BAR3+1] = combat (V), [S.BAR3+2] = utility (B) }`. Keyed by upper-case `UnitRace` token (Undead = SCOURGE). Unknown token (Skyborne guessed) falls back to trying every race. Names from pre-launch guides. |
+| `Modules/ActionBars/Classes/*.lua` | One file per class: `[S.MAIN]`/`FORM1-3` (Fight), `[S.SHIFT]`, `[S.CTRL]`, `[S.MODES]`; `false` = empty button. |
+| `Modules/ActionBars/Races/*.lua` | One file per race (Erik wants each combination reviewable on its own), `ns.ActionBars.RACES.<RACETOKEN> = { [S.MODES+3] = combat (V), [S.MODES+4] = utility (B) }`. Keyed by upper-case `UnitRace` token (Undead = SCOURGE). Unknown token (Skyborne guessed) falls back to trying every race. Names from pre-launch guides. |
 | `Modules/ActionBars/ActionBars.lua` | Module `bars`: `placeClass`, `placeRace`, `placeItems` via Lib helpers. |
 | `Modules/Settings/CVars.lua` | `ns.Settings.cvars`: CVar = value. |
 | `Modules/Settings/Settings.lua` | Module `settings` (order 5): sets known CVars, lists unknown; `export` shows current values. |
@@ -32,6 +32,7 @@ Erik's personal plug-and-play UI setup for WoW: Forever. Goal: install on any co
 | `Modules/RaidFrames/ClickCasting/*.lua` | One file per class: `{ button, mods, spell }` list, same mouse scheme for every class (see file header). |
 | `Modules/RaidFrames/RaidFrames.lua` | Module `raidframes` (order 40): applies CVars, merges click bindings into the current `C_ClickBindings` profile (keeps plain target/menu). Modifier masks learned by probing `GetStringFromModifiers`. `export` dumps options + spell bindings. |
 | `docs/KEYBOARD.md` | **Layer 1 (keyboard/Oryx):** which physical key sends which keystroke. Portable diagram, Oryx steps (Moonlander/Voyager). |
+| `docs/CLASSES.md` | Every class, every key. **Generated** by `python3 tools/gen_classes_md.py` from the class/race files; rerun after editing them. |
 | `docs/KEYBINDS.md` | **Layer 2 (WoW):** what each key, modifier and raid-frame click does; setup order; no-addon `/run` fallback. Keep in sync with `Modules/Keybinds/Layout.lua` and the click-casting files. |
 | `README.md` | User-facing description, structure, usage, limitations, known issues, roadmap. |
 | `CHANGELOG.md` | Version history. |
@@ -54,7 +55,8 @@ Create `Modules/<Name>/` with a data file and a logic file calling `ns.RegisterM
 
 - Keys bind to action **slots**, never to spells; each slot has the same role on every class (see README table). Keep that contract.
 - A plan entry is a spell name, a list of fallbacks, or `{ normal, stealth }` (stealth-conditional macro, since Forever/Classic has no separate Prowl bar — Erik saw no switch); first known spell wins. Always highest rank (Erik confirmed).
-- Bar slot starts (Classic numbering): main 1, FORM1 73, FORM2 85, FORM3 97, Bar 2 = 61, Bar 3 = 49 (49 Hearthstone, 50 combat racial, 51 utility racial).
+- **Four semantic bars, one per keyboard layer** (Erik's call: Apple-like, minimal, zero learning curve), stacked and centered: Modes (right bar, slots 25+: 1 2 3 forms/stances/auras/aspects/totems/pets, V B racials) / Ctrl (bar 3, slots 49+: buff1, buff2, mount/travel, food/conjure, Hearthstone) / Shift (bar 2, slots 61+: heal/defend 1, 2, emergency, CC, dispel) / Fight (main, 1+ and form bars 73/85/97: W builder, R second, Q opener, T finisher, G execute/taunt, X cooldown, C mobility, A interrupt/stealth, Z pull). Keep every key's job identical across classes and forms. Bars 5–8 hidden, free for later.
+- Forms stay on our Modes bar, not the native stance bar: stance-bar order follows learn order and classes without stances would get dead keys.
 - Never act in combat (`InCombatLockdown` guard). No gameplay automation.
 - Erik wants one canonical copy of files; don't leave duplicate/backup files around.
 - Erik prefers short answers without recaps.
@@ -70,6 +72,6 @@ Create `Modules/<Name>/` with a data file and a logic file calling `ns.RegisterM
 
 - Fix spell names and slot numbers after first in-game test.
 - Verify in game: `C_EditMode` and `C_ClickBindings` exist in Forever; `combinedBags` CVar; preset offset in `SetActiveLayout`; Action Targeting CVar name.
-- Erik will send his Edit Mode export: adjust each action bar to its number of used buttons and turn off Always Show Buttons; he tweaks it into a grid in game, exports the final version, it goes into `Modules/EditMode/Layout.lua`.
+- `Modules/EditMode/Layout.lua` holds Erik's layout, adjusted by decoding the string (format: `5 0 <n>` then 10-token records `system index isDefault point relPoint relTo x y -1 settings`; settings are char pairs, value = byte - 35; action bar settings 0 orientation, 1 rows, 2 icons, 3 size, 4 padding, 5 visible (3 = hidden), 9 always show buttons). Bars stacked by anchors (BOTTOM to TOP). Not yet verified in game.
 - Further modules: macros, chat windows. Check whether Bagnon and the rested XP addon can go native too.
 - Optional in-game editor for class plans (SavedVariables per class).
