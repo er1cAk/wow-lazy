@@ -27,13 +27,14 @@ Erik's personal plug-and-play UI setup for WoW: Forever. Goal: install on any co
 | `Modules/ActionBars/Levels/*.lua` | One file per class: `ns.ActionBars.LEVELS.<CLASS> = { [spell] = level or "talent" }` (Classic levels), used to list not-learned spells one per line, soonest first. Only Druid so far. |
 | `Modules/ActionBars/ActionBars.lua` | Module `bars`: `placeClass`, `placeRace`, `placeItems` via Lib helpers. |
 | `Modules/Settings/CVars.lua` | `ns.Settings.cvars`: CVar = value. |
-| `Modules/Settings/Settings.lua` | Module `settings` (order 5): sets known CVars, lists unknown; `export` copies every CVar that differs from its default (`C_Console.GetAllCommands` + `GetCVarDefault`), minus `ns.Settings.skip` patterns (graphics, account); falls back to the managed list. |
+| `Modules/Settings/Settings.lua` | Module `settings` (order 5): sets known CVars, lists unknown; `export` copies every CVar that differs from its default (`C_Console.GetAllCommands` + `GetCVarDefault`), minus `ns.Settings.skip` patterns (graphics, account); falls back to the managed list. `export all` saves every CVar (value, default, help) to `LazyDB.cvars` (SavedVariables). Listing falls back to global `ConsoleGetAllCommands` (Classic Era 1.15.0 lacked `C_Console`). |
 | `Modules/EditMode/Layout.lua` | `ns.EditMode = { name, layout }`: Erik pastes his Edit Mode export string here. |
 | `Modules/EditMode/EditMode.lua` | Module `editmode` (order 30): imports the string as an Account layout named `name` (replacing an existing one), saves, activates (index offset by preset count). `export` copies the active custom layout. No-op if `C_EditMode` is missing. |
 | `Modules/RaidFrames/Options.lua` | `ns.RaidFrames = { cvars, clickCasting = {} }`: native raid frame CVars. |
 | `Modules/RaidFrames/ClickCasting/*.lua` | One file per class: `{ button, mods, spell }` list, same mouse scheme for every class (see file header). |
 | `Modules/RaidFrames/RaidFrames.lua` | Module `raidframes` (order 40): applies CVars, merges click bindings into the current `C_ClickBindings` profile (keeps plain target/menu). Modifier masks learned by probing `GetStringFromModifiers`. `export` dumps options + spell bindings. |
 | `docs/KEYBOARD.md` | **Layer 1 (keyboard/Oryx):** which physical key sends which keystroke. Portable diagram, Oryx steps (Moonlander/Voyager). |
+| `docs/SETTINGS.md` | Every CVar Lazy sets with the reason, what's left out, how to see all. Keep in sync with `Modules/Settings/CVars.lua`. |
 | `docs/DESIGN.md` | Why Lazy is built this way (rules and decisions), for players. Update when a design decision changes. |
 | `docs/play/*.md` | One play guide per class (before → open → loop → in trouble → after), written by key. Keep in sync with the class files. Erik's audience: lazy players who want to type `/lazy` and play. |
 | `docs/CLASSES.md` | Every class, every key. **Generated** by `python3 tools/gen_classes_md.py` from the class/race files; rerun after editing them. |
