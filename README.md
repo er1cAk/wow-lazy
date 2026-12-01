@@ -24,17 +24,7 @@ If the addon list shows LazyBars as out of date, tick **Load out of date AddOns*
 
 ## First-time setup
 
-1. **Keyboard:** set up a gaming layer on your split keyboard (recommended). See [  Settings/                  /lazy settings
-    CVars.lua                game options to set  <- edit
-    Settings.lua             applies them
-  EditMode/                  /lazy editmode
-    Layout.lua               your exported Edit Mode string  <- edit
-    EditMode.lua             imports and activates it
-  RaidFrames/                /lazy raidframes
-    Options.lua              native raid frame options  <- edit
-    ClickCasting/Druid.lua … click-cast spells per class  <- edit
-    RaidFrames.lua           applies them
-docs/ORYX.md](docs/ORYX.md) for the Moonlander / Oryx layer.
+1. **Keyboard:** set up a gaming layer on your split keyboard (recommended). See [docs/ORYX.md](docs/ORYX.md) for the Moonlander / Oryx layer.
 2. **Game options:** Esc → Options → Keybindings: turn **Character Specific Keybindings** off. Esc → Options → Action Bars: turn on **Action Bar 2** and **Action Bar 3** (do this on each character).
 3. **In game, out of combat:** type `/lazy`.
 
@@ -116,6 +106,16 @@ Modules/
     Classes/Druid.lua …      spells per slot, one file per class  <- edit
     Races/Tauren.lua …       racial actives, one file per race (V, B)  <- edit
     ActionBars.lua           applies the plan for your class
+  Settings/                  /lazy settings
+    CVars.lua                game options to set  <- edit
+    Settings.lua             applies them
+  EditMode/                  /lazy editmode
+    Layout.lua               your exported Edit Mode string  <- edit
+    EditMode.lua             imports and activates it
+  RaidFrames/                /lazy raidframes
+    Options.lua              native raid frame options  <- edit
+    ClickCasting/Druid.lua … click-cast spells per class  <- edit
+    RaidFrames.lua           applies them
 docs/ORYX.md                 Moonlander / Oryx layer (diagram + steps)
 docs/KEYBINDS.md             in-game binds, no-addon fallback
 ```
