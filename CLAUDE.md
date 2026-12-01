@@ -10,8 +10,9 @@ Erik's personal plug-and-play UI setup for WoW: Forever. Goal: install on any co
 |---|---|
 | `LazyBars.toc` | Manifest and **load order** (Core/Init → Lib → Modules → Core/Commands). New files must be listed here. Interface `16001, 11507` is a guess for Forever; verify in game (`/dump select(4, GetBuildInfo())`). |
 | `Core/Init.lua` | Namespace, module registry (`ns.RegisterModule`, `ns.GetModule`), the module contract. No WoW logic. |
-| `Core/Commands.lua` | `/lazy` (all modules by `order`), `/lazy <name>`, `/lazy help`. `pcall` per module. Loaded last. |
+| `Core/Commands.lua` | `/lazy` (all modules by `order`), `/lazy <name>`, `/lazy export <name>`, `/lazy help`. `pcall` per module. Loaded last. |
 | `Lib/Log.lua` | `ns.Log.Print`. |
+| `Lib/Copy.lua` | `ns.Copy.Show(title, text)`: StaticPopup with a selected edit box for copying exports. |
 | `Lib/Spellbook.lua` | `ns.Spellbook.Scan/Pickup` (modern C_SpellBook + Classic fallback). Stateless. |
 | `Modules/Keybinds/Layout.lua` | `ns.Keybinds` data: main/bar2 key lists, ESDF movement, extra binds. |
 | `Modules/Keybinds/Keybinds.lua` | Module `binds`: applies the layout, `SaveBindings(1)`. |
@@ -19,6 +20,10 @@ Erik's personal plug-and-play UI setup for WoW: Forever. Goal: install on any co
 | `Modules/ActionBars/Classes/*.lua` | One file per class, `ns.ActionBars.CLASSES.<CLASS> = { [S.MAIN] = {...}, ... }`. |
 | `Modules/ActionBars/Races/*.lua` | One file per race (Erik wants each combination reviewable on its own), `ns.ActionBars.RACES.<RACETOKEN> = { [S.BAR3+1] = combat (V), [S.BAR3+2] = utility (B) }`. Keyed by upper-case `UnitRace` token (Undead = SCOURGE). Unknown token (Skyborne guessed) falls back to trying every race. Names from pre-launch guides. |
 | `Modules/ActionBars/ActionBars.lua` | Module `bars`: places the class plan + items. |
+| `Modules/Settings/CVars.lua` | `ns.Settings.cvars`: CVar = value. |
+| `Modules/Settings/Settings.lua` | Module `settings` (order 5): sets known CVars, lists unknown; `export` shows current values. |
+| `Modules/EditMode/Layout.lua` | `ns.EditMode = { name, layout }`: Erik pastes his Edit Mode export string here. |
+| `Modules/EditMode/EditMode.lua` | Module `editmode` (order 30): imports the string as an Account layout named `name` (replacing an existing one), saves, activates (index offset by preset count). `export` copies the active custom layout. No-op if `C_EditMode` is missing. |
 | `docs/ORYX.md` | Moonlander/Oryx WoW layer: diagram + steps. Keep in sync with `Modules/Keybinds/Layout.lua`. |
 | `docs/KEYBINDS.md` | In-game bind setup order and a no-addon `/run` fallback. |
 | `README.md` | User-facing description, structure, usage, limitations, known issues, roadmap. |
@@ -49,12 +54,13 @@ Create `Modules/<Name>/` with a data file and a logic file calling `ns.RegisterM
 
 ## Status
 
-- v1.0.0 flat layout on `main`; v1.1.0 feature-based restructure in PR #1 (branch `restructure`). Untested in game; no Lua syntax checker was available.
+- v1.1.0 (feature-based restructure, racials) merged via PR #1. v1.2.0 Settings + EditMode modules on branch `editmode-settings`. Untested in game; no Lua syntax checker was available.
 - Pushing tags from the Claude session was blocked (HTTP 403); Erik pushes tags from his own machine.
 
 ## Open work / ideas
 
 - Fix spell names and slot numbers after first in-game test.
-- `Modules/EditMode/`: store Erik's Edit Mode export string and apply it on every character (`export` captures it). Confirm Forever has Edit Mode and its import API first.
-- `Modules/Settings/`: apply Erik's CVars (e.g. action targeting, sticky targeting).
+- Verify in game: `C_EditMode` exists in Forever; preset offset in `SetActiveLayout`; Action Targeting CVar name.
+- Erik's first real Edit Mode export string goes into `Modules/EditMode/Layout.lua`.
+- Further modules: macros, chat windows, addon profiles (VuhDo, Questie, GatherMate).
 - Optional in-game editor for class plans (SavedVariables per class).
