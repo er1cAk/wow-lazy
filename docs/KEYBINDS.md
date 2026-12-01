@@ -2,27 +2,39 @@
 
 What each keystroke or click does in the game. `/lazy` sets all of it; nothing here depends on which keyboard you have. For where the keys physically sit, see [KEYBOARD.md](KEYBOARD.md) (layer 1).
 
-## Keys
+## Four bars, one per keyboard layer
 
-Every key is bound to an action bar **slot**, and each slot has the same job on every class. Druid examples:
+The bars sit in a centered stack at the bottom of the screen, in the same order as the layers on your keyboard. Each shows exactly its buttons; empty ones are hidden.
 
-| Key | Job | Plain | Hold **Shift** | Hold **Ctrl** |
-|---|---|---|---|---|
-| W | main filler | Claw / Maul | heal 1 (Rejuvenation) | buff 1 (Mark of the Wild) |
-| R | second ability | Rake / Swipe | heal 2 (Regrowth) | buff 2 (Thorns) |
-| Q | third ability / opener | Shred / Demoralizing Roar | big heal (Healing Touch) | mount |
-| T | finisher | Rip / Bash | crowd control (Entangling Roots) | food / water |
-| G | execute / taunt | Ferocious Bite / Growl | dispel (Remove Curse) | Hearthstone |
-| X | cooldown | Tiger's Fury / Enrage | | |
-| C | gap closer / escape | Dash / Feral Charge | | |
-| A | stealth / interrupt | Prowl | | |
-| Z | pull / debuff | Faerie Fire (Feral) | | |
-| V | combat racial | War Stomp | | |
-| B | utility racial | Cultivation | | |
-| 1 2 3 | forms / stances / pets | Cat, Bear, Travel | 1–5: target self, party 1–4 | |
-| E S D F | move forward, left, back, right | | | |
+```
+            ┌──1──┬──2──┬──3──┬──V──┬──B──┐   Modes   forms / stances / auras · racials
+            ├─^W──┼─^R──┼─^Q──┼─^T──┼─^G──┤   Ctrl    buffs · mount · food · Hearthstone
+            ├─⇧W──┼─⇧R──┼─⇧Q──┼─⇧T──┼─⇧G──┤   Shift   heal · defend · control · dispel
+  ┌──W──┬──R──┼──Q──┼──T──┼──G──┼──X──┼──C──┼──A──┬──Z──┐   Fight   swaps with form / stance
+  └─────┴─────┴─────┴─────┴─────┴─────┴─────┴─────┴─────┘
+```
 
-Cat Form, Bear Form, Prowl and warrior stances each have their own main bar, so W–Z change with the form. Bar 2 (Shift/Ctrl layers) and Bar 3 (racials, Hearthstone) stay the same in every form.
+## Same key, same job, every class
+
+| Key | Plain (Fight bar) | Shift + | Ctrl + |
+|---|---|---|---|
+| **W** | builder | heal / defend 1 | buff 1 |
+| **R** | second attack | heal / defend 2 | buff 2 |
+| **Q** | opener | emergency | mount / travel |
+| **T** | finisher | crowd control | food / water / conjure |
+| **G** | execute / taunt | dispel / cleanse | Hearthstone |
+| **X** | cooldown | | |
+| **C** | mobility (gap closer / escape) | | |
+| **A** | interrupt / stealth | | |
+| **Z** | pull | | |
+| **1 2 3** | forms / stances / auras / aspects / totems / pets | target self, party 1–2 | |
+| **V B** | racials (combat, utility) | | |
+| **4 5** | | target party 3–4 | |
+| **E S D F** | move forward, left, back, right | | |
+
+When you change form or stance (Cat, Bear, Battle, Defensive, Berserker, rogue Stealth), only the Fight bar swaps, and each key keeps its job: W is Claw in Cat Form and Maul in Bear Form. Prowl doesn't get its own bar in Forever, so Cat W and R are small macros that cast Ravage and Pounce while you're prowling.
+
+Every class, key by key: [CLASSES.md](CLASSES.md).
 
 ## Mouse: click casting on party/raid frames
 
@@ -46,7 +58,7 @@ No Alt anywhere, so it works on a 4-row board like the Voyager.
 ## Order of setup
 
 1. Flash layer 1 (see [KEYBOARD.md](KEYBOARD.md)).
-2. Game options: Character Specific Keybindings off; Action Bar 2 and 3 on.
+2. Game options: Character Specific Keybindings off. `/lazy` turns the bars on itself.
 3. Type `/lazy` on each character.
 
 ## Manual fallback (no addon)
@@ -56,10 +68,10 @@ If the addon doesn't load, paste these lines into the chat box one at a time. Th
 ```
 /run local b=SetBinding b("E","MOVEFORWARD")b("D","MOVEBACKWARD")b("S","STRAFELEFT")b("F","STRAFERIGHT")
 /run local b=SetBinding b("W","ACTIONBUTTON1")b("R","ACTIONBUTTON2")b("Q","ACTIONBUTTON3")b("T","ACTIONBUTTON4")b("G","ACTIONBUTTON5")b("X","ACTIONBUTTON6")b("C","ACTIONBUTTON7")b("A","ACTIONBUTTON8")b("Z","ACTIONBUTTON9")
-/run local b=SetBinding b("1","MULTIACTIONBAR1BUTTON1")b("2","MULTIACTIONBAR1BUTTON2")b("3","MULTIACTIONBAR1BUTTON3")b("SHIFT-W","MULTIACTIONBAR1BUTTON4")b("SHIFT-R","MULTIACTIONBAR1BUTTON5")
-/run local b=SetBinding b("SHIFT-Q","MULTIACTIONBAR1BUTTON6")b("SHIFT-T","MULTIACTIONBAR1BUTTON7")b("SHIFT-G","MULTIACTIONBAR1BUTTON8")b("CTRL-W","MULTIACTIONBAR1BUTTON9")b("CTRL-R","MULTIACTIONBAR1BUTTON10")
-/run local b=SetBinding b("CTRL-Q","MULTIACTIONBAR1BUTTON11")b("CTRL-T","MULTIACTIONBAR1BUTTON12")b("CTRL-G","MULTIACTIONBAR2BUTTON1")b("SHIFT-1","TARGETSELF")b("SHIFT-2","TARGETPARTYMEMBER1")
-/run local b=SetBinding b("SHIFT-3","TARGETPARTYMEMBER2")b("SHIFT-4","TARGETPARTYMEMBER3")b("SHIFT-5","TARGETPARTYMEMBER4")b("V","MULTIACTIONBAR2BUTTON2")b("B","MULTIACTIONBAR2BUTTON3") SaveBindings(1)
+/run local b,p=SetBinding,"MULTIACTIONBAR1BUTTON" for i,k in ipairs({"W","R","Q","T","G"}) do b("SHIFT-"..k,p..i) end
+/run local b,p=SetBinding,"MULTIACTIONBAR2BUTTON" for i,k in ipairs({"W","R","Q","T","G"}) do b("CTRL-"..k,p..i) end
+/run local b,p=SetBinding,"MULTIACTIONBAR3BUTTON" for i,k in ipairs({"1","2","3","V","B"}) do b(k,p..i) end
+/run local b=SetBinding b("SHIFT-1","TARGETSELF") for i=1,4 do b("SHIFT-"..(i+1),"TARGETPARTYMEMBER"..i) end SaveBindings(1)
 ```
 
 To undo all keybinds: Esc → Options → Keybindings → Reset to Default.

@@ -2,6 +2,7 @@ package-as: LazyBars
 
 ignore:
   - docs
+  - tools
   - CLAUDE.md
   - README.md
   - CHANGELOG.md
