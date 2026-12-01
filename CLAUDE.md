@@ -43,7 +43,7 @@ Erik's personal plug-and-play UI setup for WoW: Forever. Goal: install on any co
 | `CHANGELOG.md` | Version history. |
 | `.pkgmeta` | Packaging (what's left out of the zip). |
 | `.github/workflows/release.yml`, `release-please-config.json`, `.release-please-manifest.json` | release-please: on push to main keeps a release PR (next semver + CHANGELOG from Conventional Commits); merging it tags, creates the release, calls the build. |
-| `.github/workflows/build-addon-release.yml` | Reusable build (also manual): BigWigs packager `-d` for the tag, `gh release upload` of the zip (+ release.json). |
+| `.github/workflows/build-addon-release.yml` | Reusable build (also manual): checks out the tag and BigWigs packager v2 into `.packager`, runs `release.sh -d` with `GITHUB_EVENT_NAME=workflow_call` (on a branch push with a tagged HEAD the packager prints "Found future tag" and builds nothing), attaches the zip with softprops/action-gh-release. |
 | `.github/workflows/pr-title.yml` | PR titles must be Conventional Commits. |
 
 ## Architecture (Erik's call, staff-engineer view: isolation, long-term maintenance)

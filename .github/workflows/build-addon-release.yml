@@ -31,10 +31,18 @@ jobs:
           ref: ${{ inputs.tag }}
           fetch-depth: 0
 
-      - name: Package the addon
-        uses: BigWigsMods/packager@v2
+      - name: Get the packager
+        uses: actions/checkout@v5
         with:
-          args: -d
+          repository: BigWigsMods/packager
+          ref: v2
+          path: .packager # dot folders stay out of the addon zip
+
+      # The packager skips a build when it runs on a push to a branch and the commit already has a tag
+      # ("Found future tag ..., not packaging"): it expects a separate tag-push build. release-please's
+      # tags don't trigger workflows, so this job is that build; tell the packager it isn't a push.
+      - name: Package the addon
+        run: GITHUB_EVENT_NAME=workflow_call .packager/release.sh -d
 
       - name: Show what the packager built
         run: ls -la .release
