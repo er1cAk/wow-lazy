@@ -1,5 +1,20 @@
 # Changelog
 
+## [1.5.0](https://github.com/er1cAk/wow-lazy/compare/v1.4.0...v1.5.0) (2026-12-01)
+
+
+### Features
+
+* **bars:** click-only item room right of the Ctrl grid ([#32](https://github.com/er1cAk/wow-lazy/issues/32)) ([f3c322f](https://github.com/er1cAk/wow-lazy/commit/f3c322f996637d6d82e0978bb3926c55f2f3f82d))
+* **bars:** Shift and Ctrl keys follow the form where a class says so ([#31](https://github.com/er1cAk/wow-lazy/issues/31)) ([14424b1](https://github.com/er1cAk/wow-lazy/commit/14424b10c6930f25db3d39313b2436d67b8938fb))
+* **binds:** keys with nothing on them keep the game's own action ([#30](https://github.com/er1cAk/wow-lazy/issues/30)) ([93c8200](https://github.com/er1cAk/wow-lazy/commit/93c8200ea88a9a0bab521293d5a1579b5b194b7f))
+
+
+### Fixes
+
+* **bars:** plain grid in the middle, Shift left, Ctrl right ([#28](https://github.com/er1cAk/wow-lazy/issues/28)) ([501f039](https://github.com/er1cAk/wow-lazy/commit/501f0394614d412d1a024b5499e470fd95c3efc1))
+* **bars:** stop switching off action bars 6 and 7 ([#29](https://github.com/er1cAk/wow-lazy/issues/29)) ([6e83e99](https://github.com/er1cAk/wow-lazy/commit/6e83e99f21a6a5afbeb72ea4293aae653976712e))
+
 ## [1.4.0](https://github.com/er1cAk/wow-lazy/compare/v1.3.0...v1.4.0) (2026-12-01)
 
 
