@@ -3,6 +3,9 @@
 # 1. Every spell named in a class file or click-casting file exists for that class in
 #    Modules/ActionBars/Spells/<Class>.lua (the game's own data, from tools/gen_spells.py).
 # 2. No passive spell sits on a key or a click (it can't be cast, so the key would be dead).
+# 2b. A Fight bar spell can be cast in that bar's form or stance (Maul not on the Cat bar, Overpower not on
+#     the Defensive bar), from the spell data's notIn. Shared bars (Shift, Ctrl, Modes) and clicks work in
+#     every form on purpose; `python3 tools/check.py -v` lists where those can't be cast, as notes.
 # 3. docs/CLASSES.md matches the class files (rerun tools/gen_classes_md.py if not).
 # 4. wow-lazy.toc lists every Lua file, and every file it lists exists.
 # 5. Every Lua file parses (needs luac5.1 or luac; skipped with a note if neither is installed).
@@ -13,7 +16,16 @@ ROOT = os.path.normpath(os.path.join(TOOLS, ".."))
 sys.path.insert(0, TOOLS)
 from gen_classes_md import class_plans, parse_value, render  # noqa: E402
 
-errors = []
+errors, notes = [], []
+VERBOSE = "-v" in sys.argv
+
+# Which form each Fight bar shows in (the game swaps the main bar: Cat and Stealth to bonus bar 1 = slot 73,
+# Defensive to 85, Bear and Berserker to 97). Every other class only has the main bar, in no form.
+FORM_BARS = {
+    "DRUID": {"MAIN": ["no form"], "FORM1": ["Cat Form"], "FORM2": ["Cat Form"], "FORM3": ["Bear Form", "Dire Bear Form"]},
+    "WARRIOR": {"FORM1": ["Battle Stance"], "FORM2": ["Defensive Stance"], "FORM3": ["Berserker Stance"]},
+    "ROGUE": {"MAIN": ["no form"], "FORM1": ["Stealth"]},
+}
 
 
 def rel(path):
@@ -29,7 +41,9 @@ def spell_data():
         data[token] = {}
         for m in re.finditer(r'^  \["((?:[^"\\]|\\.)*)"\] = \{ (.*) \},$', src, re.M):
             name = m.group(1).replace('\\"', '"').replace("\\\\", "\\")
-            data[token][name] = {"passive": "passive = true" in m.group(2)}
+            blocked = re.search(r"notIn = \{ (.*?) \}", m.group(2))
+            data[token][name] = {"passive": "passive = true" in m.group(2),
+                                 "notIn": re.findall(r'"([^"]+)"', blocked.group(1)) if blocked else []}
     return data
 
 
@@ -50,8 +64,9 @@ def check_names(spells):
         token = re.search(r"CLASSES\.(\w+) = \{", src).group(1)
         uses = []
         for bar, (_, keys) in class_plans(src).items():
+            forms = FORM_BARS.get(token, {}).get(bar, ["no form"] if bar == "MAIN" else None)
             for key, entry in keys.items():
-                uses += [(f"{bar} {key}", n) for n in names_in(entry)]
+                uses += [(f"{bar} {key}", n, forms) for n in names_in(entry)]
         check_uses(path, token, uses, spells)
     for path in sorted(glob.glob(os.path.join(ROOT, "Modules/RaidFrames/ClickCasting/*.lua"))):
         src = open(path, encoding="utf-8").read()
@@ -59,7 +74,7 @@ def check_names(spells):
         uses = []
         for m in re.finditer(r'button = "(\w+)",\s*mods = "([\w-]*)",\s*spell = ', src):
             entry = parse_value(src, m.end())[0]
-            uses += [(f"{m.group(2) or 'plain'} {m.group(1)}", n) for n in names_in(entry)]
+            uses += [(f"{m.group(2) or 'plain'} {m.group(1)}", n, None) for n in names_in(entry)]
         check_uses(path, token, uses, spells)
 
 
@@ -68,11 +83,17 @@ def check_uses(path, token, uses, spells):
     if known is None:
         errors.append(f"{rel(path)}: no Spells file for {token} (run tools/gen_spells.py)")
         return
-    for where, name in uses:
+    for where, name, forms in uses:
         if name not in known:
             errors.append(f"{rel(path)}: {where}: \"{name}\" isn't a {token.lower()} spell in Forever's data")
         elif known[name]["passive"]:
             errors.append(f"{rel(path)}: {where}: \"{name}\" is passive, so the key would do nothing")
+        elif forms is not None:
+            dead = [f for f in forms if f in known[name]["notIn"]]
+            if dead:
+                errors.append(f"{rel(path)}: {where}: \"{name}\" can't be cast in {', '.join(dead)}, where this bar shows")
+        elif known[name]["notIn"]:
+            notes.append(f"{rel(path)}: {where}: \"{name}\" not in {', '.join(known[name]['notIn'])}")
 
 
 def check_classes_md():
@@ -113,5 +134,8 @@ if __name__ == "__main__":
     check_lua_syntax()
     for e in errors:
         print(e)
+    if notes:
+        print("\n".join("note: " + n for n in notes) if VERBOSE else
+              f"note: {len(notes)} spells on shared bars or clicks can't be cast in some form (run with -v to list)")
     print(f"{len(errors)} problem(s)" if errors else "all checks passed")
     sys.exit(1 if errors else 0)

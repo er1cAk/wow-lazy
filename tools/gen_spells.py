@@ -8,6 +8,8 @@
 # https://wago.tools/db2/<Table>/csv?build=<build>&useHotfixes into tools/.cache/<build>/<Table>.<build>.csv.
 # After a new build: rerun, then `python3 tools/check.py` shows which class-file names broke.
 #
+# Forms: SpellShapeshift (forms a spell needs or can't be used in) + SpellShapeshiftForm give notIn, the
+# forms of the class where the spell can't be cast (checked against the form bars by tools/check.py).
 # Talents come from Forever's trait tables (TraitDefinition -> TraitNodeEntry -> TraitNode -> tree ->
 # SkillLineXTraitTree), not the Classic Talent table, whose copy in the client is stale (it still lists
 # Faerie Fire (Feral)). Without the trait tables the files are still written, just without talents.
@@ -16,6 +18,7 @@ from collections import defaultdict
 
 BUILD = "1.60.1.71139"
 TABLES = ["SpellName", "SkillLineAbility", "SkillLine", "SpellLevels", "SpellMisc"]
+SHAPESHIFT_TABLES = ["SpellShapeshift", "SpellShapeshiftForm"]
 TRAIT_TABLES = ["TraitDefinition", "TraitNodeEntry", "TraitNodeXTraitNodeEntry", "TraitNode", "SkillLineXTraitTree"]
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 
@@ -30,6 +33,16 @@ NEVER_LEARNED = "3"          # SkillLineAbility.AcquireMethod: in the data, but 
 SPEC_LINE = 0x400            # SkillLine.Flags bit on the three spec lines of each class
 CATEGORY_CLASS, CATEGORY_WEAPON, CATEGORY_SECONDARY = "7", "6", "9"
 ATTR0_PASSIVE, ATTR0_HIDDEN = 0x40, 0x80  # SpellMisc.Attributes_0; hidden = never shown in the spellbook
+ATTR0_NOT_SHAPESHIFTED = 0x10000          # can't be cast in a real shapeshift (Cat, Bear) unless the form allows it
+ATTR2_ALSO_WITHOUT_FORM = 0x80000         # a spell that names forms can still be cast in no form
+FORM_IS_STANCE, FORM_ONLY_OWN_SPELLS = 0x1, 0x400  # SpellShapeshiftForm.Flags: a stance, not a shapeshift
+# Forms each class fights in (0 = no form). Travel forms are left out: nobody fights in them.
+CLASS_FORMS = {
+    "DRUID": [0, 1, 5, 8, 31],     # Cat, Bear, Dire Bear, Moonkin
+    "WARRIOR": [17, 18, 19],       # Battle, Defensive, Berserker Stance (a warrior is always in one)
+    "ROGUE": [0, 30],              # Stealth
+    "PRIEST": [0, 28],             # Shadowform
+}
 ALL_RACES = {("0", "0"), ("-1", "-1")}
 
 
@@ -97,16 +110,50 @@ def talent_spells(t, lines):
     return out
 
 
+def form_rules(t, attrs, attrs2):
+    """(spell ID, form ID) -> can it be cast there? The game's own rule (shapeshift requirement check),
+    or None without the shapeshift tables. Form spells themselves (Cat Form, Battle Stance) always can."""
+    if t.get("SpellShapeshift") is None or t.get("SpellShapeshiftForm") is None:
+        return None
+    forms = {int(r["ID"]): r for r in t["SpellShapeshiftForm"]}
+    form_names = {r["Name_lang"] for r in forms.values() if r["Name_lang"]}
+    need, never = {}, {}
+    for r in t["SpellShapeshift"]:
+        sid = int(r["SpellID"])
+        need[sid] = (int(r["ShapeshiftMask_0"]) & 0xFFFFFFFF) | (int(r["ShapeshiftMask_1"]) & 0xFFFFFFFF) << 32
+        never[sid] = (int(r["ShapeshiftExclude_0"]) & 0xFFFFFFFF) | (int(r["ShapeshiftExclude_1"]) & 0xFFFFFFFF) << 32
+
+    def cast_in(sid, name, form):
+        if name in form_names:
+            return True
+        bit = 1 << (form - 1) if form else 0
+        if never.get(sid, 0) & bit:
+            return False
+        if need.get(sid, 0) & bit:
+            return True
+        flags = int(forms[form]["Flags"]) if form in forms else 0
+        if form and not flags & FORM_IS_STANCE:  # a real shapeshift
+            if attrs.get(sid, 0) & ATTR0_NOT_SHAPESHIFTED or flags & FORM_ONLY_OWN_SPELLS:
+                return False
+            return not need.get(sid, 0)
+        return not need.get(sid, 0) or bool(attrs2.get(sid, 0) & ATTR2_ALSO_WITHOUT_FORM)
+
+    cast_in.names = {i: r["Name_lang"] for i, r in forms.items()}
+    return cast_in
+
+
 def lua_string(s):
     return '"' + s.replace("\\", "\\\\").replace('"', '\\"') + '"'
 
 
 def generate(build, cache, out_dir):
     t = {name: load(cache, name, build) for name in TABLES}
-    t.update({name: load(cache, name, build, optional=True) for name in TRAIT_TABLES})
+    t.update({name: load(cache, name, build, optional=True) for name in TRAIT_TABLES + SHAPESHIFT_TABLES})
     names = {int(r["ID"]): r["Name_lang"] for r in t["SpellName"]}
     skill_lines = {r["ID"]: r for r in t["SkillLine"]}
     attrs = {int(r["SpellID"]): int(r["Attributes_0"]) for r in t["SpellMisc"] if r["DifficultyID"] == "0"}
+    attrs2 = {int(r["SpellID"]): int(r["Attributes_2"]) for r in t["SpellMisc"] if r["DifficultyID"] == "0"}
+    cast_in = form_rules(t, attrs, attrs2)
     levels = {}  # spell ID -> (level learned, scales up to)
     for r in t["SpellLevels"]:
         if r["DifficultyID"] == "0":
@@ -168,6 +215,11 @@ def generate(build, cache, out_dir):
                 fields.append("talent = true")
             if attrs.get(ids[0], 0) & ATTR0_PASSIVE:
                 fields.append("passive = true")
+            if cast_in and token in CLASS_FORMS:
+                blocked = [f for f in CLASS_FORMS[token] if not cast_in(ids[-1], name, f)]
+                if blocked:
+                    names_ = ", ".join(lua_string(cast_in.names.get(f, "no form") if f else "no form") for f in blocked)
+                    fields.append(f"notIn = {{ {names_} }}")
             if None not in e["races"] and len(e["races"]) == 1:
                 lo, hi = next(iter(e["races"]))
                 fields.append(f"races = {{ {lo}, {hi} }}")
@@ -180,6 +232,7 @@ def generate(build, cache, out_dir):
             "-- Generated by tools/gen_spells.py from the client's tables (wago.tools). Don't edit; rerun the tool after a patch.",
             "-- level: trainer level (none if only a talent or quest gives it). talent: in a talent tree.",
             "-- passive: always on, can't be cast, so never put it on a key.",
+            "-- notIn: forms or stances it can't be cast in (\"no form\" = caster / out of stealth).",
             "-- races: only these races learn it (race masks, low and high 32 bits). ranks: spell IDs, lowest first.",
             "local _, ns = ...",
             "",

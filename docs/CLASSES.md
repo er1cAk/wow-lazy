@@ -169,7 +169,7 @@ The Fight bar changes with your form or stance; the other three stay the same.
 | **G** | execute / taunt | Execute | Taunt | Execute |
 | **Z** | pull | Shoot Bow / Shoot Gun / Shoot Crossbow / Throw | Shoot Bow / Shoot Gun / Shoot Crossbow / Throw | Shoot Bow / Shoot Gun / Shoot Crossbow / Throw |
 | **X** | cooldown | Bloodrage | Bloodrage | Recklessness / Bloodrage |
-| **C** | mobility | Charge | Charge | Intercept |
+| **C** | mobility | — | — | Intercept |
 
 **Shift +** Q Last Stand / Victory Rush · W Shield Block · R Shield Wall · T Intimidating Shout / Hamstring · G Berserker Rage  
 **Ctrl +** Q — · W Battle Shout · R Demoralizing Shout · T Thunder Clap · G Hearthstone  
