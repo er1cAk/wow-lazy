@@ -5,7 +5,7 @@ local _, ns = ...
 local Spellbook = {}
 ns.Spellbook = Spellbook
 
--- Returns name -> entry. Ranks are listed lowest first, so the last one seen is the highest rank.
+-- Returns name -> { index, spellID, modern }. Ranks are listed lowest first, so the last one seen is the highest rank.
 function Spellbook.Scan()
   local book = {}
   if C_SpellBook and C_SpellBook.GetNumSpellBookSkillLines and Enum and Enum.SpellBookSpellBank then
@@ -15,7 +15,10 @@ function Spellbook.Scan()
       if info then
         for i = info.itemIndexOffset + 1, info.itemIndexOffset + info.numSpellBookItems do
           local name = C_SpellBook.GetSpellBookItemName(i, bank)
-          if name then book[name] = { index = i, modern = true } end
+          if name then
+            local info2 = C_SpellBook.GetSpellBookItemInfo and C_SpellBook.GetSpellBookItemInfo(i, bank)
+            book[name] = { index = i, modern = true, spellID = info2 and (info2.spellID or info2.actionID) }
+          end
         end
       end
     end
@@ -24,7 +27,10 @@ function Spellbook.Scan()
       local _, _, offset, num = GetSpellTabInfo(tab)
       for i = offset + 1, offset + num do
         local name = GetSpellBookItemName(i, BOOKTYPE_SPELL or "spell")
-        if name then book[name] = { index = i } end
+        if name then
+          local _, id = GetSpellBookItemInfo(i, BOOKTYPE_SPELL or "spell")
+          book[name] = { index = i, spellID = id }
+        end
       end
     end
   end

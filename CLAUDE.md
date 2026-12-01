@@ -13,7 +13,8 @@ Erik's personal plug-and-play UI setup for WoW: Forever. Goal: install on any co
 | `Core/Commands.lua` | `/lazy` (all modules by `order`), `/lazy <name>`, `/lazy export <name>`, `/lazy help`. `pcall` per module. Loaded last. |
 | `Lib/Log.lua` | `ns.Log.Print`. |
 | `Lib/Copy.lua` | `ns.Copy.Show(title, text)`: StaticPopup with a selected edit box for copying exports. |
-| `Lib/Spellbook.lua` | `ns.Spellbook.Scan/Pickup` (modern C_SpellBook + Classic fallback). Stateless. |
+| `Lib/CVar.lua` | `ns.CVar.Get/Set/ApplyAll/Export`, shared by Settings and RaidFrames. |
+| `Lib/Spellbook.lua` | `ns.Spellbook.Scan/Pickup` (entries carry `spellID`) (modern C_SpellBook + Classic fallback). Stateless. |
 | `Modules/Keybinds/Layout.lua` | `ns.Keybinds` data: main/bar2 key lists, ESDF movement, extra binds. |
 | `Modules/Keybinds/Keybinds.lua` | Module `binds`: applies the layout, `SaveBindings(1)`. |
 | `Modules/ActionBars/Slots.lua` | Creates `ns.ActionBars` with `SLOT`, `CLASSES = {}`, `RACES = {}`, `ITEMS` (Hearthstone). Loads first in the module. |
@@ -24,6 +25,9 @@ Erik's personal plug-and-play UI setup for WoW: Forever. Goal: install on any co
 | `Modules/Settings/Settings.lua` | Module `settings` (order 5): sets known CVars, lists unknown; `export` shows current values. |
 | `Modules/EditMode/Layout.lua` | `ns.EditMode = { name, layout }`: Erik pastes his Edit Mode export string here. |
 | `Modules/EditMode/EditMode.lua` | Module `editmode` (order 30): imports the string as an Account layout named `name` (replacing an existing one), saves, activates (index offset by preset count). `export` copies the active custom layout. No-op if `C_EditMode` is missing. |
+| `Modules/RaidFrames/Options.lua` | `ns.RaidFrames = { cvars, clickCasting = {} }`: native raid frame CVars. |
+| `Modules/RaidFrames/ClickCasting/*.lua` | One file per class: `{ button, mods, spell }` list. Only Druid so far. |
+| `Modules/RaidFrames/RaidFrames.lua` | Module `raidframes` (order 40): applies CVars, merges click bindings into the current `C_ClickBindings` profile (keeps plain target/menu). Modifier masks learned by probing `GetStringFromModifiers`. `export` dumps options + spell bindings. |
 | `docs/ORYX.md` | Moonlander/Oryx WoW layer: diagram + steps. Keep in sync with `Modules/Keybinds/Layout.lua`. |
 | `docs/KEYBINDS.md` | In-game bind setup order and a no-addon `/run` fallback. |
 | `README.md` | User-facing description, structure, usage, limitations, known issues, roadmap. |
@@ -50,17 +54,19 @@ Create `Modules/<Name>/` with a data file and a logic file calling `ns.RegisterM
 - Never act in combat (`InCombatLockdown` guard). No gameplay automation.
 - Erik wants one canonical copy of files; don't leave duplicate/backup files around.
 - Erik prefers short answers without recaps.
+- Native first: Erik wants as few addons as possible and Blizzard features where they exist (VuhDo -> native raid frames + click casting, Bagnon -> combined bags). Current addons: Questie, GatherMate2, an all-in-one addon, a rested XP addon, Bagnon.
 - Prefer one small file per variant (class, race, ...) over one big table, so each can be reviewed alone.
 
 ## Status
 
-- v1.1.0 (feature-based restructure, racials) merged via PR #1. v1.2.0 Settings + EditMode modules on branch `editmode-settings`. Untested in game; no Lua syntax checker was available.
+- v1.1.0 (feature-based restructure, racials) merged via PR #1. v1.2.0 Settings + EditMode on branch `editmode-settings` (PR #2); RaidFrames on `native-raidframes` stacked on it; CI Node 24 fix in PR #3. Untested in game; no Lua syntax checker was available.
 - Pushing tags from the Claude session was blocked (HTTP 403); Erik pushes tags from his own machine.
 
 ## Open work / ideas
 
 - Fix spell names and slot numbers after first in-game test.
-- Verify in game: `C_EditMode` exists in Forever; preset offset in `SetActiveLayout`; Action Targeting CVar name.
-- Erik's first real Edit Mode export string goes into `Modules/EditMode/Layout.lua`.
-- Further modules: macros, chat windows, addon profiles (VuhDo, Questie, GatherMate).
+- Verify in game: `C_EditMode` and `C_ClickBindings` exist in Forever; `combinedBags` CVar; preset offset in `SetActiveLayout`; Action Targeting CVar name.
+- Erik will send his Edit Mode export: adjust each action bar to its number of used buttons and turn off Always Show Buttons; he tweaks it into a grid in game, exports the final version, it goes into `Modules/EditMode/Layout.lua`.
+- Click-casting files for Erik's other classes.
+- Further modules: macros, chat windows. Check whether Bagnon and the rested XP addon can go native too.
 - Optional in-game editor for class plans (SavedVariables per class).

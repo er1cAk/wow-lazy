@@ -14,6 +14,7 @@ Core\Init.lua
 Lib\Log.lua
 Lib\Spellbook.lua
 Lib\Copy.lua
+Lib\CVar.lua
 
 # Module: keybinds
 Modules\Keybinds\Layout.lua
@@ -48,6 +49,11 @@ Modules\Settings\Settings.lua
 # Module: Edit Mode layout
 Modules\EditMode\Layout.lua
 Modules\EditMode\EditMode.lua
+
+# Module: native party/raid frames and click casting
+Modules\RaidFrames\Options.lua
+Modules\RaidFrames\ClickCasting\Druid.lua
+Modules\RaidFrames\RaidFrames.lua
 
 # Core: /lazy command (load last)
 Core\Commands.lua
