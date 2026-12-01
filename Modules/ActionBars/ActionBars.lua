@@ -37,16 +37,16 @@ placeUnsafe = function(book, slot, choices, missing)
   if entry then ns.ActionSlot.PlaceSpell(slot, entry); placed = placed + 1 else missing[#missing + 1] = name end
 end
 
--- Turns on the bars Lazy uses (Action Bar 2, 3 and the right bar), on modern and Classic clients.
+-- Turns on the bars Lazy uses (Action Bar 2 to 6), on modern and Classic clients.
 local function showBars()
   if Settings and Settings.SetValue then
-    for _, key in ipairs({ "PROXY_SHOW_ACTIONBAR_2", "PROXY_SHOW_ACTIONBAR_3", "PROXY_SHOW_ACTIONBAR_4" }) do
+    for _, key in ipairs({ "PROXY_SHOW_ACTIONBAR_2", "PROXY_SHOW_ACTIONBAR_3", "PROXY_SHOW_ACTIONBAR_4", "PROXY_SHOW_ACTIONBAR_5", "PROXY_SHOW_ACTIONBAR_6" }) do
       pcall(Settings.SetValue, key, true)
     end
   end
   if SetActionBarToggles and GetActionBarToggles then
-    local _, _, _, left, always = GetActionBarToggles()
-    SetActionBarToggles(true, true, true, left, always) -- bottom left, bottom right, right
+    local _, _, _, _, always = GetActionBarToggles()
+    SetActionBarToggles(true, true, true, true, always) -- bottom left, bottom right, right, left (items)
     if MultiActionBar_Update then MultiActionBar_Update() end
   end
 end

@@ -14,7 +14,7 @@ ns.RegisterModule({
     for _, key in ipairs(L.clear or {}) do SetBinding(key) end -- no action = unbound
     for key, action in pairs(L.movement) do bind(key, action) end
     for _, bar in ipairs(L.bars) do
-      for i, key in ipairs(bar.keys) do bind(key, bar.binding .. i) end
+      for i, key in pairs(bar.keys) do bind(key, bar.binding .. i) end
     end
     for key, action in pairs(L.extra) do bind(key, action) end
     SaveBindings(1) -- account-wide

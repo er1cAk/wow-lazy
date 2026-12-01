@@ -14,7 +14,7 @@
 | `interactOnLeftClick` | 0 | No accidental NPC or corpse clicks mid-fight |
 | `lockActionBars` | 1 | Spells can't be dragged off the bars by accident |
 | `deselectOnClick` | 0 | Sticky targeting: clicking the ground keeps your target |
-| `SoftTargetInteract` | 3 | Interact key: one key loots, talks to NPCs, picks up quest objects. Needs a key bound to "Interact with Target" (coming with the items bar) |
+| `SoftTargetInteract` | 3 | Interact key: one key loots, talks to NPCs, picks up quest objects. Bound to **Ctrl+A** |
 
 **What you see**
 

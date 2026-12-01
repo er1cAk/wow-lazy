@@ -15,7 +15,7 @@ ns.Settings = {
     lockActionBars = "1",               -- no dragging spells off the bars by accident
     deselectOnClick = "0",              -- sticky targeting: clicking the ground keeps your target
 
-    -- Interact key: one key loots, talks to NPCs, picks up quest objects (needs a key bound to it)
+    -- Interact key (Ctrl+A): one key loots, talks to NPCs, picks up quest objects
     SoftTargetInteract = "3",
 
     -- What you see

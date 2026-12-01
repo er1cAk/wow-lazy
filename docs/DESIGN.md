@@ -32,7 +32,9 @@ Each key has a meaning, not a spell. Learn the meaning once and every character 
 | **1 2 3** | forms, stances, auras, aspects, totems, pets | target self, party 1–2 | |
 | **V B** | racials (combat, utility) | | |
 
-Shift+3, Shift+4 and Shift+5 are not shown but target party 2–4.
+Shift+3, Shift+4 and Shift+5 are not shown but target party 2–4. Ctrl+1–5 drive your pet (attack, follow, stay, two abilities).
+
+**Your own bar.** Potions, food and trinkets change every few levels, so Lazy leaves them to you: two bars either side of the Fight bar whose keys are bound but whose buttons Lazy never touches. Left: combat items, 4 and 5 for potions (fast, plain keys) and Shift+Z X C V (Shift = defend). Right: everyday items, Ctrl+Z X C V (Ctrl = out of combat). Their rows mirror the keyboard, and empty buttons stay hidden. Ctrl+A is the interact key, Ctrl+B bags, Shift+B character.
 
 **4. The screen looks like your hand.**
 Four bars, stacked in the same order as the layers: Modes on top, then Ctrl, Shift, Fight at the bottom. Buttons sit left to right in keyboard order. If you look down, the button under your finger is the one on screen.

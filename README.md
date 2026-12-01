@@ -86,10 +86,12 @@ Four bars, one per keyboard layer, stacked and centered at the bottom of the scr
 | T | finisher | crowd control | food / water / conjure |
 | A · G | interrupt / stealth · execute / taunt | · dispel | · Hearthstone |
 | Z · X · C | pull · cooldown · mobility | | |
-| 1 2 3 · V B | **Modes** bar: forms / stances / auras / aspects / totems / pets · racials | target self, party 1–2 | |
-| 4 5 | | target party 3–4 | |
+| 1 2 3 · V B | **Modes** bar: forms / stances / auras / aspects / totems / pets · racials | target self, party 1–2 | pet attack, follow, stay |
+| 4 5 | potions (your left item bar) | target party 3–4 | pet ability 1–2 |
+| Z X C V | | your combat items (left item bar) | your food, elixirs, everyday items (right item bar) |
+| A · B | | · character | interact · bags |
 
-Movement is **ESDF**. Buttons sit in keyboard order (Fight bar: Q W R T · A G · Z X C), so the bars look like your left hand. Only the Fight bar changes with form or stance (W is Claw in Cat, Maul in Bear). The game's stance bar is hidden, since forms are on 1 2 3. Full per-class list: [docs/CLASSES.md](docs/CLASSES.md).
+The two **item bars** either side of the Fight bar are yours: Lazy binds their keys but never fills or clears them. Combat items (potions, bandage, trinkets) go left, everyday items (food, elixirs, quest items) right; empty buttons stay hidden. Movement is **ESDF**. Buttons sit in keyboard order (Fight bar: Q W R T · A G · Z X C), so the bars look like your left hand. Only the Fight bar changes with form or stance (W is Claw in Cat, Maul in Bear). The game's stance bar is hidden, since forms are on 1 2 3. Full per-class list: [docs/CLASSES.md](docs/CLASSES.md).
 
 ## How it works
 
@@ -181,7 +183,7 @@ Gap: native frames show fewer of your own buffs than VuhDo, so a missing Mark of
 ## Limitations
 
 - Must be run **out of combat** (WoW blocks bar and binding changes in combat).
-- `/lazy bars` **empties the bars it manages first** (Fight bar and its form/stance versions, Shift, Ctrl and Modes bars), so nothing you placed by hand stays behind as a duplicate. Your other bars (bar 5, bars 6–8) are left alone; the Edit Mode layout hides them. Set `CLEAR_FIRST = false` in `Modules/ActionBars/Slots.lua` to keep what's there.
+- `/lazy bars` **empties the bars it manages first** (Fight bar and its form/stance versions, Shift, Ctrl and Modes bars), so nothing you placed by hand stays behind as a duplicate. Your item bars (bars 5 and 6) and bars 7–8 are never touched; the Edit Mode layout hides bars 7–8. Set `CLEAR_FIRST = false` in `Modules/ActionBars/Slots.lua` to keep what's there.
 - `/lazy bars` turns on the bars it uses (Action Bar 2, 3 and the right bar).
 - Prowl: Classic clients don't switch to a separate bar while prowling, so Cat Form W and R are small character macros (`Lazy Claw`, `Lazy Rake`) that cast Ravage / Pounce while stealthed. They use 2 of your 18 character macro slots.
 - Action bar contents are saved **per character**, so run `/lazy` on each one. Keybinds are account-wide.

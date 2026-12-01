@@ -2,7 +2,7 @@
 
 Aspects on **1** Hawk (damage) · **2** Monkey (dodge) · **3** Cheetah (run fast, out of combat only).
 
-Your pet: **Ctrl R** Call Pet, **Ctrl T** Revive Pet, **Shift W** Mend Pet. Lazy has no pet-attack key yet: set the pet to Defensive or click Attack on the pet bar.
+Your pet: **Ctrl R** Call Pet, **Ctrl T** Revive Pet, **Shift W** Mend Pet. Pet bar: **Ctrl 1** attack, **Ctrl 2** follow, **Ctrl 3** stay.
 
 Before you go: **1** Aspect of the Hawk, **Ctrl W** Trueshot Aura if you have it.
 
@@ -10,7 +10,7 @@ Before you go: **1** Aspect of the Hawk, **Ctrl W** Trueshot Aura if you have it
 
 You shoot, the pet tanks.
 
-1. **Open:** **Q** Hunter's Mark, send the pet, wait a moment so it grabs the mob.
+1. **Open:** **Q** Hunter's Mark, **Ctrl 1** sends the pet, wait a moment so it grabs the mob.
 2. **Loop:**
    - **R** Serpent Sting once.
    - **T** Aimed Shot (or Multi-Shot on groups).
