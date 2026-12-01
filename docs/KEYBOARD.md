@@ -1,6 +1,6 @@
 # Keyboard setup
 
-LazyBars only binds keys that **every keyboard has**: the number row 1–5, the three letter rows (Q–T, A–G, Z–B), and Shift, Ctrl, Alt, Space. So the same in-game binds work on:
+LazyBars only binds keys that **every keyboard has**: the number row 1–5, the three letter rows (Q–T, A–G, Z–B), Shift, Ctrl and Space. No Alt key is needed. So the same in-game binds work on:
 
 - a **ZSA Moonlander** or **ZSA Voyager** (configured in Oryx),
 - any other split keyboard with at least 6 columns per side and 2 thumb keys,
@@ -10,32 +10,34 @@ The split-keyboard layer below just puts those keys where the left hand rests. I
 
 ## The layout (left half)
 
-Designed for the smallest common board, the Voyager: 6 columns, 4 rows, 2 thumb keys. A Moonlander's extra keys stay free.
+Designed for the smallest common board, the Voyager: 6 columns, 4 rows, 2 thumb keys. The outer pinky column keeps Erik's everyday keys (Esc, Tab, Backspace, Shift).
 
 ```
  ┌───────┬───────┬───────┬───────┬───────┬───────┐
  │  Esc  │   1   │   2   │   3   │   4   │   5   │
- │       │ form1 │ form2 │ form3 │       │       │
+ │       │ form1 │ form2 │ form3 │       │       │   Shift+1–5 = target self / party
  ├───────┼───────┼───────┼───────┼───────┼───────┤
  │  Tab  │   Q   │   W   │   E   │   R   │   T   │
  │ next  │ abil3 │filler │  fwd  │ abil2 │finish │
  ├───────┼───────┼───────┼───────┼───────┼───────┤
- │ Shift │   A   │   S   │   D   │   F   │   G   │
- │ heals │stealth│ left  │ back  │ right │execute│
+ │ Bksp  │   A   │   S   │   D   │   F   │   G   │
+ │       │stealth│ left  │ back  │ right │execute│
  ├───────┼───────┼───────┼───────┼───────┼───────┤
- │ Ctrl  │   Z   │   X   │   C   │   V   │   B   │
- │ buffs │ pull  │  cd   │escape │racial │racial2│
+ │ Shift │   Z   │   X   │   C   │   V   │   B   │
+ │ heals │ pull  │  cd   │escape │racial │racial2│
  └───────┴───────┴───────┴───────┴───────┴───────┘
+   Moonlander only: extra row under Z  →  Alt (optional, for Alt+click buffs on raid frames)
                                  ┌───────┬───────┐
-                 thumb keys →    │ Space │  Alt  │
-                                 │ jump  │target │
+                 thumb keys →    │ Space │ Ctrl  │
+                                 │ jump  │ buffs │
                                  └───────┴───────┘
                                    ↑ closest to the keys
 ```
 
 - **ESDF** is movement. Abilities sit around it, so the fingers never leave home.
-- **Shift and Ctrl on the outer pinky column**, where they are on a normal keyboard. Hold them with the pinky while the other fingers press abilities: Shift = heals/defensives/CC, Ctrl = buffs/utility.
-- **Thumbs:** Space (jump) on the key closest to the keyboard, Alt next to it (Alt+1–5 targets you and your party). Every split board has at least these two.
+- **Shift** on the outer pinky column, bottom row: hold it with the pinky for heals/defensives/CC, and **Shift+1–5** to target yourself and your party.
+- **Thumbs:** Space (jump) on the key closest to the keyboard, **Ctrl** next to it for buffs/utility. Every split board has at least these two.
+- **No Alt needed on the keyboard.** On a Moonlander, put Alt on the extra row under Z if you want Alt+click buffs on raid frames.
 - **Right half:** normal letters and Enter, for chat.
 
 ## Oryx (Moonlander and Voyager)
@@ -44,16 +46,16 @@ Designed for the smallest common board, the Voyager: 6 columns, 4 rows, 2 thumb 
 2. Add a new layer and name it **WoW**.
 3. On the WoW layer, set the left half exactly as in the diagram.
 4. Use **plain keys only** on this layer. No tap-hold, home-row mods or dual-function keys (for example Z that turns into Ctrl when held): they add input delay and can fire the wrong key in combat.
-5. Thumbs: **Space** on the key closest to the keyboard, **Left Alt** next to it. On a Moonlander, leave the extra thumb keys and the inner column empty or put anything non-essential there.
+5. Thumbs: **Space** on the key closest to the keyboard, **Left Ctrl** next to it. Outer column top to bottom: **Esc, Tab, Backspace, Left Shift**. On a Moonlander, the extra row under Z can hold **Left Alt**; the extra thumb keys and inner column can stay empty.
 6. Add a **Toggle layer: WoW** (TG) key on your normal layer and the same toggle on the WoW layer, to switch between playing and typing. A right-half key works well, since the right hand is free for it between fights.
 7. Compile, download, and flash with ZSA's **Keymapp** app.
-8. Test in a text editor: left keys type plain letters, the outer column gives Shift and Ctrl, the thumbs give Space and Alt.
+8. Test in a text editor: left keys type plain letters, the outer column gives Esc/Tab/Backspace/Shift, the thumbs give Space and Ctrl.
 
 Oryx layouts live in your ZSA account, so every computer flashes the same one. Switching to another board means rebuilding only this one layer; the in-game binds don't change.
 
 ## Other keyboards
 
-- **Normal keyboard:** nothing to do. Shift, Ctrl and Alt are already where the layout expects them.
+- **Normal keyboard:** nothing to do. Shift and Ctrl are already where the layout expects them.
 - **Other split keyboards (QMK, ZMK, Vial…):** make a layer that matches the diagram, with plain keys and no tap-hold.
 
 If you change this layer, keep `Modules/Keybinds/Layout.lua` and the diagram here in sync.

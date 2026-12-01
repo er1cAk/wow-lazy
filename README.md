@@ -2,7 +2,7 @@
 
 My plug-and-play UI setup for World of Warcraft: Forever. Install it on any computer, type `/lazy`, and the UI comes out the same every time. When I change something, I update it here and every computer gets the change through WowUp.
 
-> **Built for split keyboards, works on any keyboard.** The left half does everything: ESDF movement, abilities around it, Shift and Ctrl on the outer pinky column, Space and Alt on the thumbs. The right hand stays on the mouse and only types in chat. Only keys every keyboard has are bound, so it works the same on a ZSA Moonlander, a ZSA Voyager, other split boards, or a normal keyboard.
+> **Built for split keyboards, works on any keyboard.** The left half does everything: ESDF movement, abilities around it, Shift on the outer pinky column, Space and Ctrl on the thumbs, party targeting on Shift+1–5. The right hand stays on the mouse and only types in chat. Only keys every keyboard has are bound, so it works the same on a ZSA Moonlander, a ZSA Voyager, other split boards, or a normal keyboard.
 
 Today it sets up your game options, your Edit Mode layout (bar and frame positions), left-hand keybinds, and fills your action bars for whatever class you are playing.
 
@@ -74,7 +74,7 @@ Movement is **ESDF** (E forward, D back, S/F strafe). Turn with the mouse.
 | Ctrl+G | Hearthstone | |
 | V | Combat racial (every form) | War Stomp |
 | B | Utility racial | Cultivation |
-| Alt+1 … Alt+5 | Target yourself, party members 1–4 | |
+| Shift+1 … Shift+5 | Target yourself, party members 1–4 | |
 
 ## How it works
 
