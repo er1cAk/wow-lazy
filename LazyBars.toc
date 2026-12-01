@@ -1,0 +1,9 @@
+## Interface: 16001, 11507
+## Title: LazyBars
+## Notes: One command sets your keybinds and fills your action bars for any class. Type /lazy
+## Author: Erik
+## Version: @project-version@
+## IconTexture: Interface\Icons\INV_Misc_Book_09
+
+Data.lua
+Core.lua

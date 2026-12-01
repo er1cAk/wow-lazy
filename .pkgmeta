@@ -1,0 +1,8 @@
+package-as: LazyBars
+
+ignore:
+  - docs
+  - CLAUDE.md
+  - README.md
+  - CHANGELOG.md
+  - LICENSE
