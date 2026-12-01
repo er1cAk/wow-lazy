@@ -38,6 +38,11 @@ local function placeRace(book, missing)
   ns.Log.Print("no race file for '" .. tostring(race) .. "'; add one in Modules/ActionBars/Races/.")
 end
 
+local function clearManaged()
+  if not AB.CLEAR_FIRST then return end
+  for _, first in ipairs(AB.MANAGED) do ns.ActionSlot.ClearRange(first, AB.BAR_SIZE) end
+end
+
 local function placeItems()
   for slot, itemID in pairs(AB.ITEMS) do ns.ActionSlot.PlaceItem(slot, itemID) end
 end
@@ -49,6 +54,7 @@ ns.RegisterModule({
   apply = function()
     local book = ns.Spellbook.Scan()
     local missing = {}
+    clearManaged()
     placeClass(book, missing)
     placeRace(book, missing)
     placeItems()

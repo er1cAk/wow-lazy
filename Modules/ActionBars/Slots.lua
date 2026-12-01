@@ -13,6 +13,14 @@ local SLOT = {
 
 ns.ActionBars = {
   SLOT = SLOT,
+
+  -- Bars LazyBars owns. /lazy bars empties them first, so nothing placed by hand
+  -- (or by an older plan) is left behind as a duplicate. Your other bars are not touched.
+  -- Set to false to keep whatever is already on them.
+  CLEAR_FIRST = true,
+  MANAGED = { SLOT.MAIN, SLOT.FORM1, SLOT.FORM2, SLOT.FORM3, SLOT.BAR2, SLOT.BAR3 },
+  BAR_SIZE = 12,
+
   CLASSES = {}, -- filled by Classes/*.lua, keyed by class token (DRUID, WARRIOR, ...)
   RACES = {},   -- filled by Races/*.lua, keyed by upper-case race token (TAUREN, SCOURGE, ...)
   ITEMS = {     -- slot = itemID

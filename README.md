@@ -157,7 +157,7 @@ Gap: native frames show fewer of your own buffs than VuhDo, so a missing Mark of
 ## Limitations
 
 - Must be run **out of combat** (WoW blocks bar and binding changes in combat).
-- It **overwrites** the slots in its plan. Slots and bars it doesn't plan are left alone.
+- `/lazy bars` **empties the bars it manages first** (main bar, form/stance bars, Action Bar 2 and 3), so nothing you placed by hand stays behind as a duplicate. Your other bars (right side, bars 6–8) are left alone. Set `CLEAR_FIRST = false` in `Modules/ActionBars/Slots.lua` to keep what's there.
 - It cannot turn action bars on; do that in Options (or include them in your Edit Mode layout).
 - Action bar contents are saved **per character**, so run `/lazy` on each one. Keybinds are account-wide.
 - It does not set up mounts or food that are items (except the Hearthstone), and does not move or resize bars.

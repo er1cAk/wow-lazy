@@ -1,5 +1,8 @@
 # Changelog
 
+## Unreleased
+- `/lazy bars` empties the bars it manages before placing spells, so old copies (e.g. a second Prowl or Mark of the Wild) disappear. `CLEAR_FIRST = false` keeps them.
+
 ## v1.2.0 — 2026-12-01
 - New module `settings`: sets game options from `Modules/Settings/CVars.lua` (auto loot, sticky targeting, nameplates, camera zoom...). Unknown options are skipped.
 - New module `editmode`: imports your Edit Mode layout from `Modules/EditMode/Layout.lua` and activates it.

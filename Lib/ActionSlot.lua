@@ -11,6 +11,20 @@ function ns.ActionSlot.PlaceSpell(slot, entry)
   ClearCursor()
 end
 
+-- Empties a slot (whatever is on it goes back to nowhere, not to your spellbook or bags).
+function ns.ActionSlot.Clear(slot)
+  if HasAction(slot) then
+    ClearCursor()
+    PickupAction(slot)
+    ClearCursor()
+  end
+end
+
+-- Empties `count` slots starting at `first`.
+function ns.ActionSlot.ClearRange(first, count)
+  for slot = first, first + count - 1 do ns.ActionSlot.Clear(slot) end
+end
+
 -- Returns true if the item was in your bags and got placed.
 function ns.ActionSlot.PlaceItem(slot, itemID)
   ClearCursor()
