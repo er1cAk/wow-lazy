@@ -1,4 +1,7 @@
--- Modules/Keybinds/Keybinds.lua: applies Layout.lua. Saved account-wide.
+-- Modules/Keybinds/Keybinds.lua: applies Layout.lua for this character.
+-- Runs after the bars are filled. A key whose button is empty in every form gets the game's own action
+-- back (no B racial: B opens the bags), so Lazy only takes the keys it uses on this character. That
+-- makes keybinds per character: they're saved as this character's set ("Character Specific Keybindings").
 -- Before changing anything it reads what the game had on each key, so actions Lazy displaces are
 -- moved to their new key (Layout.moved) or listed as freed, never lost silently.
 local _, ns = ...
@@ -16,15 +19,38 @@ local function actionText(action)
   return (ok and text and text ~= "" and text ~= action) and text or action
 end
 
--- Action bar buttons are Lazy's business; their old keys aren't worth listing.
+-- Action bar buttons and bar paging: Lazy's business. Their old keys aren't worth listing, and an empty
+-- key never gets one back (the game's 5 presses main bar button 5, which is your G spell now).
+local BAR_ACTIONS = { "^ACTIONBUTTON", "^MULTIACTIONBAR", "^BONUSACTIONBUTTON", "^SHAPESHIFTBUTTON",
+                      "^ACTIONPAGE", "^NEXTACTIONPAGE", "^PREVIOUSACTIONPAGE", "^EXTRAACTIONBUTTON" }
 local function isBarButton(action)
-  return action:find("^ACTIONBUTTON") or action:find("^MULTIACTIONBAR") or action:find("^BONUSACTIONBUTTON")
+  for _, pattern in ipairs(BAR_ACTIONS) do
+    if action:find(pattern) then return true end
+  end
+  return false
+end
+
+-- Movement: E S D F move you. An empty A or Q doesn't get the game's turn/strafe back.
+local MOVEMENT = { MOVEFORWARD = true, MOVEBACKWARD = true, STRAFELEFT = true, STRAFERIGHT = true,
+                   TURNLEFT = true, TURNRIGHT = true, JUMP = true, TOGGLEAUTORUN = true, MOVEANDSTEER = true,
+                   PITCHUP = true, PITCHDOWN = true, TOGGLERUN = true }
+
+-- The game's default action on each key: load the default set for a moment, read, load yours back.
+-- Nothing is lost: what's loaded back is what's saved, and nothing has changed the bindings yet.
+local function gameDefaults(keys)
+  local out = {}
+  if #keys == 0 or not (LoadBindings and GetCurrentBindingSet and Enum and Enum.BindingSet) then return out end
+  local set = GetCurrentBindingSet()
+  LoadBindings(Enum.BindingSet.Default)
+  for _, key in ipairs(keys) do out[key] = GetBindingAction(key) end
+  LoadBindings(set)
+  return out
 end
 
 ns.RegisterModule({
   name = "binds",
-  order = 10,
-  description = "keybinds (whole account)",
+  order = 25, -- after the bars: an empty button decides what its key does
+  description = "keybinds (this character)",
   apply = function(report)
     local L = ns.Keybinds
 
@@ -40,6 +66,20 @@ ns.RegisterModule({
     local ours = {}
     for _, action in pairs(plan) do ours[action] = true end
 
+    -- Keys with nothing on them in any form on this character (your item keys never count as empty).
+    local empty, emptyKeys = {}, {}
+    for _, bar in ipairs(L.bars) do
+      if not bar.yours then
+        for i, key in pairs(bar.keys) do
+          if not (L.yours or {})[key] and not ns.ActionSlot.BindingHasAction(bar.binding .. i) then
+            empty[key] = true
+            emptyKeys[#emptyKeys + 1] = key
+          end
+        end
+      end
+    end
+    local defaults = gameDefaults(emptyKeys)
+
     -- What the game has on the keys Lazy will change, before changing them.
     local before = {}
     local function look(key)
@@ -50,18 +90,31 @@ ns.RegisterModule({
     for _, key in ipairs(L.clear or {}) do look(key) end
     for _, newKey in pairs(L.moved or {}) do look(newKey) end
 
-    local bound, failed, lines = 0, {}, {}
+    local bound, failed, lines, given, unbound = 0, {}, {}, {}, {}
     local function bind(key, action)
       if SetBinding(key, action) then bound = bound + 1 else failed[#failed + 1] = key end
     end
     for _, key in ipairs(L.clear or {}) do SetBinding(key) end -- no action = unbound
-    for key, action in pairs(plan) do bind(key, action) end
+    for key, action in pairs(plan) do
+      if empty[key] then
+        local default = defaults[key]
+        if default and default ~= "" and not isBarButton(default) and not MOVEMENT[default] then
+          bind(key, default)
+          given[#given + 1] = keyText(key) .. " " .. actionText(default)
+        else
+          SetBinding(key)
+          unbound[#unbound + 1] = keyText(key)
+        end
+      else
+        bind(key, action)
+      end
+    end
 
     -- Displaced game actions: move them to their new key, or say they're free now.
     local movedTo = {}
     for oldKey, newKey in pairs(L.moved or {}) do
       local action = before[oldKey]
-      if action and plan[oldKey] ~= action then
+      if action and GetBindingAction(oldKey) ~= action then
         if SetBinding(newKey, action) then
           movedTo[action] = newKey
           lines[#lines + 1] = string.format("%s %s -> %s", keyText(oldKey), actionText(action), keyText(newKey))
@@ -76,9 +129,13 @@ ns.RegisterModule({
       end
     end
     table.sort(lines)
+    table.sort(given)
+    table.sort(unbound)
+    if #given > 0 then lines[#lines + 1] = "nothing on them here, game's own key again: " .. table.concat(given, ", ") end
+    if #unbound > 0 then lines[#lines + 1] = "nothing on them here, unbound: " .. table.concat(unbound, ", ") end
 
-    SaveBindings(1) -- account-wide
-    report:Done(bound .. " keys bound" .. (#lines > 0 and ("; game keys changed:") or ""), lines)
+    SaveBindings(Enum and Enum.BindingSet and Enum.BindingSet.Character or 2) -- this character's set
+    report:Done(bound .. " keys bound" .. (#lines > 0 and "; changes:" or ""), lines)
     if #failed > 0 then report:Warn("couldn't bind: " .. table.concat(failed, ", ")) end
   end,
 })

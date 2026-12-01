@@ -92,6 +92,8 @@ Lazy's keys sit on the game's left-hand defaults. Anything the game had there mo
 
 Spellbook (P), talents (N), quest log (L), map (M), social (O), guild (J), group finder (I), reputation (U) and the other right-hand panel keys stay where the game put them.
 
+**Keys Lazy doesn't use on a character stay the game's.** Keybinds are set after the bars and saved for each character. A key whose button is empty in every form gets the game's own action back: a Tauren has no B racial, so B opens the bags; a class without a pull spell gets its sheathe key back on Z. Where the game's own action would press a bar button or move you (an empty 3 would press main bar button 3, an empty A would turn left), the key is left unbound instead. Your item keys (4 5, Shift and Ctrl Z X C V) stay bound even while empty. `/lazy` lists every key it gave back or left unbound. Learned a spell for an empty key? Run `/lazy` again.
+
 ## Mouse: click casting on party/raid frames
 
 Hold a modifier and click a teammate's frame: the spell goes straight onto them, no targeting. Same scheme for every class (`/lazy raidframes`):
@@ -115,7 +117,7 @@ No Alt anywhere, so it works on a 4-row board like the Voyager.
 ## Order of setup
 
 1. Flash layer 1 (see [KEYBOARD.md](KEYBOARD.md)).
-2. Game options: Character Specific Keybindings off. `/lazy` turns the bars on itself.
+2. Nothing to set in the game options: `/lazy` turns the bars on and saves keybinds for each character (Character Specific Keybindings turns on by itself).
 3. Type `/lazy` on each character.
 
 ## Manual fallback (no addon)

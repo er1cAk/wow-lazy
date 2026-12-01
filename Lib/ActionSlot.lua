@@ -20,6 +20,26 @@ function ns.ActionSlot.Clear(slot)
   end
 end
 
+-- Action slots a key binding presses: "ACTIONBUTTON7" -> 7 and the same button on the form and stance
+-- bars (79, 91, 103, 115), "MULTIACTIONBAR6BUTTON1" -> 157. Empty for anything that isn't a bar button.
+local MULTIBAR_PAGE = { 6, 5, 3, 4, 13, 14, 15 } -- MULTIACTIONBAR1..7 (bottom left, bottom right, right, left, 6, 7, 8)
+function ns.ActionSlot.ForBinding(action)
+  local n = tonumber(action:match("^ACTIONBUTTON(%d+)$") or "")
+  if n then return { n, 72 + n, 84 + n, 96 + n, 108 + n } end
+  local bar, button = action:match("^MULTIACTIONBAR(%d+)BUTTON(%d+)$")
+  local page = bar and MULTIBAR_PAGE[tonumber(bar)]
+  if page then return { (page - 1) * 12 + tonumber(button) } end
+  return {}
+end
+
+-- Whether any of the slots a binding presses holds something.
+function ns.ActionSlot.BindingHasAction(action)
+  for _, slot in ipairs(ns.ActionSlot.ForBinding(action)) do
+    if HasAction(slot) then return true end
+  end
+  return false
+end
+
 -- Empties `count` slots starting at `first`.
 function ns.ActionSlot.ClearRange(first, count)
   for slot = first, first + count - 1 do ns.ActionSlot.Clear(slot) end

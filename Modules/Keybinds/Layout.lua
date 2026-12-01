@@ -19,9 +19,14 @@ ns.Keybinds = {
     { name = "shift",   binding = "MULTIACTIONBAR1BUTTON", keys = ns.KeyOrder.Keys("mod", "SHIFT-", "MultiBarBottomLeft") },
     { name = "ctrl",    binding = "MULTIACTIONBAR2BUTTON", keys = ns.KeyOrder.Keys("mod", "CTRL-", "MultiBarBottomRight") },
     -- Your item rows: Lazy binds these keys but never fills or clears the buttons.
-    { name = "items-shift", binding = "MULTIACTIONBAR5BUTTON", keys = ns.KeyOrder.Keys("items", "SHIFT-", "MultiBar5") },
-    { name = "items-ctrl",  binding = "MULTIACTIONBAR4BUTTON", keys = ns.KeyOrder.Keys("items", "CTRL-", "MultiBarLeft") },
+    { name = "items-shift", binding = "MULTIACTIONBAR5BUTTON", keys = ns.KeyOrder.Keys("items", "SHIFT-", "MultiBar5"), yours = true },
+    { name = "items-ctrl",  binding = "MULTIACTIONBAR4BUTTON", keys = ns.KeyOrder.Keys("items", "CTRL-", "MultiBarLeft"), yours = true },
   },
+
+  -- A key whose button is empty in every form on this character gets the game's own action back
+  -- (a Tauren has no B racial, so B opens the bags). Your item keys (4 5 and the bars marked yours)
+  -- stay bound even while empty, since you drag items on whenever you have them.
+  yours = { ["4"] = true, ["5"] = true },
 
   -- ESDF movement. WASD keys are reused for abilities. Also bound with Shift and Ctrl held, so you
   -- keep moving while holding a layer key (the game's own Ctrl+S would otherwise mute the sound).
