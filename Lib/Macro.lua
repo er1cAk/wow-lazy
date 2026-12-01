@@ -1,10 +1,10 @@
--- Lib/Macro.lua: create or update per-character macros owned by LazyBars.
+-- Lib/Macro.lua: create or update per-character macros owned by Lazy.
 -- Used where one key should do two things, e.g. a different spell while stealthed.
 local _, ns = ...
 
 ns.Macro = {}
 
-local PREFIX = "LB " -- LazyBars macros start with this, so they're easy to spot and never clash with yours.
+local PREFIX = "Lazy " -- Lazy macros start with this, so they're easy to spot and never clash with yours.
 local ICON = "INV_Misc_QuestionMark" -- with #showtooltip the game shows the spell's own icon
 
 -- Creates the macro, or rewrites it if it exists. Returns its index, or nil if there's no room.

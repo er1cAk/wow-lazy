@@ -8,14 +8,14 @@ Erik's personal plug-and-play UI setup for WoW: Forever. Goal: install on any co
 
 | Path | What it is |
 |---|---|
-| `LazyBars.toc` | Manifest and **load order** (Core/Init → Lib → Modules → Core/Commands). New files must be listed here. Interface `16001, 11507` is a guess for Forever; verify in game (`/dump select(4, GetBuildInfo())`). |
+| `Lazy.toc` | Manifest and **load order** (Core/Init → Lib → Modules → Core/Commands). New files must be listed here. Interface `16001, 11507` is a guess for Forever; verify in game (`/dump select(4, GetBuildInfo())`). |
 | `Core/Init.lua` | Namespace, module registry (`ns.RegisterModule`, `ns.GetModule`), the module contract. No WoW logic. |
 | `Core/Commands.lua` | `/lazy` (all modules by `order`), `/lazy <name>`, `/lazy export <name>`, `/lazy help`. `pcall` per module. Loaded last. |
 | `Lib/Log.lua` | `ns.Log.Print`. |
 | `Lib/Copy.lua` | `ns.Copy.Show(title, text)`: StaticPopup with a selected edit box for copying exports. |
 | `Lib/CVar.lua` | `ns.CVar.Get/Set/ApplyAll/Export`, shared by Settings and RaidFrames. |
 | `Lib/Player.lua` | `ns.Player.Class()`, `ns.Player.Race()` (upper-case tokens). |
-| `Lib/Macro.lua` | `ns.Macro.Ensure(name, body)` (per-character `LB ` macros), `StealthBody`. |
+| `Lib/Macro.lua` | `ns.Macro.Ensure(name, body)` (per-character `Lazy ` macros), `StealthBody`. |
 | `Lib/ActionSlot.lua` | `ns.ActionSlot.PlaceSpell(slot, entry)`, `PlaceMacro`, `PlaceItem(slot, itemID)`, `Clear(slot)`, `ClearRange(first, count)`. |
 | `Lib/Spellbook.lua` | `ns.Spellbook.Scan/FindFirst/Pickup` (entries carry `spellID`; `FindFirst` resolves a name or fallback list) (modern C_SpellBook + Classic fallback). Stateless. |
 | `Modules/Keybinds/Layout.lua` | `ns.Keybinds.bars` (binding prefix + keys per bar), ESDF movement, Shift+1–5 targeting. |

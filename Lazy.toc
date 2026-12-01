@@ -1,5 +1,5 @@
 ## Interface: 16001, 11507
-## Title: LazyBars
+## Title: Lazy
 ## Notes: Plug-and-play UI setup for a split keyboard: one command sets game options, Edit Mode layout, left-hand keybinds and action bars the same way on every computer. Type /lazy
 ## Author: Erik
 ## Version: @project-version@

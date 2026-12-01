@@ -1,4 +1,4 @@
-package-as: LazyBars
+package-as: Lazy
 
 ignore:
   - docs

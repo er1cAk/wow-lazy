@@ -25,7 +25,7 @@ local function place(book, slot, choices, missing)
   if entry then ns.ActionSlot.PlaceSpell(slot, entry) else missing[#missing + 1] = name end
 end
 
--- Turns on the bars LazyBars uses (Action Bar 2, 3 and the right bar), on modern and Classic clients.
+-- Turns on the bars Lazy uses (Action Bar 2, 3 and the right bar), on modern and Classic clients.
 local function showBars()
   if Settings and Settings.SetValue then
     for _, key in ipairs({ "PROXY_SHOW_ACTIONBAR_2", "PROXY_SHOW_ACTIONBAR_3", "PROXY_SHOW_ACTIONBAR_4" }) do

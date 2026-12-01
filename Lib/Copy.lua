@@ -3,7 +3,7 @@ local _, ns = ...
 
 ns.Copy = {}
 
-StaticPopupDialogs["LAZYBARS_COPY"] = {
+StaticPopupDialogs["LAZY_COPY"] = {
   text = "%s",
   button1 = OKAY,
   hasEditBox = true,
@@ -22,5 +22,5 @@ StaticPopupDialogs["LAZYBARS_COPY"] = {
 }
 
 function ns.Copy.Show(title, text)
-  StaticPopup_Show("LAZYBARS_COPY", title .. "\n(Ctrl+C to copy)", nil, text)
+  StaticPopup_Show("LAZY_COPY", title .. "\n(Ctrl+C to copy)", nil, text)
 end
