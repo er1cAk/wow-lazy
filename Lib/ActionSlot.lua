@@ -33,10 +33,14 @@ function ns.ActionSlot.PlaceMacro(slot, macroIndex)
   ClearCursor()
 end
 
+-- The modern client moved PickupItem into C_Item; Classic still has the global.
+local pickupItem = (C_Item and C_Item.PickupItem) or PickupItem
+
 -- Returns true if the item was in your bags and got placed.
 function ns.ActionSlot.PlaceItem(slot, itemID)
   ClearCursor()
-  PickupItem(itemID)
+  if not pickupItem then return false end
+  pickupItem(itemID)
   local placed = CursorHasItem()
   if placed then PlaceAction(slot) end
   ClearCursor()

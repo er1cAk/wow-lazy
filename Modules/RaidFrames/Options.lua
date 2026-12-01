@@ -4,7 +4,7 @@ local _, ns = ...
 
 ns.RaidFrames = {
   cvars = {
-    useCompactPartyFrames = "1",                 -- party uses the raid-style frames
+    -- Party frames as raid-style frames is an Edit Mode setting in Forever (no CVar), so it's in the layout.
     raidFramesDisplayClassColor = "1",           -- class-coloured health bars
     raidFramesDisplayPowerBars = "1",            -- mana/energy bars, to see healers' mana
     raidFramesDisplayAggroHighlight = "1",       -- red border on whoever has aggro

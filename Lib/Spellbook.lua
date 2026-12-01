@@ -28,7 +28,7 @@ function Spellbook.Scan()
       for i = offset + 1, offset + num do
         local name = GetSpellBookItemName(i, BOOKTYPE_SPELL or "spell")
         if name then
-          local _, id = GetSpellBookItemInfo(i, BOOKTYPE_SPELL or "spell")
+          local id = GetSpellBookItemInfo and select(2, GetSpellBookItemInfo(i, BOOKTYPE_SPELL or "spell"))
           book[name] = { index = i, spellID = id }
         end
       end

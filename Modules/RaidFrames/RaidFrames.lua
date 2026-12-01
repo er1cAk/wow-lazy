@@ -31,7 +31,8 @@ end
 
 local function spellName(id)
   if C_Spell and C_Spell.GetSpellName then return C_Spell.GetSpellName(id) end
-  return (GetSpellInfo(id))
+  if GetSpellInfo then return (GetSpellInfo(id)) end
+  return tostring(id)
 end
 
 local function clickCastingAvailable()
