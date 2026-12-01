@@ -23,7 +23,7 @@ Erik's personal plug-and-play UI setup for WoW: Forever. Goal: install on any co
 | `docs/KEYBINDS.md` | In-game bind setup order and a no-addon `/run` fallback. |
 | `README.md` | User-facing description, structure, usage, limitations, known issues, roadmap. |
 | `CHANGELOG.md` | Version history. |
-| `.pkgmeta`, `.github/workflows/release.yml` | Packaging and release. |
+| `.pkgmeta`, `.github/workflows/build-addon-release.yml` | Packaging and release. |
 
 ## Architecture (Erik's call, staff-engineer view: isolation, long-term maintenance)
 
