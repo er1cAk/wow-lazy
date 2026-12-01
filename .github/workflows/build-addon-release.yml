@@ -44,12 +44,31 @@ jobs:
       - name: Package the addon
         run: GITHUB_EVENT_NAME=workflow_call .packager/release.sh -d
 
-      - name: Show what the packager built
-        run: ls -la .release
+      # WowUp picks a release for your game from release.json (flavor "forever" for Forever); without it
+      # the zip name would have to end in -forever.zip. The packager only writes it in its own upload,
+      # which -d skips (that upload would also replace release-please's notes), so write the same file here.
+      - name: Write release.json
+        env:
+          TAG: ${{ inputs.tag }}
+        run: |
+          toc=$(ls .release/*/*.toc | head -1)
+          zip=$(cd .release && ls *.zip | head -1)
+          name=$(basename "$(dirname "$toc")")
+          interfaces=$(grep -m1 '^## Interface:' "$toc" | sed 's/^## Interface://' | tr -d ' \r')
+          jq -nc --arg name "$name" --arg version "$TAG" --arg file "$zip" --arg ifs "$interfaces" '
+            def flavor: if . >= 100000 then "mainline" elif . >= 50000 then "mists" elif . >= 40000 then "cata"
+              elif . >= 30000 then "wrath" elif . >= 20000 then "bcc" elif . >= 16000 then "forever" else "classic" end;
+            { releases: [ { name: $name, version: $version, filename: $file, nolib: false,
+                metadata: [ $ifs | split(",")[] | tonumber | { flavor: flavor, interface: . } ] } ] }' > .release/release.json
 
-      - name: Attach the zip to the release
+      - name: Show what will be attached
+        run: ls -la .release && cat .release/release.json
+
+      - name: Attach the zip and release.json to the release
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ inputs.tag }}
-          files: .release/*.zip
+          files: |
+            .release/*.zip
+            .release/release.json
           fail_on_unmatched_files: true
