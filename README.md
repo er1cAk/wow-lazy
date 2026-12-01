@@ -19,9 +19,8 @@ Every key has the **same job on every class**: W is always your main button, T y
 ## Lazy start
 
 1. Install with WowUp (below).
-2. Esc → Options → Keybindings: turn **Character Specific Keybindings** off.
-3. Out of combat, type `/lazy`. Do it once per character, and again when you learn new spells.
-4. Open your class's [play guide](docs/play/README.md) and go.
+2. Out of combat, type `/lazy`. Do it once per character, and again when you learn new spells.
+3. Open your class's [play guide](docs/play/README.md) and go.
 
 ## Install
 
@@ -42,8 +41,7 @@ If the addon list shows Lazy as out of date, tick **Load out of date AddOns** on
 ## First-time setup
 
 1. **Keyboard:** set up a gaming layer on your split keyboard (recommended). Two layers: [docs/KEYBOARD.md](docs/KEYBOARD.md) is the keyboard (Oryx) layer, which key sends what; [docs/KEYBINDS.md](docs/KEYBINDS.md) is the WoW layer, what each key and click does.
-2. **Game options:** Esc → Options → Keybindings: turn **Character Specific Keybindings** off. The bars Lazy uses are turned on by `/lazy`.
-3. **In game, out of combat:** type `/lazy`.
+2. **In game, out of combat:** type `/lazy`. It turns on the bars it uses and saves keybinds for this character (the game's Character Specific Keybindings turns on by itself).
 
 Run `/lazy` once on each character. Run it again whenever you learn new spells.
 
@@ -55,7 +53,7 @@ Run `/lazy` once on each character. Run it again whenever you learn new spells.
 | `/lazy settings` | Game options (CVars) |
 | `/lazy editmode` | Edit Mode layout |
 | `/lazy raidframes` | Native party/raid frames + click casting |
-| `/lazy binds` | Keybinds only (saved for the whole account) |
+| `/lazy binds` | Keybinds only (saved for this character; keys with nothing on them keep the game's own action) |
 | `/lazy bars` | Action bars only (for the current character) |
 | `/lazy export editmode` | Copy your current Edit Mode layout, to paste into the repo |
 | `/lazy export raidframes` | Copy your current raid frame options and click casting |
@@ -68,11 +66,12 @@ After each run, Lazy prints one line per part, with what it did and what went wr
 
 ```
 Lazy: settings ok - 8 set
-Lazy: binds ok - 31 keys bound
 Lazy: bars warning - 28 spells placed; 3 not learned yet (run /lazy again when you learn them)
     Lacerate - level 25
     Dash - level 26
     Primal Bite - level 40
+Lazy: binds ok - 57 keys bound; changes:
+    nothing on them here, game's own key again: B Open All Bags
 Lazy: editmode skipped - Edit Mode isn't available in this client
 Lazy: raidframes ok - frame options set; 8 click bindings
 Lazy: done: 3 ok, 1 warning, 0 failed, 1 skipped.
@@ -103,7 +102,7 @@ The bars are a picture of your keyboard: every button sits at its key's spot, on
 | Z X C V | | your combat items | your food, elixirs, everyday items |
 | A · B | | · character | interact · bags |
 
-**Your items:** 4 5, Shift Z X C V and Ctrl Z X C V are yours: Lazy binds them but never fills or clears them. Potions on 4 5, combat items (bandage, trinkets) on Shift, everyday items (food, elixirs, quest items) on Ctrl; empty buttons stay hidden. Game keys Lazy took (sit, sheathe, nameplates, reply, item comparison...) move to Ctrl + a right-hand letter; see [docs/KEYBINDS.md](docs/KEYBINDS.md). Movement is **ESDF**, also with Shift or Ctrl held. Only the Fight keys change with form or stance (W is Claw in Cat, Lacerate in Bear): the main bar swaps by itself, and Z X C, which sit on their own bar, get a small macro per key where the spell differs by form. The game's stance bar is hidden, since forms are on 1 2 3. Full per-class list: [docs/CLASSES.md](docs/CLASSES.md).
+**Your items:** 4 5, Shift Z X C V and Ctrl Z X C V are yours: Lazy binds them but never fills or clears them. Potions on 4 5, combat items (bandage, trinkets) on Shift, everyday items (food, elixirs, quest items) on Ctrl; empty buttons stay hidden. Game keys Lazy took (sit, sheathe, nameplates, reply, item comparison...) move to Ctrl + a right-hand letter; see [docs/KEYBINDS.md](docs/KEYBINDS.md). A key with nothing on it on this character keeps the game's own action (a Tauren has no B racial, so B opens the bags). Movement is **ESDF**, also with Shift or Ctrl held. Only the Fight keys change with form or stance (W is Claw in Cat, Lacerate in Bear): the main bar swaps by itself, and Z X C, which sit on their own bar, get a small macro per key where the spell differs by form. The game's stance bar is hidden, since forms are on 1 2 3. Full per-class list: [docs/CLASSES.md](docs/CLASSES.md).
 
 ## How it works
 
@@ -203,7 +202,7 @@ Gap: native frames show fewer of your own buffs than VuhDo, so a missing Mark of
 - `/lazy bars` **empties the bars it manages first** (main bar and its form/stance versions, the bottom row, Shift and Ctrl bars, and keys 1 2 3), so nothing you placed by hand stays behind as a duplicate. Your items (4 5, Shift and Ctrl Z X C V) and bar 8 are never touched; the Edit Mode layout hides bar 8. Set `CLEAR_FIRST = false` in `Modules/ActionBars/Slots.lua` to keep what's there.
 - `/lazy bars` turns on the bars it uses (Action Bar 2, 3 and the right bar).
 - Prowl: Classic clients don't switch to a separate bar while prowling, so Cat Form W and R are small character macros (`Lazy Claw`, `Lazy Rake`) that cast Ravage / Pounce while stealthed. They use 2 of your 18 character macro slots.
-- Action bar contents are saved **per character**, so run `/lazy` on each one. Keybinds are account-wide.
+- Action bars and keybinds are saved **per character**, so run `/lazy` on each one (keybinds turn on the game's Character Specific Keybindings). A character that hasn't run it yet uses the binds an older Lazy saved for the whole account.
 - It does not set up mounts or food that are items (except the Hearthstone), and does not move or resize bars.
 - It does not automate anything in combat; it only sets things up.
 

@@ -185,6 +185,6 @@ The Fight bar changes with your form or stance; the other three stay the same.
 | NightElf | Elune's Light | Shadowmeld |
 | Orc | Blood Fury | Shatter Curse |
 | Skyborne | Walk on Air | Read Leyline / Skysight |
-| Tauren | War Stomp | Cultivation |
+| Tauren | War Stomp | — |
 | Troll | Berserking | Rapid Regeneration |
 | Undead | Will of the Forsaken | Cannibalize |
