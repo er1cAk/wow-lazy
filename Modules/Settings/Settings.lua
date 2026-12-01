@@ -6,9 +6,12 @@ ns.RegisterModule({
   order = 5,
   description = "game options (CVars)",
 
-  apply = function()
+  apply = function(report)
+    local total = 0
+    for _ in pairs(ns.Settings.cvars) do total = total + 1 end
     local unknown = ns.CVar.ApplyAll(ns.Settings.cvars)
-    if #unknown > 0 then ns.Log.Print("unknown settings skipped: " .. table.concat(unknown, ", ")) end
+    report:Done((total - #unknown) .. " set")
+    if #unknown > 0 then report:Warn("unknown in this client, skipped: " .. table.concat(unknown, ", ")) end
   end,
 
   -- Every setting you changed from the game default (the baseline for CVars.lua).

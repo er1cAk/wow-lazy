@@ -5,9 +5,10 @@
 --     name        = "bars",                 -- used as /lazy <name>
 --     order       = 20,                     -- lower runs first in plain /lazy
 --     description = "action bars (this character)",
---     apply       = function() ... end,     -- sets that part of the UI up
---     export      = function() ... end,     -- optional: capture the current UI as config
---     onLogin     = function() ... end,     -- optional: runs on every login / reload (things the game resets)
+--     apply       = function(report) ... end, -- sets that part of the UI up; tells `report` how it went
+--     export      = function(report) ... end, -- optional: capture the current UI as config
+--     onLogin     = function(report) ... end, -- optional: runs on every login / reload (things the game resets)
+--   report:Done / Warn / Skip / Fail(text), see Lib/Log.lua. A Lua error counts as Fail.
 --   })
 --
 -- Dependency direction: Modules -> Lib -> Core. Never the other way.
