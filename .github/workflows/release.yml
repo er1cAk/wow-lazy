@@ -1,0 +1,37 @@
+# Release automation. Commits follow Conventional Commits (feat:, fix:, docs:, ...; see README).
+#
+# On every push to main, release-please keeps one "chore(main): release x.y.z" pull request up to date:
+# the next semantic version (fix -> patch, feat -> minor, "!" / BREAKING CHANGE -> major) and the
+# CHANGELOG.md entry. Merging that pull request is publishing: it tags the version, creates the
+# GitHub release with the changelog, and builds and attaches the addon zip that WowUp installs.
+name: Release
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  release-please:
+    name: Prepare or publish the release
+    runs-on: ubuntu-latest
+    outputs:
+      release_created: ${{ steps.release.outputs.release_created }}
+      tag_name: ${{ steps.release.outputs.tag_name }}
+    steps:
+      - id: release
+        uses: googleapis/release-please-action@v4
+        with:
+          config-file: release-please-config.json
+          manifest-file: .release-please-manifest.json
+
+  package:
+    name: Build the addon
+    needs: release-please
+    if: needs.release-please.outputs.release_created == 'true'
+    uses: ./.github/workflows/build-addon-release.yml
+    with:
+      tag: ${{ needs.release-please.outputs.tag_name }}

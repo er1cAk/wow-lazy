@@ -206,7 +206,18 @@ Gap: native frames show fewer of your own buffs than VuhDo, so a missing Mark of
 
 ## Releasing (for the maintainer)
 
-Push a version tag (`git tag v1.0.1 && git push --tags`). The GitHub Action in `.github/workflows/build-addon-release.yml` runs the BigWigs packager, builds the zip and creates the GitHub release that WowUp picks up.
+Releases are automatic. You only publish.
+
+1. **Write commits (or squash-merged pull request titles) as [Conventional Commits](https://www.conventionalcommits.org):**
+   - `feat: ...` new feature → minor version (1.2.0 → 1.3.0)
+   - `fix: ...` bug fix → patch version (1.2.0 → 1.2.1)
+   - `feat!: ...` or a `BREAKING CHANGE:` footer → major version (1.2.0 → 2.0.0)
+   - `docs:`, `refactor:`, `ci:`, `chore:`, `test:` → no release on their own (`docs` still shows in the changelog)
+   - Optional scope: `feat(bars): ...`, `fix(settings): ...`
+2. **On every push to `main`**, the Release action keeps one pull request called `chore(main): release x.y.z` up to date, with the next version and its `CHANGELOG.md` entry.
+3. **To publish, merge that pull request.** The action tags `vx.y.z`, creates the GitHub release with the changelog, builds the addon zip and attaches it. WowUp picks it up.
+
+Pull request titles are checked against the same format. Squash merging keeps one clean commit per pull request. To rebuild the zip of an existing tag, run **Build addon release** by hand from the Actions tab.
 
 ## License
 
