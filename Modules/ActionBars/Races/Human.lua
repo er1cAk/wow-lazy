@@ -2,9 +2,8 @@
 -- V = combat racial, B = utility racial (Modes bar, works in every form and stance).
 -- Names from pre-launch guides; fix here if they differ in game.
 local _, ns = ...
-local S = ns.ActionBars.SLOT
 
 ns.ActionBars.RACES.HUMAN = {
-  [S.MODES + 3] = "Will to Survive", -- V: combat
-  [S.MODES + 4] = "Perception", -- B: utility
+  V = "Will to Survive", -- V: combat
+  B = "Perception", -- B: utility
 }

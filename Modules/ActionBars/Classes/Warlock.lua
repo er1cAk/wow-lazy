@@ -1,22 +1,34 @@
 -- Modules/ActionBars/Classes/Warlock.lua: warlock action bars. Edit this.
--- Same job per key on every class (see Keybinds/Layout.lua):
---   Fight  W builder | R second attack | Q opener | T finisher | G execute/taunt | X cooldown | C mobility | A interrupt/stealth | Z pull
---   Shift  W heal/defend 1 | R heal/defend 2 | Q emergency | T crowd control | G dispel / cleanse
---   Ctrl   W buff 1 | R buff 2 | Q mount / travel | T food, water, conjure | G Hearthstone (automatic)
---   Modes  1 2 3 forms / stances / auras / aspects / totems / pets   (V B = racials, see Races/)
--- An entry is a spell name, {"First choice", "Fallback"}, or { normal = "Claw", stealth = "Ravage" }
--- (one key, a different spell while stealthed). false = leave that button empty.
+-- Written the way the keys sit on the keyboard. Every class gives each key the same job:
+--   Fight   Q opener   W builder   R second attack   T finisher
+--           A interrupt / stealth   G execute / taunt
+--           Z pull     X cooldown  C mobility
+--   Shift + Q emergency   W heal/defend 1   R heal/defend 2   T crowd control   G dispel
+--   Ctrl  + Q mount/travel   W buff 1   R buff 2   T food/water/conjure   G Hearthstone (automatic)
+--   Modes   1 2 3 forms / stances / auras / aspects / totems / pets   (V B racials: see Races/)
+-- A spell is a name, { "First choice", "Fallback" }, or { normal = "Claw", stealth = "Ravage" }
+-- (a different spell while stealthed). Leave a key out to keep its button empty.
 -- The highest known rank is used; unlearned spells are skipped and listed in chat.
 local _, ns = ...
 local S = ns.ActionBars.SLOT
 
 ns.ActionBars.CLASSES.WARLOCK = {
   -- Fight
-  [S.MAIN] = { "Shadow Bolt", "Corruption", "Immolate", "Curse of Agony", "Drain Soul", "Life Tap", "Howl of Terror", "Drain Life", "Shoot" },
+  [S.MAIN] = {
+    Q = "Immolate",  W = "Shadow Bolt",  R = "Corruption",  T = "Curse of Agony",
+    A = "Drain Life",  G = "Drain Soul",
+    Z = "Shoot",  X = "Life Tap",  C = "Howl of Terror",
+  },
   -- Shift: heal, defend, control
-  [S.SHIFT] = { "Health Funnel", "Shadow Ward", "Death Coil", "Fear", "Banish" },
+  [S.SHIFT] = {
+    Q = "Death Coil",  W = "Health Funnel",  R = "Shadow Ward",  T = "Fear",  G = "Banish",
+  },
   -- Ctrl: buffs, mount, healthstone
-  [S.CTRL] = { { "Demon Armor", "Demon Skin" }, "Unending Breath", { "Summon Dreadsteed", "Summon Felsteed" }, "Create Healthstone" },
+  [S.CTRL] = {
+    Q = { "Summon Dreadsteed", "Summon Felsteed" },  W = { "Demon Armor", "Demon Skin" },  R = "Unending Breath",  T = "Create Healthstone",
+  },
   -- Modes: demons
-  [S.MODES] = { "Summon Imp", "Summon Voidwalker", { "Summon Felhunter", "Summon Succubus" } },
+  [S.MODES] = {
+    ["1"] = "Summon Imp",  ["2"] = "Summon Voidwalker",  ["3"] = { "Summon Felhunter", "Summon Succubus" },
+  },
 }
