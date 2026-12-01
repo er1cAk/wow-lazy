@@ -72,7 +72,7 @@ Movement is **ESDF** (E forward, D back, S/F strafe). Turn with the mouse.
 - Each slot lists one or more spells in order of preference. The first one the character knows is placed, so the bars follow your talents (for example the warrior strike slot tries Mortal Strike, then Bloodthirst, then Shield Slam).
 - Spells always go in at their **highest known rank**.
 - Classes with forms or stances get each bar filled at once: druid Cat, Prowl and Bear bars; warrior Battle, Defensive and Berserker bars; rogue Stealth bar. Hybrid specs (feral cat/bear, fury/protection) are covered this way.
-- Racials go on Action Bar 3 (V = combat, B = utility), so they work in every form. The addon picks your race's ones automatically.
+- Racials go on Action Bar 3 (V = combat, B = utility), so they work in every form. Each race has its own file in `Modules/ActionBars/Races/`; the addon picks yours automatically.
 - Spells you don't know yet are skipped and listed in chat. Run `/lazy` again after you learn them.
 
 ## Project structure
@@ -94,7 +94,7 @@ Modules/
   ActionBars/                /lazy bars
     Slots.lua                bar slot numbers, fixed items (Hearthstone)
     Classes/Druid.lua …      spells per slot, one file per class  <- edit
-    Racials.lua              racial actives for every race (V, B)
+    Races/Tauren.lua …       racial actives, one file per race (V, B)  <- edit
     ActionBars.lua           applies the plan for your class
 docs/ORYX.md                 Moonlander / Oryx layer (diagram + steps)
 docs/KEYBINDS.md             in-game binds, no-addon fallback
@@ -105,6 +105,7 @@ Dependencies only point one way: Modules use Lib and Core; Lib uses Core; Core u
 ## Customising
 
 - **Change a key:** edit `Modules/Keybinds/Layout.lua`.
+- **Change a race's racials:** edit `Modules/ActionBars/Races/<Race>.lua`.
 - **Change a class's spells:** edit `Modules/ActionBars/Classes/<Class>.lua`. Each list is in key order W, R, Q, T, G, X, C, A, Z (Bar 2: 1, 2, 3, Shift W/R/Q/T/G, Ctrl W/R/Q/T). Use `{"Spell A", "Spell B"}` to give fallbacks.
 - **Add a new part of the UI:** create `Modules/<Name>/` with a data file and a logic file that calls
 

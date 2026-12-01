@@ -15,9 +15,9 @@ Erik's personal plug-and-play UI setup for WoW: Forever. Goal: install on any co
 | `Lib/Spellbook.lua` | `ns.Spellbook.Scan/Pickup` (modern C_SpellBook + Classic fallback). Stateless. |
 | `Modules/Keybinds/Layout.lua` | `ns.Keybinds` data: main/bar2 key lists, ESDF movement, extra binds. |
 | `Modules/Keybinds/Keybinds.lua` | Module `binds`: applies the layout, `SaveBindings(1)`. |
-| `Modules/ActionBars/Slots.lua` | Creates `ns.ActionBars` with `SLOT`, `CLASSES = {}`, `ITEMS` (Hearthstone). Loads first in the module. |
+| `Modules/ActionBars/Slots.lua` | Creates `ns.ActionBars` with `SLOT`, `CLASSES = {}`, `RACES = {}`, `ITEMS` (Hearthstone). Loads first in the module. |
 | `Modules/ActionBars/Classes/*.lua` | One file per class, `ns.ActionBars.CLASSES.<CLASS> = { [S.MAIN] = {...}, ... }`. |
-| `Modules/ActionBars/Racials.lua` | `ns.ActionBars.RACIALS`: Bar 3 slots 2/3 (V combat, B utility), one candidate per race, first known wins. Names from pre-launch guides. |
+| `Modules/ActionBars/Races/*.lua` | One file per race (Erik wants each combination reviewable on its own), `ns.ActionBars.RACES.<RACETOKEN> = { [S.BAR3+1] = combat (V), [S.BAR3+2] = utility (B) }`. Keyed by upper-case `UnitRace` token (Undead = SCOURGE). Unknown token (Skyborne guessed) falls back to trying every race. Names from pre-launch guides. |
 | `Modules/ActionBars/ActionBars.lua` | Module `bars`: places the class plan + items. |
 | `docs/ORYX.md` | Moonlander/Oryx WoW layer: diagram + steps. Keep in sync with `Modules/Keybinds/Layout.lua`. |
 | `docs/KEYBINDS.md` | In-game bind setup order and a no-addon `/run` fallback. |
@@ -45,6 +45,7 @@ Create `Modules/<Name>/` with a data file and a logic file calling `ns.RegisterM
 - Never act in combat (`InCombatLockdown` guard). No gameplay automation.
 - Erik wants one canonical copy of files; don't leave duplicate/backup files around.
 - Erik prefers short answers without recaps.
+- Prefer one small file per variant (class, race, ...) over one big table, so each can be reviewed alone.
 
 ## Status
 

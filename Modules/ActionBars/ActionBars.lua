@@ -40,13 +40,24 @@ ns.RegisterModule({
       for i, choices in ipairs(list) do place(book, start + i - 1, choices, missing) end
     end
 
-    -- Racials: one candidate list per slot, the character only knows its own race's spell.
-    for slot, choices in pairs(AB.RACIALS or {}) do
-      local found = false
-      for _, name in ipairs(choices) do
-        if book[name] then place(book, slot, name, missing); found = true; break end
+    -- Racials: look up Races/<Race>.lua by race token. If the token isn't known
+    -- (e.g. Skyborne's real token differs), try every race's spells; only your own are known.
+    local _, raceFile = UnitRace("player")
+    local racePlan = AB.RACES[(raceFile or ""):upper()]
+    if racePlan then
+      for slot, choices in pairs(racePlan) do place(book, slot, choices, missing) end
+    else
+      local placed = {}
+      for _, plan2 in pairs(AB.RACES) do
+        for slot, choices in pairs(plan2) do
+          if not placed[slot] then
+            local probe = {}
+            place(book, slot, choices, probe)
+            if #probe == 0 then placed[slot] = true end
+          end
+        end
       end
-      if not found then missing[#missing + 1] = "racial (slot " .. slot .. ")" end
+      ns.Log.Print("no race file for '" .. tostring(raceFile) .. "'; add Races/" .. tostring(raceFile) .. ".lua")
     end
 
     for slot, itemID in pairs(AB.ITEMS) do placeItem(slot, itemID) end

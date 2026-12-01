@@ -13,7 +13,8 @@ local SLOT = {
 
 ns.ActionBars = {
   SLOT = SLOT,
-  CLASSES = {}, -- filled by Classes/*.lua
+  CLASSES = {}, -- filled by Classes/*.lua, keyed by class token (DRUID, WARRIOR, ...)
+  RACES = {},   -- filled by Races/*.lua, keyed by upper-case race token (TAUREN, SCOURGE, ...)
   ITEMS = {     -- slot = itemID
     [SLOT.BAR3] = 6948, -- Hearthstone (Ctrl+G)
   },

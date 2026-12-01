@@ -18,7 +18,7 @@ Lib\Spellbook.lua
 Modules\Keybinds\Layout.lua
 Modules\Keybinds\Keybinds.lua
 
-# Module: action bars (Slots first, then class plans, then logic)
+# Module: action bars (Slots first, then class and race plans, then logic)
 Modules\ActionBars\Slots.lua
 Modules\ActionBars\Classes\Druid.lua
 Modules\ActionBars\Classes\Warrior.lua
@@ -29,7 +29,15 @@ Modules\ActionBars\Classes\Priest.lua
 Modules\ActionBars\Classes\Mage.lua
 Modules\ActionBars\Classes\Warlock.lua
 Modules\ActionBars\Classes\Shaman.lua
-Modules\ActionBars\Racials.lua
+Modules\ActionBars\Races\Tauren.lua
+Modules\ActionBars\Races\Orc.lua
+Modules\ActionBars\Races\Troll.lua
+Modules\ActionBars\Races\Undead.lua
+Modules\ActionBars\Races\Human.lua
+Modules\ActionBars\Races\Dwarf.lua
+Modules\ActionBars\Races\NightElf.lua
+Modules\ActionBars\Races\Gnome.lua
+Modules\ActionBars\Races\Skyborne.lua
 Modules\ActionBars\ActionBars.lua
 
 # Core: /lazy command (load last)
