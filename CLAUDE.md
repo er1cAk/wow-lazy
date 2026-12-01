@@ -75,6 +75,7 @@ Create `Modules/<Name>/` with a data file and a logic file calling `ns.RegisterM
 
 - v1.1.0 (feature-based restructure, racials) merged via PR #1. v1.2.0 Settings + EditMode on branch `editmode-settings` (PR #2); RaidFrames in PR #4; portable keyboard docs (two layers, no Alt) in PR #5, which includes #4. CI Node 24 fix merged (#3). Untested in game; no Lua syntax checker was available.
 - Pushing tags from the Claude session was blocked (HTTP 403). Releases are now automated (release-please): Erik only merges the release PR. Versions before automation: tags v1.0.0–v1.1.3.
+- **Merge PRs with Squash** so each PR is one commit whose title (checked by `pr-title.yml`) becomes the changelog line. Never put `BEGIN_COMMIT_OVERRIDE` in a PR that will be merged with a merge commit: release-please applies it to every commit of that PR (v1.2.0's changelog listed #17's entries four times; fixed by hand).
 - **Commits and PR titles: Conventional Commits** (`feat:`, `fix:`, `docs:`, `refactor:`, `ci:`, `chore:`; scope optional, e.g. `feat(bars):`). They decide the version and the changelog; don't edit CHANGELOG.md by hand.
 
 ## Open work / ideas
