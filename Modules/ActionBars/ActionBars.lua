@@ -18,8 +18,17 @@ local function placeStealthPair(book, slot, choices, missing)
   end
 end
 
+local errors = {}
+
 -- Places the first known spell of `choices` on `slot`; records the preferred name if none is known.
+-- Protected: one failing slot is reported and skipped, the rest still get filled.
+local placeUnsafe
 local function place(book, slot, choices, missing)
+  local ok, err = pcall(placeUnsafe, book, slot, choices, missing)
+  if not ok then errors[#errors + 1] = "slot " .. slot .. ": " .. tostring(err) end
+end
+
+placeUnsafe = function(book, slot, choices, missing)
   if type(choices) == "table" and choices.normal then return placeStealthPair(book, slot, choices, missing) end
   local entry, name = ns.Spellbook.FindFirst(book, choices)
   if entry then ns.ActionSlot.PlaceSpell(slot, entry) else missing[#missing + 1] = name end
@@ -75,7 +84,10 @@ local function clearManaged()
 end
 
 local function placeItems()
-  for slot, itemID in pairs(AB.ITEMS) do ns.ActionSlot.PlaceItem(slot, itemID) end
+  for slot, itemID in pairs(AB.ITEMS) do
+    local ok, err = pcall(ns.ActionSlot.PlaceItem, slot, itemID)
+    if not ok then errors[#errors + 1] = "item " .. itemID .. ": " .. tostring(err) end
+  end
 end
 
 ns.RegisterModule({
@@ -83,6 +95,7 @@ ns.RegisterModule({
   order = 20,
   description = "action bars (this character)",
   apply = function()
+    errors = {}
     local book = ns.Spellbook.Scan()
     local missing = {}
     showBars()
@@ -92,6 +105,10 @@ ns.RegisterModule({
     placeItems()
     if #missing > 0 then
       ns.Log.Print("not learned yet (run /lazy again later): " .. table.concat(missing, ", "))
+    end
+    if #errors > 0 then
+      ns.Log.Print(#errors .. " slot(s) failed. First: " .. errors[1])
+      ns.Copy.Show("Lazy errors: paste these to fix them", table.concat(errors, "\n"))
     end
   end,
 })

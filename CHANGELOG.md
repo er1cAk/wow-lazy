@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+- Fix: `/lazy bars` failed with "attempt to call a nil value" in `Lib/ActionSlot.lua` (PickupItem moved to `C_Item.PickupItem` in the modern client).
+- Removed `useCompactPartyFrames`, which Forever doesn't have.
 - Renamed to **Lazy** (was LazyBars): addon folder `Lazy`, Edit Mode layout `Lazy`, macros `Lazy Claw` / `Lazy Rake`. If you had LazyBars installed, delete the old `AddOns/LazyBars` folder and the old `LB Claw` / `LB Rake` macros.
 - **Four semantic bars**, one per keyboard layer, stacked and centered: Modes (1 2 3 forms/stances, V B racials), Ctrl (buffs, mount, food, Hearthstone), Shift (heal, defend, control, dispel), Fight (the rotation, swaps with form). Same key, same job on every class.
 - All nine class plans rewritten to that scheme; racials moved to the Modes bar.
