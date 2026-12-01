@@ -10,8 +10,8 @@ Erik's personal plug-and-play UI setup for WoW: Forever. Goal: install on any co
 |---|---|
 | `Lazy.toc` | Manifest and **load order** (Core/Init → Lib → Modules → Core/Commands). New files must be listed here. Interface `16001, 11507` is a guess for Forever; verify in game (`/dump select(4, GetBuildInfo())`). |
 | `Core/Init.lua` | Namespace, module registry (`ns.RegisterModule`, `ns.GetModule`), the module contract. No WoW logic. |
-| `Core/Commands.lua` | `/lazy` (all modules by `order`), `/lazy <name>`, `/lazy export <name>`, `/lazy help`; runs each module's optional `onLogin` on PLAYER_LOGIN. `pcall` per module. Loaded last. |
-| `Lib/Log.lua` | `ns.Log.Print`. |
+| `Core/Commands.lua` | `/lazy` (all modules by `order`), `/lazy <name>`, `/lazy export <name>`, `/lazy log`, `/lazy help`; prints one status line per module and a summary; runs each module's optional `onLogin` on PLAYER_LOGIN. `pcall` per module. Loaded last. |
+| `Lib/Log.lua` | `ns.Log.Print`; per-module status reports: `NewReport(name)` with `:Done/:Warn/:Skip/:Fail(text)`, `Status`, `Summary` (one coloured line per module + totals), `ShowLast` (`/lazy log`). |
 | `Lib/KeyOrder.lua` | Single source for button order: buttons sit in **keyboard order** (Fight Q W R T A G Z X C, Shift/Ctrl Q W R T G, Modes 1 2 3 V B). `Button(kind, key)` → button number, `Keys(kind, prefix)`. Used by Keybinds and ActionBars. |
 | `Lib/Copy.lua` | `ns.Copy.Show(title, text)`: StaticPopup with a selected edit box for copying exports. |
 | `Lib/CVar.lua` | `ns.CVar.Get/Set/ApplyAll/Export`, shared by Settings and RaidFrames. |
@@ -47,7 +47,7 @@ Erik's personal plug-and-play UI setup for WoW: Forever. Goal: install on any co
 - **Core** stays tiny: registry + `/lazy` dispatch, no WoW knowledge.
 - **Lib** holds shared, stateless helpers. Dependencies point Modules → Lib → Core only.
 - Module data lives in its own namespace table (`ns.Keybinds`, `ns.ActionBars`), not loose on `ns`.
-- Contract: `{ name, order, description, apply, export?, onLogin? }`.
+- Contract: `{ name, order, description, apply, export?, onLogin? }`; each gets a `report` and tells it how it went (no direct `Print` in modules). A Lua error is caught and reported as a failure.
 - Anything two modules need goes into `Lib/` (e.g. first-known-spell lookup, slot placement, player class/race, CVars). Modules don't call WoW APIs for these directly.
 
 ## Adding a part of the UI

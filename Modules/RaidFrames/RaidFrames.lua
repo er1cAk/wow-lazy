@@ -2,7 +2,6 @@
 -- Click casting uses the modern C_ClickBindings API; if the client lacks it, only the frame options apply.
 local _, ns = ...
 
-local Print = ns.Log.Print
 local RF = ns.RaidFrames
 
 local function normalizeMods(s)
@@ -40,10 +39,10 @@ local function clickCastingAvailable()
     and C_ClickBindings.GetStringFromModifiers and Enum and Enum.ClickBindingType
 end
 
-local function applyClickCasting()
+local function applyClickCasting(report)
   local plan = RF.clickCasting[ns.Player.Class()]
-  if not plan or #plan == 0 then return end
-  if not clickCastingAvailable() then Print("native click casting isn't available in this client, skipped.") return end
+  if not plan or #plan == 0 then report:Done("no click casting for this class") return end
+  if not clickCastingAvailable() then report:Warn("native click casting isn't available in this client") return end
 
   local book = ns.Spellbook.Scan()
   local wanted, missing = {}, {}
@@ -67,7 +66,8 @@ local function applyClickCasting()
   for _, w in ipairs(wanted) do profile[#profile + 1] = w end
   C_ClickBindings.SetProfileByInfo(profile)
 
-  if #missing > 0 then Print("click casting not set yet: " .. table.concat(missing, ", ")) end
+  report:Done(#wanted .. " click bindings")
+  if #missing > 0 then report:Warn("click casting not learned yet: " .. table.concat(missing, ", ")) end
 end
 
 ns.RegisterModule({
@@ -75,10 +75,11 @@ ns.RegisterModule({
   order = 40,
   description = "native party/raid frames and click casting",
 
-  apply = function()
+  apply = function(report)
     local unknown = ns.CVar.ApplyAll(RF.cvars)
-    if #unknown > 0 then Print("unknown raid frame options skipped: " .. table.concat(unknown, ", ")) end
-    applyClickCasting()
+    report:Done("frame options set")
+    if #unknown > 0 then report:Warn("unknown options skipped: " .. table.concat(unknown, ", ")) end
+    applyClickCasting(report)
   end,
 
   export = function()

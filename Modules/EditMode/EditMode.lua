@@ -2,7 +2,6 @@
 -- Uses the modern C_EditMode API. If the client has no Edit Mode, the module does nothing.
 local _, ns = ...
 
-local Print = ns.Log.Print
 local EM = ns.EditMode
 
 local function available()
@@ -22,15 +21,15 @@ ns.RegisterModule({
   order = 30,
   description = "Edit Mode layout (bar and frame positions)",
 
-  apply = function()
-    if not available() then Print("Edit Mode isn't available in this client, skipped.") return end
+  apply = function(report)
+    if not available() then report:Skip("Edit Mode isn't available in this client") return end
     if not EM.layout or EM.layout == "" then
-      Print("no Edit Mode layout saved yet. Arrange your UI, then /lazy export editmode.")
+      report:Skip("no layout saved yet; arrange your UI, then /lazy export editmode")
       return
     end
 
     local info = C_EditMode.ConvertStringToLayoutInfo(strtrim(EM.layout))
-    if not info then Print("the saved Edit Mode string couldn't be read.") return end
+    if not info then report:Fail("the saved Edit Mode string couldn't be read") return end
     info.layoutName = EM.name
     info.layoutType = Enum.EditModeLayoutType.Account
 
@@ -46,15 +45,16 @@ ns.RegisterModule({
 
     C_EditMode.SaveLayouts(data)
     C_EditMode.SetActiveLayout(index + numPresets())
+    report:Done("layout '" .. EM.name .. "' active")
   end,
 
-  export = function()
-    if not available() then Print("Edit Mode isn't available in this client.") return end
+  export = function(report)
+    if not available() then report:Skip("Edit Mode isn't available in this client") return end
     local data = C_EditMode.GetLayouts()
     local custom = data.activeLayout - numPresets()
     local layout = data.layouts[custom]
     if not layout then
-      Print("your active layout is a preset. Copy it to a custom layout in Edit Mode first.")
+      report:Warn("your active layout is a preset; copy it to a custom layout in Edit Mode first")
       return
     end
     ns.Copy.Show("Edit Mode layout: paste into Modules/EditMode/Layout.lua",

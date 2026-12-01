@@ -3,6 +3,8 @@
 local _, ns = ...
 
 local AB = ns.ActionBars
+local report -- this run's status report (set in apply)
+local placed = 0
 
 -- A plan entry is a spell name, a list of fallbacks, or { normal = ..., stealth = ... }:
 -- one key that casts `stealth` while stealthed (Prowl / Stealth) and `normal` otherwise.
@@ -12,9 +14,10 @@ local function placeStealthPair(book, slot, choices, missing)
   if not normal then missing[#missing + 1] = normalName return end
   if not stealth then ns.ActionSlot.PlaceSpell(slot, normal) return end
   local index = ns.Macro.Ensure(normalName, ns.Macro.StealthBody(stealthName, normalName))
+  placed = placed + 1
   if index then ns.ActionSlot.PlaceMacro(slot, index) else
     ns.ActionSlot.PlaceSpell(slot, normal)
-    ns.Log.Print("no free character macro slot for " .. normalName .. "/" .. stealthName .. ".")
+    report:Warn("no free character macro slot for " .. normalName .. "/" .. stealthName)
   end
 end
 
@@ -31,7 +34,7 @@ end
 placeUnsafe = function(book, slot, choices, missing)
   if type(choices) == "table" and choices.normal then return placeStealthPair(book, slot, choices, missing) end
   local entry, name = ns.Spellbook.FindFirst(book, choices)
-  if entry then ns.ActionSlot.PlaceSpell(slot, entry) else missing[#missing + 1] = name end
+  if entry then ns.ActionSlot.PlaceSpell(slot, entry); placed = placed + 1 else missing[#missing + 1] = name end
 end
 
 -- Turns on the bars Lazy uses (Action Bar 2, 3 and the right bar), on modern and Classic clients.
@@ -59,7 +62,7 @@ end
 local function placeClass(book, missing)
   local class = ns.Player.Class()
   local plan = AB.CLASSES[class]
-  if not plan then ns.Log.Print("no action bar plan for class " .. tostring(class) .. " yet.") return end
+  if not plan then report:Warn("no action bar plan for class " .. tostring(class) .. " yet") return end
   for start, keys in pairs(plan) do
     local kind = kindOf(start)
     for key, choices in pairs(keys) do
@@ -91,15 +94,15 @@ local function placeRace(book, missing)
     end
     return
   end
-  local placed = {}
+  local taken = {}
   for _, other in pairs(AB.RACES) do
     for key, choices in pairs(other) do
       local slot = raceSlot(key)
-      local entry = slot and not placed[slot] and ns.Spellbook.FindFirst(book, choices)
-      if entry then ns.ActionSlot.PlaceSpell(slot, entry); placed[slot] = true end
+      local entry = slot and not taken[slot] and ns.Spellbook.FindFirst(book, choices)
+      if entry then ns.ActionSlot.PlaceSpell(slot, entry); taken[slot] = true; placed = placed + 1 end
     end
   end
-  ns.Log.Print("no race file for '" .. tostring(race) .. "'; add one in Modules/ActionBars/Races/.")
+  report:Warn("no race file for '" .. tostring(race) .. "'; add one in Modules/ActionBars/Races/")
 end
 
 -- Hides the game's stance bar (forms are on the Modes bar). A state driver keeps it hidden
@@ -129,8 +132,8 @@ ns.RegisterModule({
   order = 20,
   description = "action bars (this character)",
   onLogin = hideStanceBar,
-  apply = function()
-    errors = {}
+  apply = function(r)
+    report, placed, errors = r, 0, {}
     local book = ns.Spellbook.Scan()
     local missing = {}
     showBars()
@@ -139,12 +142,8 @@ ns.RegisterModule({
     placeClass(book, missing)
     placeRace(book, missing)
     placeItems()
-    if #missing > 0 then
-      ns.Log.Print("not learned yet (run /lazy again later): " .. table.concat(missing, ", "))
-    end
-    if #errors > 0 then
-      ns.Log.Print(#errors .. " slot(s) failed. First: " .. errors[1])
-      ns.Copy.Show("Lazy errors: paste these to fix them", table.concat(errors, "\n"))
-    end
+    report:Done(placed .. " spells placed")
+    if #missing > 0 then report:Warn("not learned yet (run /lazy again later): " .. table.concat(missing, ", ")) end
+    if #errors > 0 then report:Fail(#errors .. " slot(s) failed: " .. table.concat(errors, "; ")) end
   end,
 })

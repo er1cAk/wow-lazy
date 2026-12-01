@@ -56,7 +56,19 @@ Run `/lazy` once on each character. Run it again whenever you learn new spells.
 | `/lazy export editmode` | Copy your current Edit Mode layout, to paste into the repo |
 | `/lazy export raidframes` | Copy your current raid frame options and click casting |
 | `/lazy export settings` | Copy every setting you changed from the game default (graphics and account values left out) |
+| `/lazy log` | Copy the full report of the last run (to paste when something needs fixing) |
 | `/lazy help` | Lists all parts |
+
+After each run, Lazy prints one line per part, with what it did and what went wrong:
+
+```
+Lazy: settings ok - 8 set
+Lazy: binds ok - 31 keys bound
+Lazy: bars warning - 28 spells placed; not learned yet (run /lazy again later): Rip, Dash
+Lazy: editmode skipped - Edit Mode isn't available in this client
+Lazy: raidframes ok - frame options set; 8 click bindings
+Lazy: done: 3 ok, 1 warning, 0 failed, 1 skipped.
+```
 
 ## The layout
 
@@ -144,7 +156,7 @@ Dependencies only point one way: Modules use Lib and Core; Lib uses Core; Core u
     name = "editmode",          -- /lazy editmode
     order = 30,                 -- order inside plain /lazy
     description = "UI layout",
-    apply = function() ... end, -- set it up
+    apply = function(report) ... end, -- set it up; report:Done/Warn/Skip/Fail(text)
     export = function() ... end -- optional: capture the current UI
   })
   ```
