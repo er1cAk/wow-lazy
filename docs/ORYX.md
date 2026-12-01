@@ -22,13 +22,16 @@ Left half (what the game sees). Abilities from the addon are shown under each ke
  │       │   Z   │   X   │   C   │   V   │   B   │
  │       │ pull  │  cd   │escape │racial │racial2│
  └───────┴───────┴───────┴───────┴───────┴───────┘
-                         ┌───────┬───────┬───────┐
-       thumb cluster →   │ Shift │ Ctrl  │  Alt  │   + Enter on a spare thumb key
-                         └───────┴───────┴───────┘
+                 ┌───────┬───────┬───────┬───────┐
+ thumb cluster → │ Space │ Shift │ Ctrl  │  Alt  │
+                 │ jump  │ heals │ buffs │target │
+                 └───────┴───────┴───────┴───────┘
+                   ↑ closest to the keys, strongest thumb position
 ```
 
 - **ESDF** is movement. Abilities sit around it, so the fingers never leave home.
-- **Shift / Ctrl / Alt** on the thumbs turn every letter into 3 more binds without moving the fingers: Shift = heals/defensives/CC, Ctrl = buffs/utility, Alt+1–5 = target self/party.
+- **Space** (jump) stays on the thumb key closest to the keys: it's used constantly, so it gets the easiest position.
+- **Shift / Ctrl / Alt** on the next thumb keys out turn every letter into 3 more binds without moving the fingers: Shift = heals/defensives/CC, Ctrl = buffs/utility, Alt+1–5 = target self/party.
 - **Right half:** keep normal letters so you can type in chat.
 
 ## Steps
@@ -37,10 +40,12 @@ Left half (what the game sees). Abilities from the addon are shown under each ke
 2. Add a new layer and name it **WoW**.
 3. On the WoW layer, set the left half exactly as in the diagram: plain `Esc 1 2 3 4 5`, `Tab Q W E R T`, `A S D F G`, `Z X C V B`.
 4. Use **plain keys only** on this layer. Turn off tap-hold, home-row mods and dual-function keys; they add input delay you feel in combat.
-5. Left thumb cluster: **Left Shift, Left Ctrl, Left Alt** on the three biggest thumb keys (plain, not one-shot). **Enter** on another thumb key to open chat.
+5. Left thumb cluster, from the key closest to the keyboard outwards: **Space**, **Left Shift**, **Left Ctrl**, **Left Alt** (plain keys, not one-shot).
+   - If you run out of thumb keys, put **Alt** on the outer pinky column next to Q or A. Alt is the least-used modifier (only Alt+1–5 targeting).
+   - Put **Enter** on any spare key you can reach without looking, to open chat.
 6. Add a **Toggle layer: WoW** (TG) key on your normal layer, and the same toggle on the WoW layer, to switch between playing and typing.
 7. Compile, download, and flash with ZSA's **Keymapp** app (press the reset button when it asks).
-8. Test in a text editor: left keys type plain letters, thumb keys act as Shift / Ctrl / Alt.
+8. Test in a text editor: left keys type plain letters, the first thumb key types a space, the next ones act as Shift / Ctrl / Alt.
 
 ## Keeping it in sync
 

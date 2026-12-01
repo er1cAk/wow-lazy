@@ -2,7 +2,7 @@
 
 My plug-and-play UI setup for World of Warcraft: Forever. Install it on any computer, type `/lazy`, and the UI comes out the same every time. When I change something, I update it here and every computer gets the change through WowUp.
 
-> **Built mainly for a split keyboard** (ZSA Moonlander). The whole layout is designed so the left half does everything: ESDF movement, abilities around it, and Shift / Ctrl / Alt on the left thumb cluster. The right hand stays on the mouse and only types in chat. It works on a normal keyboard too, but the thumb modifiers are what make it comfortable.
+> **Built mainly for a split keyboard** (ZSA Moonlander). The whole layout is designed so the left half does everything: ESDF movement, abilities around it, and Space, Shift, Ctrl and Alt on the left thumb cluster. The right hand stays on the mouse and only types in chat. It works on a normal keyboard too, but the thumb modifiers are what make it comfortable.
 
 Today it sets up your game options, your Edit Mode layout (bar and frame positions), left-hand keybinds, and fills your action bars for whatever class you are playing.
 
