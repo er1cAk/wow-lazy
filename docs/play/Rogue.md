@@ -6,7 +6,7 @@ Rogues build **combo points** (dots on the target) and spend them. Energy refill
 
 ## The fight (every spec)
 
-1. **Before:** **1** Stealth and sneak up. While you're stealthed, the Fight bar shows your openers.
+1. **Before:** **1** Stealth and sneak up. While you're stealthed, the Fight keys turn into your openers.
 2. **Open (stealthed):**
    - **W** Cheap Shot: stuns.
    - **Q** Ambush: big hit from behind (dagger).

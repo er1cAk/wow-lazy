@@ -1,67 +1,66 @@
--- Lib/KeyOrder.lua: the one place that knows where each key's button sits on its bar.
+-- Lib/KeyOrder.lua: the one place that knows where each key's button sits on screen.
 --
--- Buttons are laid out the way the keys sit on the keyboard, left to right, so each bar
--- looks like your left hand:
---   Fight         Q W R T · A G · Z X C   (top row, home row, bottom row; E S D F are movement)
---   Shift / Ctrl  Q W R T G
---   Modes         1 2 3 V B
---   Items left    3 x 4 grid, top row 4 5, bottom row Shift Z X C V   (yours: combat items)
---   Items right   3 x 4 grid, bottom row Ctrl Z X C V                  (yours: everyday items)
--- Class and race files name keys directly (Q = "Shred"); Keybinds and ActionBars both
--- read this order, so the key you press and the button that holds the spell always match.
+-- Strict layout: the bars are a picture of the left half of the keyboard, one picture per layer,
+-- side by side. Every key sits in its own column and row; movement keys (E S D F) and keys without a
+-- button are empty spots (hidden). Columns are the keyboard's columns, so on a Moonlander or Voyager
+-- (straight columns) every button is exactly above the one below it, like the keys.
+--
+--         plain                Shift                Ctrl
+--   [1] [2] [3] [4] [5]                                          number row
+--   [Q] [W]  .  [R] [T]   [Q] [W]  .  [R] [T]   [Q] [W]  .  [R] [T]   top row
+--   [A]  .   .   .  [G]    .   .   .   .  [G]    .   .   .   .  [G]   home row
+--   [Z] [X] [C] [V] [B]   [Z] [X] [C] [V]  .    [Z] [X] [C] [V]  .    bottom row
+--
+-- Each bar is 6 buttons wide (the 6th column stays empty and is the gap between layers):
+--   numbers  plain number row        1 row  (bar 4)
+--   fight    plain top + home rows   2 rows (main bar: the only one the game swaps for forms)
+--   bottom   plain bottom row        1 row  (bar 7)
+--   mod      Shift / Ctrl top + home 2 rows (bar 2 / bar 3)
+--   items    Shift / Ctrl bottom row 1 row  (bar 6 / bar 5): your items, Lazy never fills them
+-- Class and race files name keys directly (Q = "Shred"); Keybinds and ActionBars both read this, so the
+-- key you press and the button that holds the spell always match.
 local _, ns = ...
 
 ns.KeyOrder = {}
 
-local SCREEN = {
-  fight = { "Q", "W", "R", "T", "A", "G", "Z", "X", "C" },
-  mod   = { "Q", "W", "R", "T", "G" },
-  modes = { "1", "2", "3", "V", "B" },
-}
+local COLS = 6
 
-local position = {}
-for kind, keys in pairs(SCREEN) do
-  position[kind] = {}
-  for i, key in ipairs(keys) do position[kind][key] = i end
-end
-
--- Button number (1-based) of `key` on a bar of this kind, or nil if the key isn't on it.
-function ns.KeyOrder.Button(kind, key)
-  return position[kind] and position[kind][key]
-end
-
--- Keys for a bar in screen order, with an optional modifier prefix ("SHIFT-", "CTRL-").
-function ns.KeyOrder.Keys(kind, prefix)
-  local out = {}
-  for i, key in ipairs(SCREEN[kind]) do out[i] = (prefix or "") .. key end
-  return out
-end
-
--- Item bars: 3 rows of 4, rows mirror the keyboard (number row on top, Z X C V row at the bottom).
--- Buttons without a key are click-only. `frame` is the game's bar, used to read its fill direction.
-local ITEM_ROWS, ITEM_COLS = 3, 4
-local ITEM_BARS = {
-  left  = { frame = "MultiBar5",    rows = { { "4", "5" }, {}, { "SHIFT-Z", "SHIFT-X", "SHIFT-C", "SHIFT-V" } } },
-  right = { frame = "MultiBarLeft", rows = { {},         {}, { "CTRL-Z", "CTRL-X", "CTRL-C", "CTRL-V" } } },
+-- Rows from top to bottom, one character per column ("." = no button there).
+local GRIDS = {
+  numbers = { frame = "MultiBarRight", rows = { "12345" } },
+  fight   = { frame = "MainActionBar", rows = { "QW.RT", "A...G" } },
+  bottom  = { frame = "MultiBar6",     rows = { "ZXCVB" } },
+  mod     = { rows = { "QW.RT", "....G" } },  -- frame given by the caller (Shift or Ctrl bar)
+  items   = { rows = { "ZXCV" } },
 }
 
 -- Button number of the button shown at visual row `row` (1 = top) and column `col` (1 = left).
--- The game fills multi-row bars from the bottom up on some bars (addButtonsToTop) and can fill
--- right to left (addButtonsToRight = false), so read that from the bar instead of guessing.
-local function gridButton(frameName, row, col)
-  local bar = _G[frameName]
-  local up = not (bar and bar.addButtonsToTop == false)      -- unknown: assume bottom-up, like the bottom bars
+-- Bars fill from the bottom up on some frames (addButtonsToTop) and can fill right to left, so read
+-- that from the frame instead of guessing; unknown frame: assume bottom-up, left to right.
+local function gridButton(frameName, numRows, row, col)
+  local bar = frameName and _G[frameName]
+  local up = not (bar and bar.addButtonsToTop == false)
   local right = not (bar and bar.addButtonsToRight == false)
-  local fillRow = up and (ITEM_ROWS - row + 1) or row
-  local fillCol = right and col or (ITEM_COLS - col + 1)
-  return (fillRow - 1) * ITEM_COLS + fillCol
+  local fillRow = up and (numRows - row + 1) or row
+  local fillCol = right and col or (COLS - col + 1)
+  return (fillRow - 1) * COLS + fillCol
 end
 
--- Keys of an item bar ("left" or "right") as { [button] = key }; buttons without a key are absent.
-function ns.KeyOrder.ItemKeys(side)
-  local def, out = ITEM_BARS[side], {}
-  for row, keys in ipairs(def.rows) do
-    for col, key in ipairs(keys) do out[gridButton(def.frame, row, col)] = key end
+-- { [button] = prefix .. key } for every key of a grid. `frame` overrides the grid's own frame.
+function ns.KeyOrder.Keys(kind, prefix, frame)
+  local grid, out = GRIDS[kind], {}
+  for row, keys in ipairs(grid.rows) do
+    for col = 1, #keys do
+      local key = keys:sub(col, col)
+      if key ~= "." then out[gridButton(frame or grid.frame, #grid.rows, row, col)] = (prefix or "") .. key end
+    end
   end
   return out
+end
+
+-- Button number (1-based) of `key` on a bar of this kind, or nil if the key isn't on it.
+function ns.KeyOrder.Button(kind, key, frame)
+  for button, k in pairs(ns.KeyOrder.Keys(kind, nil, frame)) do
+    if k == key then return button end
+  end
 end
