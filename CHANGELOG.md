@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- Spells you haven't learned yet are listed one per line with the level you get them at (or "talent"), soonest first, each only once. Levels for Druid so far (`Modules/ActionBars/Levels/`).
 - `/lazy` prints one status line per part (ok, warning, skipped, FAILED) with what it did and what's missing, then a summary. `/lazy log` copies the full report.
 - `/lazy export settings` now copies every setting you changed from the game default (graphics and account values left out), to use as the baseline in `CVars.lua`.
 - New docs for players: `docs/DESIGN.md` (why it's built this way) and `docs/play/` (how to fight, one guide per class: Druid, Warrior, Priest, Paladin, Hunter, Shaman, Mage).

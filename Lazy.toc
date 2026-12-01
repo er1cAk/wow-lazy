@@ -44,6 +44,7 @@ Modules\ActionBars\Races\Dwarf.lua
 Modules\ActionBars\Races\NightElf.lua
 Modules\ActionBars\Races\Gnome.lua
 Modules\ActionBars\Races\Skyborne.lua
+Modules\ActionBars\Levels\Druid.lua
 Modules\ActionBars\ActionBars.lua
 
 # Module: game options

@@ -127,6 +127,30 @@ local function placeItems()
   end
 end
 
+-- "Tiger's Fury - level 24" lines for the spells you don't have yet: each once,
+-- soonest first, talents and unknown levels last. Levels come from Levels/<Class>.lua.
+local function notLearned(missing)
+  local levels = AB.LEVELS[ns.Player.Class()] or {}
+  local seen, list = {}, {}
+  for _, name in ipairs(missing) do
+    if not seen[name] then
+      seen[name] = true
+      list[#list + 1] = { name = name, level = levels[name] }
+    end
+  end
+  local function rank(e) return type(e.level) == "number" and e.level or (e.level and 1000 or 2000) end
+  table.sort(list, function(a, b)
+    if rank(a) ~= rank(b) then return rank(a) < rank(b) end
+    return a.name < b.name
+  end)
+  local lines = {}
+  for i, e in ipairs(list) do
+    local when = type(e.level) == "number" and ("level " .. e.level) or e.level
+    lines[i] = when and (e.name .. " - " .. when) or e.name
+  end
+  return lines
+end
+
 ns.RegisterModule({
   name = "bars",
   order = 20,
@@ -143,7 +167,8 @@ ns.RegisterModule({
     placeRace(book, missing)
     placeItems()
     report:Done(placed .. " spells placed")
-    if #missing > 0 then report:Warn("not learned yet (run /lazy again later): " .. table.concat(missing, ", ")) end
+    local lines = notLearned(missing)
+    if #lines > 0 then report:Warn(#lines .. " not learned yet (run /lazy again when you learn them)", lines) end
     if #errors > 0 then report:Fail(#errors .. " slot(s) failed: " .. table.concat(errors, "; ")) end
   end,
 })
