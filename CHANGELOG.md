@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- New docs for players: `docs/DESIGN.md` (why it's built this way) and `docs/play/` (how to fight, one guide per class: Druid, Warrior, Priest, Paladin, Hunter, Shaman, Mage).
 - Buttons now sit in keyboard order: Fight bar Q W R T · A G · Z X C, Shift/Ctrl bars Q W R T G. Each key keeps its job.
 - Class and race files are written by key, in keyboard rows (`Q = "Shred",  W = "Claw"`), so a file reads like your keyboard. Leave a key out for an empty button.
 - The game's default number keys 4–0, -, = and old Alt+1–5 binds are cleared, so buttons answer only to their Lazy key (Rip no longer also on 4).

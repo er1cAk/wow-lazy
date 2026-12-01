@@ -20,15 +20,15 @@ Buttons sit in the same left-to-right order as the keys on your keyboard (top ro
 
 | Key | Plain (Fight bar) | Shift + | Ctrl + |
 |---|---|---|---|
+| **Q** | opener | emergency | mount / travel |
 | **W** | builder | heal / defend 1 | buff 1 |
 | **R** | second attack | heal / defend 2 | buff 2 |
-| **Q** | opener | emergency | mount / travel |
 | **T** | finisher | crowd control | food / water / conjure |
+| **A** | interrupt / stealth | | |
 | **G** | execute / taunt | dispel / cleanse | Hearthstone |
+| **Z** | pull | | |
 | **X** | cooldown | | |
 | **C** | mobility (gap closer / escape) | | |
-| **A** | interrupt / stealth | | |
-| **Z** | pull | | |
 | **1 2 3** | forms / stances / auras / aspects / totems / pets | target self, party 1–2 | |
 | **V B** | racials (combat, utility) | | |
 | **4 5** | | target party 3–4 | |
@@ -36,7 +36,7 @@ Buttons sit in the same left-to-right order as the keys on your keyboard (top ro
 
 When you change form or stance (Cat, Bear, Battle, Defensive, Berserker, rogue Stealth), only the Fight bar swaps, and each key keeps its job: W is Claw in Cat Form and Maul in Bear Form. Prowl doesn't get its own bar in Forever, so Cat W and R are small macros that cast Ravage and Pounce while you're prowling.
 
-Every class, key by key: [CLASSES.md](CLASSES.md).
+Every class, key by key: [CLASSES.md](CLASSES.md). How to fight with it: [play/](play/README.md). Why it's built this way: [DESIGN.md](DESIGN.md).
 
 ## Mouse: click casting on party/raid frames
 

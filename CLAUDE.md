@@ -33,6 +33,8 @@ Erik's personal plug-and-play UI setup for WoW: Forever. Goal: install on any co
 | `Modules/RaidFrames/ClickCasting/*.lua` | One file per class: `{ button, mods, spell }` list, same mouse scheme for every class (see file header). |
 | `Modules/RaidFrames/RaidFrames.lua` | Module `raidframes` (order 40): applies CVars, merges click bindings into the current `C_ClickBindings` profile (keeps plain target/menu). Modifier masks learned by probing `GetStringFromModifiers`. `export` dumps options + spell bindings. |
 | `docs/KEYBOARD.md` | **Layer 1 (keyboard/Oryx):** which physical key sends which keystroke. Portable diagram, Oryx steps (Moonlander/Voyager). |
+| `docs/DESIGN.md` | Why Lazy is built this way (rules and decisions), for players. Update when a design decision changes. |
+| `docs/play/*.md` | One play guide per class (before → open → loop → in trouble → after), written by key. Keep in sync with the class files. Erik's audience: lazy players who want to type `/lazy` and play. |
 | `docs/CLASSES.md` | Every class, every key. **Generated** by `python3 tools/gen_classes_md.py` from the class/race files; rerun after editing them. |
 | `docs/KEYBINDS.md` | **Layer 2 (WoW):** what each key, modifier and raid-frame click does; setup order; no-addon `/run` fallback. Keep in sync with `Modules/Keybinds/Layout.lua` and the click-casting files. |
 | `README.md` | User-facing description, structure, usage, limitations, known issues, roadmap. |
