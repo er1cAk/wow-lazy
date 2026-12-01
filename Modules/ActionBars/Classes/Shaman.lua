@@ -25,7 +25,7 @@ ns.ActionBars.CLASSES.SHAMAN = {
   },
   -- Ctrl: shields, weapon, utility
   [S.CTRL] = {
-    W = "Lightning Shield",  R = { "Windfury Weapon", "Flametongue Weapon", "Rockbiter Weapon" },  T = "Water Walking",
+    W = { "Water Shield", "Lightning Shield" },  R = { "Windfury Weapon", "Flametongue Weapon", "Rockbiter Weapon" },  T = "Water Walking",
   },
   -- Modes: totems
   [S.MODES] = {

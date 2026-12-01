@@ -18,10 +18,10 @@ Cat builds **combo points** (dots on the target) and spends them.
    - **T** Rip on a mob that lives a while (bleeds), or
    - **G** Ferocious Bite to finish one that's low.
    - Behind the target? **Q** Shred hits harder than Claw.
-4. **Out of energy:** wait a second, it refills.
+4. **Out of energy:** **X** Shifting Power (talent) turns mana into energy, or wait a second.
 5. **Running away mob:** **Z** Faerie Fire, **C** Dash to catch it.
 
-Tiger's Fury is gone in Forever; **X** stays empty in Cat for now.
+Tiger's Fury is gone in Forever; its talent replacement Shifting Power sits on **X**.
 
 ## Feral, Bear (tank, or when it gets rough)
 

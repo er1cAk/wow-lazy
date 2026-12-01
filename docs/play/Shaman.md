@@ -2,7 +2,7 @@
 
 Totems on **1** Searing (damage) · **2** Strength of Earth / Stoneskin · **3** Mana Spring / Healing Stream. Drop them at the start of a fight; they stay where you put them.
 
-Before you go: **Ctrl W** Lightning Shield, **Ctrl R** weapon buff (Windfury, Flametongue or Rockbiter). **C** Ghost Wolf to travel.
+Before you go: **Ctrl W** Water Shield (talent) or Lightning Shield, **Ctrl R** weapon buff (Windfury, Flametongue or Rockbiter). **C** Ghost Wolf to travel.
 
 ## Enhancement (melee, levelling)
 

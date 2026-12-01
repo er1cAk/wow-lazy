@@ -20,18 +20,18 @@ ns.ActionBars.CLASSES.DRUID = {
     Z = "Faerie Fire",  X = "Innervate",  C = "Barkskin",
   },
   -- Z is Faerie Fire in every form (it works in Cat and Bear and lowers armor).
-  -- Cat X stays empty: Forever replaced Tiger's Fury with the Shifting Power talent, not in the data yet.
+  -- Cat X: Shifting Power, the talent that replaced Tiger's Fury in Forever.
   -- Fight, Cat Form (W/R turn into Ravage/Pounce while prowling)
   [S.FORM1] = {
     Q = "Shred",  W = { normal = "Claw", stealth = "Ravage" },  R = { normal = "Rake", stealth = "Pounce" },  T = "Rip",
     A = "Prowl",  G = "Ferocious Bite",
-    Z = "Faerie Fire",  C = "Dash",
+    Z = "Faerie Fire",  X = "Shifting Power",  C = "Dash",
   },
   -- Fight, prowling (only if the client swaps bars for Prowl)
   [S.FORM2] = {
     Q = "Shred",  W = { "Ravage", "Claw" },  R = { "Pounce", "Rake" },  T = "Rip",
     A = "Prowl",  G = "Ferocious Bite",
-    Z = "Faerie Fire",  C = "Dash",
+    Z = "Faerie Fire",  X = "Shifting Power",  C = "Dash",
   },
   -- Bear keys do the warrior's Defensive Stance jobs: Q Heroic Strike -> Maul, W Sunder Armor -> Lacerate,
   -- R Revenge -> Swipe, T Shield Slam -> Primal Bite. Demoralizing Roar is on Ctrl T, like the warrior's shouts.

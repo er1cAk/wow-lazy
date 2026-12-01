@@ -103,7 +103,7 @@ The two **item bars** either side of the Fight bar are yours: Lazy binds their k
 - Classes with forms or stances get each bar filled at once: druid Cat, Prowl and Bear bars; warrior Battle, Defensive and Berserker bars; rogue Stealth bar. Hybrid specs (feral cat/bear, fury/protection) are covered this way.
 - Racials go on the Modes bar (V = combat, B = utility), so they work in every form. Each race has its own file in `Modules/ActionBars/Races/`; the addon picks yours automatically.
 - Spells you don't know yet are skipped and listed in chat with the level you learn them at. Run `/lazy` again after you learn them.
-- Every spell name is checked against Forever's own data: `Modules/ActionBars/Spells/<Class>.lua` lists every spell each class can learn (level, ranks, passive), generated from the game client's tables by `tools/gen_spells.py`.
+- Every spell name is checked against Forever's own data: `Modules/ActionBars/Spells/<Class>.lua` lists every spell each class can learn (level, ranks, talent, passive), generated from the game client's tables by `tools/gen_spells.py`.
 
 ## Project structure
 

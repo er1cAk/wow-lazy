@@ -24,7 +24,7 @@ The Fight bar changes with your form or stance; the other three stay the same.
 | **A** | interrupt / stealth | Hibernate | Prowl | Prowl | Bash |
 | **G** | execute / taunt | Hurricane | Ferocious Bite | Ferocious Bite | Growl |
 | **Z** | pull | Faerie Fire | Faerie Fire | Faerie Fire | Faerie Fire |
-| **X** | cooldown | Innervate | — | — | Enrage |
+| **X** | cooldown | Innervate | Shifting Power | Shifting Power | Enrage |
 | **C** | mobility | Barkskin | Dash | Dash | Feral Charge |
 
 **Shift +** Q Healing Touch · W Rejuvenation · R Regrowth · T Entangling Roots · G Remove Curse / Abolish Poison / Cure Poison  
@@ -136,7 +136,7 @@ The Fight bar changes with your form or stance; the other three stay the same.
 | **C** | mobility | Ghost Wolf |
 
 **Shift +** Q Healing Wave · W Lesser Healing Wave / Healing Wave · R Chain Heal · T Earthbind Totem · G Cure Poison / Cure Disease  
-**Ctrl +** Q — · W Lightning Shield · R Windfury Weapon / Flametongue Weapon / Rockbiter Weapon · T Water Walking · G Hearthstone  
+**Ctrl +** Q — · W Water Shield / Lightning Shield · R Windfury Weapon / Flametongue Weapon / Rockbiter Weapon · T Water Walking · G Hearthstone  
 **Modes** 1 Searing Totem · 2 Strength of Earth Totem / Stoneskin Totem · 3 Mana Spring Totem / Healing Stream Totem · V/B racials
 
 ## Warlock
