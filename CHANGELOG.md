@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+- More game settings: key-down casting, spell queue, self-cast, loot under mouse, locked bars, health/mana numbers, threat warning, class colours, quick quest text, no tutorials, steady camera, sound in background, interact key setting. Reasons in `docs/SETTINGS.md`.
+- `/lazy export settings all` saves every setting the client has (value, default, description) to SavedVariables. Settings listing now also works on clients without `C_Console`.
 - Spells you haven't learned yet are listed one per line with the level you get them at (or "talent"), soonest first, each only once. Levels for Druid so far (`Modules/ActionBars/Levels/`).
 - `/lazy` prints one status line per part (ok, warning, skipped, FAILED) with what it did and what's missing, then a summary. `/lazy log` copies the full report.
 - `/lazy export settings` now copies every setting you changed from the game default (graphics and account values left out), to use as the baseline in `CVars.lua`.

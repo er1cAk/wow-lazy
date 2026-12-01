@@ -7,9 +7,9 @@ local _, ns = ...
 local Print = ns.Log.Print
 
 -- Runs m[fn](report); a Lua error becomes a failure in the report.
-local function run(m, fn)
+local function run(m, fn, ...)
   local report = ns.Log.NewReport(m.name)
-  local ok, err = pcall(m[fn], report)
+  local ok, err = pcall(m[fn], report, ...)
   if not ok then report:Fail(tostring(err)) end
   return report
 end
@@ -31,12 +31,11 @@ SlashCmdList.LAZY = function(arg)
   if arg == "help" then return help() end
   if arg == "log" then return ns.Log.ShowLast() end
 
-  local exportName = arg:match("^export%s+(%S+)$")
+  local exportName, exportArg = arg:match("^export%s+(%S+)%s*(.*)$")
   if exportName then
     local m = ns.GetModule(exportName)
     if not (m and m.export) then Print("nothing to export for '" .. exportName .. "'.") return help() end
-    local report = run(m, "export")
-    if report.status ~= "ok" then ns.Log.Status(report) end
+    ns.Log.Status(run(m, "export", exportArg))
     return
   end
 

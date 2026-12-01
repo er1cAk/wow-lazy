@@ -56,6 +56,7 @@ Run `/lazy` once on each character. Run it again whenever you learn new spells.
 | `/lazy export editmode` | Copy your current Edit Mode layout, to paste into the repo |
 | `/lazy export raidframes` | Copy your current raid frame options and click casting |
 | `/lazy export settings` | Copy every setting you changed from the game default (graphics and account values left out) |
+| `/lazy export settings all` | Save every setting the client has to `SavedVariables/Lazy.lua` (after `/reload`) |
 | `/lazy log` | Copy the full report of the last run (to paste when something needs fixing) |
 | `/lazy help` | Lists all parts |
 
@@ -136,6 +137,7 @@ Modules/
     ClickCasting/Druid.lua … click-cast spells per class  <- edit
     RaidFrames.lua           applies them
 docs/DESIGN.md               why it's built this way
+docs/SETTINGS.md             every game setting Lazy sets, and why
 docs/play/                   how to fight, one guide per class
 docs/KEYBOARD.md             layer 1: keyboard / Oryx (Moonlander, Voyager)
 docs/KEYBINDS.md             layer 2: WoW keys + click casting, no-addon fallback

@@ -4,6 +4,7 @@
 ## Author: Erik
 ## Version: @project-version@
 ## IconTexture: Interface\Icons\INV_Misc_Book_09
+## SavedVariables: LazyDB
 
 # Load order follows the dependency direction: Core -> Lib -> Modules -> Commands.
 

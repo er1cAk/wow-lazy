@@ -42,15 +42,26 @@ function ns.CVar.Export(values)
   return table.concat(lines, " ")
 end
 
+-- Every CVar the client knows, as { command, help, category } entries.
+-- Modern clients have C_Console.GetAllCommands; some older ones a global ConsoleGetAllCommands.
+local function allCommands()
+  local list = (C_Console and C_Console.GetAllCommands) or ConsoleGetAllCommands
+  if not list then return {} end
+  local ok, commands = pcall(list)
+  if not ok or type(commands) ~= "table" then return {} end
+  local cvarType = (Enum and Enum.ConsoleCommandType and Enum.ConsoleCommandType.Cvar) or 0
+  local out = {}
+  for _, c in ipairs(commands) do
+    if c.command and (c.commandType == nil or c.commandType == cvarType) then out[#out + 1] = c end
+  end
+  table.sort(out, function(a, b) return a.command < b.command end)
+  return out
+end
+
 -- Names of every CVar the client knows, sorted. Empty if the client can't list them.
 function ns.CVar.All()
   local names = {}
-  if not (C_Console and C_Console.GetAllCommands) then return names end
-  local cvarType = (Enum and Enum.ConsoleCommandType and Enum.ConsoleCommandType.Cvar) or 0
-  for _, c in ipairs(C_Console.GetAllCommands()) do
-    if c.commandType == cvarType and c.command then names[#names + 1] = c.command end
-  end
-  table.sort(names)
+  for i, c in ipairs(allCommands()) do names[i] = c.command end
   return names
 end
 
@@ -82,4 +93,16 @@ function ns.CVar.ExportChanged(skip)
     end
   end
   return table.concat(lines, " "), #lines
+end
+
+-- Every CVar with its current value, default and help text, keyed by name. Empty if unsupported.
+function ns.CVar.Dump()
+  local out, count = {}, 0
+  for _, c in ipairs(allCommands()) do
+    local okV, v = pcall(ns.CVar.Get, c.command)
+    local okD, d = pcall(default, c.command)
+    out[c.command] = { value = okV and v or nil, default = okD and d or nil, help = c.help, category = c.category }
+    count = count + 1
+  end
+  return out, count
 end
