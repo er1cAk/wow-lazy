@@ -148,7 +148,7 @@ Commit and tag a new version; WowUp updates it on every computer.
 
 ## Releasing (for the maintainer)
 
-Push a version tag (`git tag v1.0.1 && git push --tags`). The GitHub Action in `.github/workflows/release.yml` runs the BigWigs packager, builds the zip and creates the GitHub release that WowUp picks up.
+Push a version tag (`git tag v1.0.1 && git push --tags`). The GitHub Action in `.github/workflows/build-addon-release.yml` runs the BigWigs packager, builds the zip and creates the GitHub release that WowUp picks up.
 
 ## License
 

@@ -1,0 +1,26 @@
+# Builds the LazyBars addon zip and publishes it as a GitHub release when a v* tag is pushed.
+# WowUp installs and updates the addon from these releases.
+name: Build addon release (WowUp)
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-publish:
+    name: Package LazyBars and publish release
+    runs-on: ubuntu-latest
+    env:
+      GITHUB_OAUTH: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v5 # Node.js 24 (v4 ran on deprecated Node.js 20)
+        with:
+          fetch-depth: 0
+
+      - name: Package addon and create the GitHub release
+        uses: BigWigsMods/packager@v2
