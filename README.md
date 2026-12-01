@@ -24,13 +24,7 @@ If the addon list shows LazyBars as out of date, tick **Load out of date AddOns*
 
 ## First-time setup
 
-1. **Keyboard:** set up a gaming layer on your split keyboard (recommended). See [  Settings/                  /lazy settings
-    CVars.lua                game options to set  <- edit
-    Settings.lua             applies them
-  EditMode/                  /lazy editmode
-    Layout.lua               your exported Edit Mode string  <- edit
-    EditMode.lua             imports and activates it
-docs/ORYX.md](docs/ORYX.md) for the Moonlander / Oryx layer.
+1. **Keyboard:** set up a gaming layer on your split keyboard (recommended). See [docs/ORYX.md](docs/ORYX.md) for the Moonlander / Oryx layer.
 2. **Game options:** Esc → Options → Keybindings: turn **Character Specific Keybindings** off. Esc → Options → Action Bars: turn on **Action Bar 2** and **Action Bar 3** (do this on each character).
 3. **In game, out of combat:** type `/lazy`.
 
@@ -43,9 +37,11 @@ Run `/lazy` once on each character. Run it again whenever you learn new spells.
 | `/lazy` | Sets up everything (runs every module) |
 | `/lazy settings` | Game options (CVars) |
 | `/lazy editmode` | Edit Mode layout |
+| `/lazy raidframes` | Native party/raid frames + click casting |
 | `/lazy binds` | Keybinds only (saved for the whole account) |
 | `/lazy bars` | Action bars only (for the current character) |
 | `/lazy export editmode` | Copy your current Edit Mode layout, to paste into the repo |
+| `/lazy export raidframes` | Copy your current raid frame options and click casting |
 | `/lazy export settings` | Copy your current values of the managed options |
 | `/lazy help` | Lists all parts |
 
@@ -96,8 +92,11 @@ Core/
   Commands.lua               the /lazy command
 Lib/                         shared, stateless helpers
   Log.lua                    chat output
-  Spellbook.lua              finds known spells (highest rank)
+  Player.lua                 your class and race
+  Spellbook.lua              finds known spells (highest rank, fallbacks)
+  ActionSlot.lua             puts spells and items on action slots
   Copy.lua                   copy-text popup used by exports
+  CVar.lua                   read/write game options
 Modules/
   Keybinds/                  /lazy binds
     Layout.lua               the keyboard layout  <- edit
@@ -107,6 +106,16 @@ Modules/
     Classes/Druid.lua …      spells per slot, one file per class  <- edit
     Races/Tauren.lua …       racial actives, one file per race (V, B)  <- edit
     ActionBars.lua           applies the plan for your class
+  Settings/                  /lazy settings
+    CVars.lua                game options to set  <- edit
+    Settings.lua             applies them
+  EditMode/                  /lazy editmode
+    Layout.lua               your exported Edit Mode string  <- edit
+    EditMode.lua             imports and activates it
+  RaidFrames/                /lazy raidframes
+    Options.lua              native raid frame options  <- edit
+    ClickCasting/Druid.lua … click-cast spells per class  <- edit
+    RaidFrames.lua           applies them
 docs/ORYX.md                 Moonlander / Oryx layer (diagram + steps)
 docs/KEYBINDS.md             in-game binds, no-addon fallback
 ```
@@ -120,6 +129,7 @@ Dependencies only point one way: Modules use Lib and Core; Lib uses Core; Core u
 - **Change a class's spells:** edit `Modules/ActionBars/Classes/<Class>.lua`. Each list is in key order W, R, Q, T, G, X, C, A, Z (Bar 2: 1, 2, 3, Shift W/R/Q/T/G, Ctrl W/R/Q/T). Use `{"Spell A", "Spell B"}` to give fallbacks.
 - **Change game options:** edit `Modules/Settings/CVars.lua`. `/lazy export settings` shows your current values.
 - **Save your bar positions:** arrange the UI in Edit Mode and save it as a custom layout, type `/lazy export editmode`, copy the string into `Modules/EditMode/Layout.lua`, commit and release. Every computer gets the same layout on the next `/lazy`.
+- **Click casting:** edit `Modules/RaidFrames/ClickCasting/<Class>.lua`, or set it up in the game's Click Casting window and copy it with `/lazy export raidframes`. There's a file for every class.
 - **Add a new part of the UI:** create `Modules/<Name>/` with a data file and a logic file that calls
 
   ```lua
@@ -136,6 +146,14 @@ Dependencies only point one way: Modules use Lib and Core; Lib uses Core; Core u
 
 Commit and tag a new version; WowUp updates it on every computer.
 
+## Native first
+
+The goal is as few addons as possible. LazyBars sets up Blizzard's own features instead:
+- **Party/raid frames + click casting** instead of VuhDo/HealBot (`/lazy raidframes`). Every class uses the same mouse scheme: Shift+Left quick heal, Shift+Right second heal, Ctrl+Left big heal, Ctrl+Right dispel, Middle second dispel, Shift+Ctrl+Left/Right buffs (no Alt needed), Shift+Middle emergency or resurrect. Plain left click still targets.
+- **Combined bags** instead of Bagnon, if Forever's client has the option (`combinedBags` in Settings).
+
+Gap: native frames show fewer of your own buffs than VuhDo, so a missing Mark of the Wild is slightly harder to spot.
+
 ## Limitations
 
 - Must be run **out of combat** (WoW blocks bar and binding changes in combat).
@@ -148,6 +166,7 @@ Commit and tag a new version; WowUp updates it on every computer.
 ## Known issues
 
 - Untested in WoW Forever. Spell names, the interface number in the `.toc`, and the action slot numbers for forms (73 / 85 / 97, in `Modules/ActionBars/Slots.lua`) are taken from Classic.
+- Click casting uses the modern `C_ClickBindings` API; if Forever doesn't have it, only the frame options are set.
 - Edit Mode uses the modern `C_EditMode` API. If Forever's client doesn't have it, `/lazy editmode` says so and skips.
 - Some option names (CVars) may differ in Forever; unknown ones are skipped and listed in chat. Action Targeting is left commented out until its CVar name is confirmed.
 - Racial names come from pre-launch guides and may differ in game.

@@ -13,17 +13,23 @@ Erik's personal plug-and-play UI setup for WoW: Forever. Goal: install on any co
 | `Core/Commands.lua` | `/lazy` (all modules by `order`), `/lazy <name>`, `/lazy export <name>`, `/lazy help`. `pcall` per module. Loaded last. |
 | `Lib/Log.lua` | `ns.Log.Print`. |
 | `Lib/Copy.lua` | `ns.Copy.Show(title, text)`: StaticPopup with a selected edit box for copying exports. |
-| `Lib/Spellbook.lua` | `ns.Spellbook.Scan/Pickup` (modern C_SpellBook + Classic fallback). Stateless. |
+| `Lib/CVar.lua` | `ns.CVar.Get/Set/ApplyAll/Export`, shared by Settings and RaidFrames. |
+| `Lib/Player.lua` | `ns.Player.Class()`, `ns.Player.Race()` (upper-case tokens). |
+| `Lib/ActionSlot.lua` | `ns.ActionSlot.PlaceSpell(slot, entry)`, `PlaceItem(slot, itemID)`. |
+| `Lib/Spellbook.lua` | `ns.Spellbook.Scan/FindFirst/Pickup` (entries carry `spellID`; `FindFirst` resolves a name or fallback list) (modern C_SpellBook + Classic fallback). Stateless. |
 | `Modules/Keybinds/Layout.lua` | `ns.Keybinds` data: main/bar2 key lists, ESDF movement, extra binds. |
 | `Modules/Keybinds/Keybinds.lua` | Module `binds`: applies the layout, `SaveBindings(1)`. |
 | `Modules/ActionBars/Slots.lua` | Creates `ns.ActionBars` with `SLOT`, `CLASSES = {}`, `RACES = {}`, `ITEMS` (Hearthstone). Loads first in the module. |
 | `Modules/ActionBars/Classes/*.lua` | One file per class, `ns.ActionBars.CLASSES.<CLASS> = { [S.MAIN] = {...}, ... }`. |
 | `Modules/ActionBars/Races/*.lua` | One file per race (Erik wants each combination reviewable on its own), `ns.ActionBars.RACES.<RACETOKEN> = { [S.BAR3+1] = combat (V), [S.BAR3+2] = utility (B) }`. Keyed by upper-case `UnitRace` token (Undead = SCOURGE). Unknown token (Skyborne guessed) falls back to trying every race. Names from pre-launch guides. |
-| `Modules/ActionBars/ActionBars.lua` | Module `bars`: places the class plan + items. |
+| `Modules/ActionBars/ActionBars.lua` | Module `bars`: `placeClass`, `placeRace`, `placeItems` via Lib helpers. |
 | `Modules/Settings/CVars.lua` | `ns.Settings.cvars`: CVar = value. |
 | `Modules/Settings/Settings.lua` | Module `settings` (order 5): sets known CVars, lists unknown; `export` shows current values. |
 | `Modules/EditMode/Layout.lua` | `ns.EditMode = { name, layout }`: Erik pastes his Edit Mode export string here. |
 | `Modules/EditMode/EditMode.lua` | Module `editmode` (order 30): imports the string as an Account layout named `name` (replacing an existing one), saves, activates (index offset by preset count). `export` copies the active custom layout. No-op if `C_EditMode` is missing. |
+| `Modules/RaidFrames/Options.lua` | `ns.RaidFrames = { cvars, clickCasting = {} }`: native raid frame CVars. |
+| `Modules/RaidFrames/ClickCasting/*.lua` | One file per class: `{ button, mods, spell }` list, same mouse scheme for every class (see file header). |
+| `Modules/RaidFrames/RaidFrames.lua` | Module `raidframes` (order 40): applies CVars, merges click bindings into the current `C_ClickBindings` profile (keeps plain target/menu). Modifier masks learned by probing `GetStringFromModifiers`. `export` dumps options + spell bindings. |
 | `docs/ORYX.md` | Moonlander/Oryx WoW layer: diagram + steps. Keep in sync with `Modules/Keybinds/Layout.lua`. |
 | `docs/KEYBINDS.md` | In-game bind setup order and a no-addon `/run` fallback. |
 | `README.md` | User-facing description, structure, usage, limitations, known issues, roadmap. |
@@ -37,6 +43,7 @@ Erik's personal plug-and-play UI setup for WoW: Forever. Goal: install on any co
 - **Lib** holds shared, stateless helpers. Dependencies point Modules → Lib → Core only.
 - Module data lives in its own namespace table (`ns.Keybinds`, `ns.ActionBars`), not loose on `ns`.
 - Contract: `{ name, order, description, apply, export? }`.
+- Anything two modules need goes into `Lib/` (e.g. first-known-spell lookup, slot placement, player class/race, CVars). Modules don't call WoW APIs for these directly.
 
 ## Adding a part of the UI
 
@@ -50,17 +57,18 @@ Create `Modules/<Name>/` with a data file and a logic file calling `ns.RegisterM
 - Never act in combat (`InCombatLockdown` guard). No gameplay automation.
 - Erik wants one canonical copy of files; don't leave duplicate/backup files around.
 - Erik prefers short answers without recaps.
+- Native first: Erik wants as few addons as possible and Blizzard features where they exist (VuhDo -> native raid frames + click casting, Bagnon -> combined bags). Current addons: Questie, GatherMate2, an all-in-one addon, a rested XP addon, Bagnon.
 - Prefer one small file per variant (class, race, ...) over one big table, so each can be reviewed alone.
 
 ## Status
 
-- v1.1.0 (feature-based restructure, racials) merged via PR #1. v1.2.0 Settings + EditMode modules on branch `editmode-settings`. Untested in game; no Lua syntax checker was available.
+- v1.1.0 (feature-based restructure, racials) merged via PR #1. v1.2.0 Settings + EditMode on branch `editmode-settings` (PR #2); RaidFrames on `native-raidframes` stacked on it; CI Node 24 fix in PR #3. Untested in game; no Lua syntax checker was available.
 - Pushing tags from the Claude session was blocked (HTTP 403); Erik pushes tags from his own machine.
 
 ## Open work / ideas
 
 - Fix spell names and slot numbers after first in-game test.
-- Verify in game: `C_EditMode` exists in Forever; preset offset in `SetActiveLayout`; Action Targeting CVar name.
-- Erik's first real Edit Mode export string goes into `Modules/EditMode/Layout.lua`.
-- Further modules: macros, chat windows, addon profiles (VuhDo, Questie, GatherMate).
+- Verify in game: `C_EditMode` and `C_ClickBindings` exist in Forever; `combinedBags` CVar; preset offset in `SetActiveLayout`; Action Targeting CVar name.
+- Erik will send his Edit Mode export: adjust each action bar to its number of used buttons and turn off Always Show Buttons; he tweaks it into a grid in game, exports the final version, it goes into `Modules/EditMode/Layout.lua`.
+- Further modules: macros, chat windows. Check whether Bagnon and the rested XP addon can go native too.
 - Optional in-game editor for class plans (SavedVariables per class).

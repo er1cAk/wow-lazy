@@ -12,8 +12,11 @@ Core\Init.lua
 
 # Lib: shared stateless helpers
 Lib\Log.lua
+Lib\Player.lua
 Lib\Spellbook.lua
+Lib\ActionSlot.lua
 Lib\Copy.lua
+Lib\CVar.lua
 
 # Module: keybinds
 Modules\Keybinds\Layout.lua
@@ -48,6 +51,19 @@ Modules\Settings\Settings.lua
 # Module: Edit Mode layout
 Modules\EditMode\Layout.lua
 Modules\EditMode\EditMode.lua
+
+# Module: native party/raid frames and click casting
+Modules\RaidFrames\Options.lua
+Modules\RaidFrames\ClickCasting\Druid.lua
+Modules\RaidFrames\ClickCasting\Priest.lua
+Modules\RaidFrames\ClickCasting\Paladin.lua
+Modules\RaidFrames\ClickCasting\Shaman.lua
+Modules\RaidFrames\ClickCasting\Mage.lua
+Modules\RaidFrames\ClickCasting\Warlock.lua
+Modules\RaidFrames\ClickCasting\Warrior.lua
+Modules\RaidFrames\ClickCasting\Hunter.lua
+Modules\RaidFrames\ClickCasting\Rogue.lua
+Modules\RaidFrames\RaidFrames.lua
 
 # Core: /lazy command (load last)
 Core\Commands.lua
