@@ -1,5 +1,6 @@
 -- Modules/Keybinds/Layout.lua: the keyboard layout. Same for every class. Edit this.
--- See docs/KEYBINDS.md for the keyboard side.
+-- Portable: only keys every keyboard has (1-5, Q-T, A-G, Z-B, Shift, Ctrl). No Alt.
+-- Don't add keys a Voyager or a normal keyboard lacks. See docs/KEYBOARD.md.
 local _, ns = ...
 
 ns.Keybinds = {
@@ -14,14 +15,15 @@ ns.Keybinds = {
   movement = { E = "MOVEFORWARD", D = "MOVEBACKWARD", S = "STRAFELEFT", F = "STRAFERIGHT" },
 
   -- Anything else: key = binding action.
+  -- Party targeting is on Shift+1-5 so it works without an Alt key (Voyager has only 2 thumb keys).
   extra = {
     ["CTRL-G"] = "MULTIACTIONBAR2BUTTON1", -- Action Bar 3 slot 1 (Hearthstone, see ActionBars/Slots.lua)
     ["V"] = "MULTIACTIONBAR2BUTTON2",      -- Action Bar 3 slot 2 (combat racial, see ActionBars/Races/)
     ["B"] = "MULTIACTIONBAR2BUTTON3",      -- Action Bar 3 slot 3 (utility racial)
-    ["ALT-1"] = "TARGETSELF",
-    ["ALT-2"] = "TARGETPARTYMEMBER1",
-    ["ALT-3"] = "TARGETPARTYMEMBER2",
-    ["ALT-4"] = "TARGETPARTYMEMBER3",
-    ["ALT-5"] = "TARGETPARTYMEMBER4",
+    ["SHIFT-1"] = "TARGETSELF",
+    ["SHIFT-2"] = "TARGETPARTYMEMBER1",
+    ["SHIFT-3"] = "TARGETPARTYMEMBER2",
+    ["SHIFT-4"] = "TARGETPARTYMEMBER3",
+    ["SHIFT-5"] = "TARGETPARTYMEMBER4",
   },
 }

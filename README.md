@@ -2,7 +2,7 @@
 
 My plug-and-play UI setup for World of Warcraft: Forever. Install it on any computer, type `/lazy`, and the UI comes out the same every time. When I change something, I update it here and every computer gets the change through WowUp.
 
-> **Built mainly for a split keyboard** (ZSA Moonlander). The whole layout is designed so the left half does everything: ESDF movement, abilities around it, and Shift / Ctrl / Alt on the left thumb cluster. The right hand stays on the mouse and only types in chat. It works on a normal keyboard too, but the thumb modifiers are what make it comfortable.
+> **Built for split keyboards, works on any keyboard.** The left half does everything: ESDF movement, abilities around it, Shift on the outer pinky column, Space and Ctrl on the thumbs, party targeting on Shift+1–5. The right hand stays on the mouse and only types in chat. Only keys every keyboard has are bound, so it works the same on a ZSA Moonlander, a ZSA Voyager, other split boards, or a normal keyboard.
 
 Today it sets up your game options, your Edit Mode layout (bar and frame positions), left-hand keybinds, and fills your action bars for whatever class you are playing.
 
@@ -24,7 +24,7 @@ If the addon list shows LazyBars as out of date, tick **Load out of date AddOns*
 
 ## First-time setup
 
-1. **Keyboard:** set up a gaming layer on your split keyboard (recommended). See [docs/ORYX.md](docs/ORYX.md) for the Moonlander / Oryx layer.
+1. **Keyboard:** set up a gaming layer on your split keyboard (recommended). Two layers: [docs/KEYBOARD.md](docs/KEYBOARD.md) is the keyboard (Oryx) layer, which key sends what; [docs/KEYBINDS.md](docs/KEYBINDS.md) is the WoW layer, what each key and click does.
 2. **Game options:** Esc → Options → Keybindings: turn **Character Specific Keybindings** off. Esc → Options → Action Bars: turn on **Action Bar 2** and **Action Bar 3** (do this on each character).
 3. **In game, out of combat:** type `/lazy`.
 
@@ -70,7 +70,7 @@ Movement is **ESDF** (E forward, D back, S/F strafe). Turn with the mouse.
 | Ctrl+G | Hearthstone | |
 | V | Combat racial (every form) | War Stomp |
 | B | Utility racial | Cultivation |
-| Alt+1 … Alt+5 | Target yourself, party members 1–4 | |
+| Shift+1 … Shift+5 | Target yourself, party members 1–4 | |
 
 ## How it works
 
@@ -116,8 +116,8 @@ Modules/
     Options.lua              native raid frame options  <- edit
     ClickCasting/Druid.lua … click-cast spells per class  <- edit
     RaidFrames.lua           applies them
-docs/ORYX.md                 Moonlander / Oryx layer (diagram + steps)
-docs/KEYBINDS.md             in-game binds, no-addon fallback
+docs/KEYBOARD.md             layer 1: keyboard / Oryx (Moonlander, Voyager)
+docs/KEYBINDS.md             layer 2: WoW keys + click casting, no-addon fallback
 ```
 
 Dependencies only point one way: Modules use Lib and Core; Lib uses Core; Core uses nothing.

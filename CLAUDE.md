@@ -2,7 +2,7 @@
 
 Erik's personal plug-and-play UI setup for WoW: Forever. Goal: install on any computer, type `/lazy`, get the identical UI. When Erik changes his setup, the change is captured here and distributed via a public GitHub repo (er1cAk/wow-lazy) installed with WowUp on several computers; releases are built by the BigWigs packager on `v*` tags.
 
-**Designed mainly for a split keyboard (ZSA Moonlander, configured in Oryx).** Left half does everything: ESDF movement, abilities around it, Shift/Ctrl/Alt on the left thumb cluster; right hand on the mouse, right half only for typing. Keep new keybinds reachable from the left half without stretching, and keep modifiers on the thumbs. Normal keyboards are a secondary target.
+**Built for split keyboards, portable to any keyboard.** Erik uses a ZSA Moonlander (may switch to a Voyager) and wants the repo usable by others. Left half does everything: ESDF movement, abilities around it, outer pinky column = Esc, Tab, Backspace, Shift (Erik's own), thumbs = Space (closest key) + Ctrl, no Alt needed (party targeting on Shift+1–5; Moonlander: extra row under Z = Ctrl, Alt like a normal keyboard, layer-switch/hold keys moved to the arrows; Alt only needed for Alt+click buffs); right half only for typing. **Only bind keys every keyboard has** (number row 1–5, letter rows Q–T / A–G / Z–B, Shift, Ctrl, Space) and design for the smallest common split board (Voyager: 6 columns, 4 rows, 2 thumb keys). No tap-hold on the WoW layer.
 
 ## Map
 
@@ -30,8 +30,8 @@ Erik's personal plug-and-play UI setup for WoW: Forever. Goal: install on any co
 | `Modules/RaidFrames/Options.lua` | `ns.RaidFrames = { cvars, clickCasting = {} }`: native raid frame CVars. |
 | `Modules/RaidFrames/ClickCasting/*.lua` | One file per class: `{ button, mods, spell }` list, same mouse scheme for every class (see file header). |
 | `Modules/RaidFrames/RaidFrames.lua` | Module `raidframes` (order 40): applies CVars, merges click bindings into the current `C_ClickBindings` profile (keeps plain target/menu). Modifier masks learned by probing `GetStringFromModifiers`. `export` dumps options + spell bindings. |
-| `docs/ORYX.md` | Moonlander/Oryx WoW layer: diagram + steps. Keep in sync with `Modules/Keybinds/Layout.lua`. |
-| `docs/KEYBINDS.md` | In-game bind setup order and a no-addon `/run` fallback. |
+| `docs/KEYBOARD.md` | **Layer 1 (keyboard/Oryx):** which physical key sends which keystroke. Portable diagram, Oryx steps (Moonlander/Voyager). |
+| `docs/KEYBINDS.md` | **Layer 2 (WoW):** what each key, modifier and raid-frame click does; setup order; no-addon `/run` fallback. Keep in sync with `Modules/Keybinds/Layout.lua` and the click-casting files. |
 | `README.md` | User-facing description, structure, usage, limitations, known issues, roadmap. |
 | `CHANGELOG.md` | Version history. |
 | `.pkgmeta`, `.github/workflows/build-addon-release.yml` | Packaging and release. |
@@ -62,7 +62,7 @@ Create `Modules/<Name>/` with a data file and a logic file calling `ns.RegisterM
 
 ## Status
 
-- v1.1.0 (feature-based restructure, racials) merged via PR #1. v1.2.0 Settings + EditMode on branch `editmode-settings` (PR #2); RaidFrames on `native-raidframes` stacked on it; CI Node 24 fix in PR #3. Untested in game; no Lua syntax checker was available.
+- v1.1.0 (feature-based restructure, racials) merged via PR #1. v1.2.0 Settings + EditMode on branch `editmode-settings` (PR #2); RaidFrames in PR #4; portable keyboard docs (two layers, no Alt) in PR #5, which includes #4. CI Node 24 fix merged (#3). Untested in game; no Lua syntax checker was available.
 - Pushing tags from the Claude session was blocked (HTTP 403); Erik pushes tags from his own machine.
 
 ## Open work / ideas
