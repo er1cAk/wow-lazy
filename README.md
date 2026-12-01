@@ -64,7 +64,10 @@ After each run, Lazy prints one line per part, with what it did and what went wr
 ```
 Lazy: settings ok - 8 set
 Lazy: binds ok - 31 keys bound
-Lazy: bars warning - 28 spells placed; not learned yet (run /lazy again later): Rip, Dash
+Lazy: bars warning - 28 spells placed; 3 not learned yet (run /lazy again when you learn them)
+    Tiger's Fury - level 24
+    Dash - level 26
+    Feral Charge - talent
 Lazy: editmode skipped - Edit Mode isn't available in this client
 Lazy: raidframes ok - frame options set; 8 click bindings
 Lazy: done: 3 ok, 1 warning, 0 failed, 1 skipped.
