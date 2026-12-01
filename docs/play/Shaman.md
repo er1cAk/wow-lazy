@@ -1,0 +1,48 @@
+# Shaman
+
+Totems on **1** Searing (damage) · **2** Strength of Earth / Stoneskin · **3** Mana Spring / Healing Stream. Drop them at the start of a fight; they stay where you put them.
+
+Before you go: **Ctrl W** Water / Lightning Shield, **Ctrl R** weapon buff (Windfury, Flametongue or Rockbiter). **C** Ghost Wolf to travel.
+
+## Enhancement (melee, levelling)
+
+1. **Before:** **Ctrl W** shield, **Ctrl R** weapon buff.
+2. **Open:** **W** Lightning Bolt to pull, then **1** Searing Totem as it walks in.
+3. **Loop:**
+   - **Q** Stormstrike whenever ready.
+   - **R** Flame Shock once.
+   - **A** Earth Shock to interrupt a cast (or for damage).
+   - Auto-attack does the rest.
+4. **Mob running away:** **G** Frost Shock slows it.
+5. **Hard fight:** **X** Shamanistic Rage / Elemental Mastery.
+
+## Elemental (caster)
+
+Pull with **W** Lightning Bolt, **R** Flame Shock, then **W** again. **T** Chain Lightning on groups. **A** Earth Shock to interrupt, **G** Frost Shock to slow. **X** Elemental Mastery before a big Lightning Bolt.
+
+## Restoration (healer)
+
+Heal with the **mouse on party frames**:
+
+| Click | Spell |
+|---|---|
+| Shift + Left | Lesser Healing Wave (fast) |
+| Shift + Right | Chain Heal (several people) |
+| Ctrl + Left | Healing Wave (big) |
+| Ctrl + Right | Cure Poison |
+| Middle | Cure Disease |
+| Shift + Middle | Ancestral Spirit |
+
+Drop **3** Mana Spring before the pull. Chain Heal when several are hurt, Healing Wave for the tank.
+
+No frames? **Shift W** Lesser Healing Wave, **Shift R** Chain Heal, **Shift Q** Healing Wave, with **Shift 1–5** to pick who.
+
+## In trouble
+
+- **Shift Q** Healing Wave on yourself.
+- **Shift T** Earthbind Totem: slows everything near it, walk away.
+- Racials on **V** / **B**.
+
+## After the fight
+
+Drink. **Ctrl G** Hearthstone home.

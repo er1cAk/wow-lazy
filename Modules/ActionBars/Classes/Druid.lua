@@ -1,28 +1,52 @@
 -- Modules/ActionBars/Classes/Druid.lua: druid action bars. Edit this.
--- Same job per key on every class (see Keybinds/Layout.lua):
---   Fight  W builder | R second attack | Q opener | T finisher | G execute/taunt | X cooldown | C mobility | A interrupt/stealth | Z pull
---   Shift  W heal/defend 1 | R heal/defend 2 | Q emergency | T crowd control | G dispel / cleanse
---   Ctrl   W buff 1 | R buff 2 | Q mount / travel | T food, water, conjure | G Hearthstone (automatic)
---   Modes  1 2 3 forms / stances / auras / aspects / totems / pets   (V B = racials, see Races/)
--- An entry is a spell name, {"First choice", "Fallback"}, or { normal = "Claw", stealth = "Ravage" }
--- (one key, a different spell while stealthed). false = leave that button empty.
+-- Written the way the keys sit on the keyboard. Every class gives each key the same job:
+--   Fight   Q opener   W builder   R second attack   T finisher
+--           A interrupt / stealth   G execute / taunt
+--           Z pull     X cooldown  C mobility
+--   Shift + Q emergency   W heal/defend 1   R heal/defend 2   T crowd control   G dispel
+--   Ctrl  + Q mount/travel   W buff 1   R buff 2   T food/water/conjure   G Hearthstone (automatic)
+--   Modes   1 2 3 forms / stances / auras / aspects / totems / pets   (V B racials: see Races/)
+-- A spell is a name, { "First choice", "Fallback" }, or { normal = "Claw", stealth = "Ravage" }
+-- (a different spell while stealthed). Leave a key out to keep its button empty.
 -- The highest known rank is used; unlearned spells are skipped and listed in chat.
 local _, ns = ...
 local S = ns.ActionBars.SLOT
 
 ns.ActionBars.CLASSES.DRUID = {
   -- Fight, caster (no form)
-  [S.MAIN] = { "Wrath", "Moonfire", "Starfire", "Insect Swarm", "Hurricane", "Innervate", "Barkskin", "Hibernate", "Faerie Fire" },
+  [S.MAIN] = {
+    Q = "Starfire",  W = "Wrath",  R = "Moonfire",  T = "Insect Swarm",
+    A = "Hibernate",  G = "Hurricane",
+    Z = "Faerie Fire",  X = "Innervate",  C = "Barkskin",
+  },
   -- Fight, Cat Form (W/R turn into Ravage/Pounce while prowling)
-  [S.FORM1] = { { normal = "Claw", stealth = "Ravage" }, { normal = "Rake", stealth = "Pounce" }, "Shred", "Rip", "Ferocious Bite", "Tiger's Fury", "Dash", "Prowl", "Faerie Fire (Feral)" },
+  [S.FORM1] = {
+    Q = "Shred",  W = { normal = "Claw", stealth = "Ravage" },  R = { normal = "Rake", stealth = "Pounce" },  T = "Rip",
+    A = "Prowl",  G = "Ferocious Bite",
+    Z = "Faerie Fire (Feral)",  X = "Tiger's Fury",  C = "Dash",
+  },
   -- Fight, prowling (only if the client swaps bars for Prowl)
-  [S.FORM2] = { { "Ravage", "Claw" }, { "Pounce", "Rake" }, "Shred", "Rip", "Ferocious Bite", "Tiger's Fury", "Dash", "Prowl", "Faerie Fire (Feral)" },
+  [S.FORM2] = {
+    Q = "Shred",  W = { "Ravage", "Claw" },  R = { "Pounce", "Rake" },  T = "Rip",
+    A = "Prowl",  G = "Ferocious Bite",
+    Z = "Faerie Fire (Feral)",  X = "Tiger's Fury",  C = "Dash",
+  },
   -- Fight, Bear Form
-  [S.FORM3] = { "Maul", "Swipe", "Demoralizing Roar", "Challenging Roar", "Growl", "Enrage", "Feral Charge", "Bash", "Faerie Fire (Feral)" },
+  [S.FORM3] = {
+    Q = "Demoralizing Roar",  W = "Maul",  R = "Swipe",  T = "Challenging Roar",
+    A = "Bash",  G = "Growl",
+    Z = "Faerie Fire (Feral)",  X = "Enrage",  C = "Feral Charge",
+  },
   -- Shift: heal, defend, control
-  [S.SHIFT] = { "Rejuvenation", "Regrowth", "Healing Touch", "Entangling Roots", { "Remove Curse", "Abolish Poison", "Cure Poison" } },
+  [S.SHIFT] = {
+    Q = "Healing Touch",  W = "Rejuvenation",  R = "Regrowth",  T = "Entangling Roots",  G = { "Remove Curse", "Abolish Poison", "Cure Poison" },
+  },
   -- Ctrl: buffs, utility
-  [S.CTRL] = { "Mark of the Wild", "Thorns", "Aquatic Form", "Omen of Clarity" },
+  [S.CTRL] = {
+    Q = "Aquatic Form",  W = "Mark of the Wild",  R = "Thorns",  T = "Omen of Clarity",
+  },
   -- Modes: forms
-  [S.MODES] = { "Cat Form", { "Dire Bear Form", "Bear Form" }, { "Moonkin Form", "Travel Form" } },
+  [S.MODES] = {
+    ["1"] = "Cat Form",  ["2"] = { "Dire Bear Form", "Bear Form" },  ["3"] = { "Moonkin Form", "Travel Form" },
+  },
 }

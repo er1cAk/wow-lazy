@@ -4,11 +4,22 @@ My plug-and-play UI setup for World of Warcraft: Forever. Install it on any comp
 
 > **Built for split keyboards, works on any keyboard.** The left half does everything: ESDF movement, abilities around it, Shift on the outer pinky column, Space and Ctrl on the thumbs, party targeting on Shift+1–5. The right hand stays on the mouse and only types in chat. Only keys every keyboard has are bound, so it works the same on a ZSA Moonlander, a ZSA Voyager, other split boards, or a normal keyboard.
 
-Today it sets up your game options, your Edit Mode layout (bar and frame positions), left-hand keybinds, and fills your action bars for whatever class you are playing.
+**For lazy players:** install, type `/lazy`, play. Keybinds, bars, bar positions, game options, raid frames and click casting are done for you, on every character and every computer.
 
-Keys are bound to action bar **slots**, and every slot has the same **role** on every class: W is always your main filler, T your finisher, Shift+T your crowd control, Ctrl+W your main buff, and so on. Switch characters and your hands already know where things are.
+Every key has the **same job on every class**: W is always your main button, T your big hit, Shift+T your crowd control, Ctrl+W your main buff. Switch characters and your hands already know where things are.
+
+- **How to fight with it**, class by class: [docs/play/](docs/play/README.md) (Druid, Warrior, Priest, Paladin, Hunter, Shaman, Mage)
+- **Why it's built this way:** [docs/DESIGN.md](docs/DESIGN.md)
+- **Every key of every class:** [docs/CLASSES.md](docs/CLASSES.md)
 
 > Status: early and **untested in game**. Spell names come from Classic and may differ in Forever. Expect a few empty slots until the names are fixed.
+
+## Lazy start
+
+1. Install with WowUp (below).
+2. Esc → Options → Keybindings: turn **Character Specific Keybindings** off.
+3. Out of combat, type `/lazy`. Do it once per character, and again when you learn new spells.
+4. Open your class's [play guide](docs/play/README.md) and go.
 
 ## Install
 
@@ -53,12 +64,12 @@ Four bars, one per keyboard layer, stacked and centered at the bottom of the scr
 
 | Key | Plain — **Fight** bar | **Shift** + | **Ctrl** + |
 |---|---|---|---|
+| Q | opener | emergency | mount / travel |
 | W | builder | heal / defend 1 | buff 1 |
 | R | second attack | heal / defend 2 | buff 2 |
-| Q | opener | emergency | mount / travel |
 | T | finisher | crowd control | food / water / conjure |
-| G | execute / taunt | dispel / cleanse | Hearthstone |
-| X · C · A · Z | cooldown · mobility · interrupt / stealth · pull | | |
+| A · G | interrupt / stealth · execute / taunt | · dispel | · Hearthstone |
+| Z · X · C | pull · cooldown · mobility | | |
 | 1 2 3 · V B | **Modes** bar: forms / stances / auras / aspects / totems / pets · racials | target self, party 1–2 | |
 | 4 5 | | target party 3–4 | |
 
@@ -67,7 +78,7 @@ Movement is **ESDF**. Buttons sit in keyboard order (Fight bar: Q W R T · A G �
 ## How it works
 
 - `/lazy bars` reads your class, looks up that class's plan in `Modules/ActionBars/Classes/<Class>.lua`, and scans your spellbook.
-- Each slot lists one or more spells in order of preference. The first one the character knows is placed, so the bars follow your talents (for example the warrior strike slot tries Mortal Strike, then Bloodthirst, then Shield Slam).
+- Each key lists one or more spells in order of preference. The first one the character knows is placed, so the bars follow your talents (for example the warrior strike slot tries Mortal Strike, then Bloodthirst, then Shield Slam).
 - Spells always go in at their **highest known rank**.
 - Classes with forms or stances get each bar filled at once: druid Cat, Prowl and Bear bars; warrior Battle, Defensive and Berserker bars; rogue Stealth bar. Hybrid specs (feral cat/bear, fury/protection) are covered this way.
 - Racials go on the Modes bar (V = combat, B = utility), so they work in every form. Each race has its own file in `Modules/ActionBars/Races/`; the addon picks yours automatically.
@@ -84,6 +95,7 @@ Core/
   Commands.lua               the /lazy command
 Lib/                         shared, stateless helpers
   Log.lua                    chat output
+  KeyOrder.lua               which button each key sits on (keyboard order)
   Player.lua                 your class and race
   Spellbook.lua              finds known spells (highest rank, fallbacks)
   ActionSlot.lua             puts spells and items on action slots
@@ -95,7 +107,7 @@ Modules/
     Keybinds.lua             applies it
   ActionBars/                /lazy bars
     Slots.lua                bar slot numbers, fixed items (Hearthstone)
-    Classes/Druid.lua …      spells per slot, one file per class  <- edit
+    Classes/Druid.lua …      spells per key, one file per class  <- edit
     Races/Tauren.lua …       racial actives, one file per race (V, B)  <- edit
     ActionBars.lua           applies the plan for your class
   Settings/                  /lazy settings
@@ -108,6 +120,8 @@ Modules/
     Options.lua              native raid frame options  <- edit
     ClickCasting/Druid.lua … click-cast spells per class  <- edit
     RaidFrames.lua           applies them
+docs/DESIGN.md               why it's built this way
+docs/play/                   how to fight, one guide per class
 docs/KEYBOARD.md             layer 1: keyboard / Oryx (Moonlander, Voyager)
 docs/KEYBINDS.md             layer 2: WoW keys + click casting, no-addon fallback
 docs/CLASSES.md              every class, every key (generated by tools/gen_classes_md.py)
@@ -119,7 +133,7 @@ Dependencies only point one way: Modules use Lib and Core; Lib uses Core; Core u
 
 - **Change a key:** edit `Modules/Keybinds/Layout.lua`.
 - **Change a race's racials:** edit `Modules/ActionBars/Races/<Race>.lua`.
-- **Change a class's spells:** edit `Modules/ActionBars/Classes/<Class>.lua`. Each list is in key order W, R, Q, T, G, X, C, A, Z (Bar 2: 1, 2, 3, Shift W/R/Q/T/G, Ctrl W/R/Q/T). Use `{"Spell A", "Spell B"}` to give fallbacks.
+- **Change a class's spells:** edit `Modules/ActionBars/Classes/<Class>.lua`. Spells are written by the key you press, in keyboard rows (`Q = "Shred",  W = "Claw"`). Leave a key out to keep it empty. Use `{"Spell A", "Spell B"}` for fallbacks. Run `python3 tools/gen_classes_md.py` afterwards to refresh `docs/CLASSES.md`.
 - **Change game options:** edit `Modules/Settings/CVars.lua`. `/lazy export settings` shows your current values.
 - **Save your bar positions:** arrange the UI in Edit Mode and save it as a custom layout, type `/lazy export editmode`, copy the string into `Modules/EditMode/Layout.lua`, commit and release. Every computer gets the same layout on the next `/lazy`.
 - **Click casting:** edit `Modules/RaidFrames/ClickCasting/<Class>.lua`, or set it up in the game's Click Casting window and copy it with `/lazy export raidframes`. There's a file for every class.

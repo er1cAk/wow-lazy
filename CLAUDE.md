@@ -12,7 +12,7 @@ Erik's personal plug-and-play UI setup for WoW: Forever. Goal: install on any co
 | `Core/Init.lua` | Namespace, module registry (`ns.RegisterModule`, `ns.GetModule`), the module contract. No WoW logic. |
 | `Core/Commands.lua` | `/lazy` (all modules by `order`), `/lazy <name>`, `/lazy export <name>`, `/lazy help`; runs each module's optional `onLogin` on PLAYER_LOGIN. `pcall` per module. Loaded last. |
 | `Lib/Log.lua` | `ns.Log.Print`. |
-| `Lib/KeyOrder.lua` | Single source for button order: plans list spells by **job** (W R Q T G X C A Z), buttons sit in **keyboard order** (Fight Q W R T A G Z X C, Shift/Ctrl Q W R T G). `Button(kind, planIndex)`, `Keys(kind, prefix)`. Used by Keybinds and ActionBars. |
+| `Lib/KeyOrder.lua` | Single source for button order: buttons sit in **keyboard order** (Fight Q W R T A G Z X C, Shift/Ctrl Q W R T G, Modes 1 2 3 V B). `Button(kind, key)` → button number, `Keys(kind, prefix)`. Used by Keybinds and ActionBars. |
 | `Lib/Copy.lua` | `ns.Copy.Show(title, text)`: StaticPopup with a selected edit box for copying exports. |
 | `Lib/CVar.lua` | `ns.CVar.Get/Set/ApplyAll/Export`, shared by Settings and RaidFrames. |
 | `Lib/Player.lua` | `ns.Player.Class()`, `ns.Player.Race()` (upper-case tokens). |
@@ -22,8 +22,8 @@ Erik's personal plug-and-play UI setup for WoW: Forever. Goal: install on any co
 | `Modules/Keybinds/Layout.lua` | `ns.Keybinds.bars` (binding prefix + keys from KeyOrder), ESDF movement, Shift+1–5 targeting, `clear` (default 4–0, -, = and old Alt+1–5 unbound first). |
 | `Modules/Keybinds/Keybinds.lua` | Module `binds`: applies the layout, `SaveBindings(1)`. |
 | `Modules/ActionBars/Slots.lua` | Creates `ns.ActionBars` with `SLOT`, `CLEAR_FIRST`/`MANAGED`/`BAR_SIZE` (bars emptied before placing), `CLASSES = {}`, `RACES = {}`, `ITEMS` (Hearthstone). Loads first in the module. |
-| `Modules/ActionBars/Classes/*.lua` | One file per class: `[S.MAIN]`/`FORM1-3` (Fight), `[S.SHIFT]`, `[S.CTRL]`, `[S.MODES]`; `false` = empty button. |
-| `Modules/ActionBars/Races/*.lua` | One file per race (Erik wants each combination reviewable on its own), `ns.ActionBars.RACES.<RACETOKEN> = { [S.MODES+3] = combat (V), [S.MODES+4] = utility (B) }`. Keyed by upper-case `UnitRace` token (Undead = SCOURGE). Unknown token (Skyborne guessed) falls back to trying every race. Names from pre-launch guides. |
+| `Modules/ActionBars/Classes/*.lua` | One file per class: `[S.MAIN]`/`FORM1-3` (Fight), `[S.SHIFT]`, `[S.CTRL]`, `[S.MODES]`, each keyed by **physical key** in keyboard rows (`Q = "Shred"`, `["1"] = "Cat Form"`); omitted key = empty button. Ctrl G is the Hearthstone (`ITEMS`). |
+| `Modules/ActionBars/Races/*.lua` | One file per race (Erik wants each combination reviewable on its own), `ns.ActionBars.RACES.<RACETOKEN> = { V = combat, B = utility }` (Modes bar). Keyed by upper-case `UnitRace` token (Undead = SCOURGE). Unknown token (Skyborne guessed) falls back to trying every race. Names from pre-launch guides. |
 | `Modules/ActionBars/ActionBars.lua` | Module `bars`: `placeClass`, `placeRace`, `placeItems` via Lib helpers. |
 | `Modules/Settings/CVars.lua` | `ns.Settings.cvars`: CVar = value. |
 | `Modules/Settings/Settings.lua` | Module `settings` (order 5): sets known CVars, lists unknown; `export` shows current values. |
@@ -33,6 +33,8 @@ Erik's personal plug-and-play UI setup for WoW: Forever. Goal: install on any co
 | `Modules/RaidFrames/ClickCasting/*.lua` | One file per class: `{ button, mods, spell }` list, same mouse scheme for every class (see file header). |
 | `Modules/RaidFrames/RaidFrames.lua` | Module `raidframes` (order 40): applies CVars, merges click bindings into the current `C_ClickBindings` profile (keeps plain target/menu). Modifier masks learned by probing `GetStringFromModifiers`. `export` dumps options + spell bindings. |
 | `docs/KEYBOARD.md` | **Layer 1 (keyboard/Oryx):** which physical key sends which keystroke. Portable diagram, Oryx steps (Moonlander/Voyager). |
+| `docs/DESIGN.md` | Why Lazy is built this way (rules and decisions), for players. Update when a design decision changes. |
+| `docs/play/*.md` | One play guide per class (before → open → loop → in trouble → after), written by key. Keep in sync with the class files. Erik's audience: lazy players who want to type `/lazy` and play. |
 | `docs/CLASSES.md` | Every class, every key. **Generated** by `python3 tools/gen_classes_md.py` from the class/race files; rerun after editing them. |
 | `docs/KEYBINDS.md` | **Layer 2 (WoW):** what each key, modifier and raid-frame click does; setup order; no-addon `/run` fallback. Keep in sync with `Modules/Keybinds/Layout.lua` and the click-casting files. |
 | `README.md` | User-facing description, structure, usage, limitations, known issues, roadmap. |
@@ -56,7 +58,7 @@ Create `Modules/<Name>/` with a data file and a logic file calling `ns.RegisterM
 
 - Keys bind to action **slots**, never to spells; each slot has the same role on every class (see README table). Keep that contract.
 - A plan entry is a spell name, a list of fallbacks, or `{ normal, stealth }` (stealth-conditional macro, since Forever/Classic has no separate Prowl bar — Erik saw no switch); first known spell wins. Always highest rank (Erik confirmed).
-- **Four semantic bars, one per keyboard layer** (Erik's call: Apple-like, minimal, zero learning curve), stacked and centered: Modes (right bar, slots 25+: 1 2 3 forms/stances/auras/aspects/totems/pets, V B racials) / Ctrl (bar 3, slots 49+: buff1, buff2, mount/travel, food/conjure, Hearthstone) / Shift (bar 2, slots 61+: heal/defend 1, 2, emergency, CC, dispel) / Fight (main, 1+ and form bars 73/85/97: W builder, R second, Q opener, T finisher, G execute/taunt, X cooldown, C mobility, A interrupt/stealth, Z pull). Keep every key's job identical across classes and forms. Bars 5–8 hidden, free for later.
+- **Four semantic bars, one per keyboard layer** (Erik's call: Apple-like, minimal, zero learning curve), stacked and centered: Modes (right bar, slots 25+: 1 2 3 forms/stances/auras/aspects/totems/pets, V B racials) / Ctrl (bar 3, slots 49+: Q mount/travel, W buff 1, R buff 2, T food/conjure, G Hearthstone) / Shift (bar 2, slots 61+: Q emergency, W heal/defend 1, R heal/defend 2, T CC, G dispel) / Fight (main, 1+ and form bars 73/85/97: Q opener, W builder, R second, T finisher, A interrupt/stealth, G execute/taunt, Z pull, X cooldown, C mobility). Erik's rule: the keyboard layout is fixed; fill it with the most cognitive setup and write files by key. Keep every key's job identical across classes and forms. Bars 5–8 hidden, free for later.
 - Forms stay on our Modes bar, not the native stance bar (which is hidden via a state driver, re-applied on login): stance-bar order follows learn order and classes without stances would get dead keys.
 - Never act in combat (`InCombatLockdown` guard). No gameplay automation.
 - Erik wants one canonical copy of files; don't leave duplicate/backup files around.

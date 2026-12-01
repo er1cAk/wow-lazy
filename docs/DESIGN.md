@@ -1,0 +1,69 @@
+# Why Lazy looks the way it does
+
+Lazy is for people who want to log in, type `/lazy`, and play. Every choice below exists so you never have to think about your UI again.
+
+## The rules we kept
+
+**1. One command, same result everywhere.**
+`/lazy` sets keybinds, bars, bar positions, game options, raid frames and click casting. On a new computer, a new character or after a reinstall, it comes out identical. Changes are made once in this repo and reach every computer through WowUp.
+
+**2. The keyboard is fixed. We fill it.**
+We decided the keys first: the left hand does everything, the right hand stays on the mouse. Then we put the best spell on each key. The keyboard never changes to fit a class; the class fills the keyboard.
+
+- Movement: **E S D F** (one key to the right of WASD, so the fingers keep more keys around them).
+- Abilities: the keys around movement, **Q W R T · A G · Z X C**, plus **1 2 3** and **V B**.
+- Layers: **Shift** (outer pinky) and **Ctrl** (thumb). No Alt, because small split boards don't have a good spot for it.
+- Only keys every keyboard has. It works on a Moonlander, a Voyager or a normal keyboard.
+
+**3. Same key, same job, on every class.**
+Each key has a meaning, not a spell. Learn the meaning once and every character just works:
+
+| Key | Plain | Shift + | Ctrl + |
+|---|---|---|---|
+| **Q** | opener | emergency | mount / travel |
+| **W** | builder (your main button) | heal / defend 1 | buff 1 |
+| **R** | second attack (DoT, debuff) | heal / defend 2 | buff 2 |
+| **T** | finisher (big hit) | crowd control | food / water / conjure |
+| **A** | interrupt / stealth | | |
+| **G** | execute / taunt | dispel | Hearthstone |
+| **Z** | pull (ranged) | | |
+| **X** | cooldown | | |
+| **C** | mobility (charge, blink, sprint) | | |
+| **1 2 3** | forms, stances, auras, aspects, totems, pets | target self, party 1–2 | |
+| **V B** | racials (combat, utility) | | |
+
+Shift+3, Shift+4 and Shift+5 are not shown but target party 2–4.
+
+**4. The screen looks like your hand.**
+Four bars, stacked in the same order as the layers: Modes on top, then Ctrl, Shift, Fight at the bottom. Buttons sit left to right in keyboard order. If you look down, the button under your finger is the one on screen.
+
+**5. Forms don't change the keys.**
+In Cat, Bear, Battle Stance or rogue Stealth, only the Fight bar swaps, and every key keeps its job. W is Claw in Cat and Maul in Bear: both are "your main button".
+
+**6. Native first.**
+Blizzard's own raid frames, click casting, Edit Mode and bags instead of extra addons. Fewer addons, fewer things to break after a patch.
+
+**7. Small, readable files.**
+One file per class, one per race, one per click-casting class. Class files are written the way the keyboard looks:
+
+```lua
+Q = "Shred",  W = "Claw",  R = "Rake",  T = "Rip",
+A = "Prowl",  G = "Ferocious Bite",
+Z = "Faerie Fire (Feral)",  X = "Tiger's Fury",  C = "Dash",
+```
+
+**8. Set up, never play for you.**
+Lazy never acts in combat and automates nothing in a fight. It only arranges things.
+
+## Decisions along the way
+
+- **Buttons follow the keyboard, not a job list.** An early version listed spells by job (W R Q T…), so the bar read W R Q while the keyboard reads Q W E R T. Confusing. Now both match.
+- **Old number binds are cleared.** The game's 4–0 keys still pressed buttons (Rip showed up on 4). `/lazy` unbinds them.
+- **Forms live on 1 2 3, the stance bar is hidden.** The stance bar orders forms by when you learned them, and classes without forms would get dead keys. 1 2 3 is the same for everyone.
+- **Prowl swaps W and R by macro.** Forever doesn't switch to a separate bar while prowling, so Cat W/R cast Ravage/Pounce while stealthed.
+- **Bars are emptied before filling.** No duplicate Prowl or Mark of the Wild from older setups.
+- **Highest rank, first known spell.** A key can list fallbacks (`{ "Mortal Strike", "Bloodthirst" }`); whatever you know goes in, so the bars follow your talents.
+
+## Play guides
+
+How to actually fight with this layout, class by class: [play/](play/README.md).

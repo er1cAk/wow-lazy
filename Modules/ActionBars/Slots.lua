@@ -3,9 +3,10 @@
 --
 -- Four bars, one per keyboard layer, stacked on screen in the same order:
 --   MODES  (top)     1 2 3 V B          forms / stances / auras / aspects / totems / pets, racials
---   CTRL             Ctrl + W R Q T G   buffs and utility
---   SHIFT            Shift + W R Q T G  heal, defend, control
---   FIGHT  (bottom)  W R Q T G X C A Z  the rotation; swaps with form or stance (FORM1-3)
+--   CTRL             Ctrl + Q W R T G   travel, buffs, food, Hearthstone
+--   SHIFT            Shift + Q W R T G  heal, defend, control
+--   FIGHT  (bottom)  Q W R T A G Z X C  the rotation; swaps with form or stance (FORM1-3)
+-- Buttons sit in keyboard order (Lib/KeyOrder.lua); class files name the key directly.
 local _, ns = ...
 
 local SLOT = {
@@ -34,6 +35,6 @@ ns.ActionBars = {
   CLASSES = {}, -- filled by Classes/*.lua, keyed by class token (DRUID, WARRIOR, ...)
   RACES = {},   -- filled by Races/*.lua, keyed by upper-case race token (TAUREN, SCOURGE, ...)
   ITEMS = {     -- slot = itemID
-    [SLOT.CTRL + 4] = 6948, -- Hearthstone (Ctrl+G)
+    [SLOT.CTRL + 4] = 6948, -- Hearthstone (Ctrl+G, 5th button)
   },
 }

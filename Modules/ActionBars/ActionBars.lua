@@ -60,12 +60,23 @@ local function placeClass(book, missing)
   local class = ns.Player.Class()
   local plan = AB.CLASSES[class]
   if not plan then ns.Log.Print("no action bar plan for class " .. tostring(class) .. " yet.") return end
-  for start, list in pairs(plan) do
-    for i, choices in ipairs(list) do
-      local button = ns.KeyOrder.Button(kindOf(start), i)
-      if choices and button then place(book, start + button - 1, choices, missing) end -- false = empty button
+  for start, keys in pairs(plan) do
+    local kind = kindOf(start)
+    for key, choices in pairs(keys) do
+      local button = ns.KeyOrder.Button(kind, key)
+      if button then
+        place(book, start + button - 1, choices, missing)
+      else
+        missing[#missing + 1] = ("%s: key %s isn't on the %s bar"):format(class, tostring(key), kind)
+      end
     end
   end
+end
+
+-- Slot on the Modes bar for a racial key (V or B).
+local function raceSlot(key)
+  local button = ns.KeyOrder.Button("modes", key)
+  return button and (AB.SLOT.MODES + button - 1)
 end
 
 -- Uses Races/<Race>.lua. If the race token has no file (e.g. Skyborne's real token differs),
@@ -74,13 +85,17 @@ local function placeRace(book, missing)
   local race = ns.Player.Race()
   local plan = AB.RACES[race]
   if plan then
-    for slot, choices in pairs(plan) do place(book, slot, choices, missing) end
+    for key, choices in pairs(plan) do
+      local slot = raceSlot(key)
+      if slot then place(book, slot, choices, missing) end
+    end
     return
   end
   local placed = {}
   for _, other in pairs(AB.RACES) do
-    for slot, choices in pairs(other) do
-      local entry = not placed[slot] and ns.Spellbook.FindFirst(book, choices)
+    for key, choices in pairs(other) do
+      local slot = raceSlot(key)
+      local entry = slot and not placed[slot] and ns.Spellbook.FindFirst(book, choices)
       if entry then ns.ActionSlot.PlaceSpell(slot, entry); placed[slot] = true end
     end
   end
