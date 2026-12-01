@@ -21,8 +21,8 @@ local function help()
   end
 end
 
-SLASH_LAZYBARS1 = "/lazy"
-SlashCmdList.LAZYBARS = function(arg)
+SLASH_LAZY1 = "/lazy"
+SlashCmdList.LAZY = function(arg)
   arg = strtrim((arg or ""):lower())
   if arg == "help" then return help() end
 

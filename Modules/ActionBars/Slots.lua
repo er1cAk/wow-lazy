@@ -21,7 +21,7 @@ local SLOT = {
 ns.ActionBars = {
   SLOT = SLOT,
 
-  -- Bars LazyBars owns. /lazy bars empties them first, so nothing placed by hand
+  -- Bars Lazy owns. /lazy bars empties them first, so nothing placed by hand
   -- (or by an older plan) is left behind as a duplicate. Your other bars are not touched.
   -- Set to false to keep whatever is already on them.
   CLEAR_FIRST = true,

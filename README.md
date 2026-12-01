@@ -1,4 +1,4 @@
-# LazyBars
+# Lazy
 
 My plug-and-play UI setup for World of Warcraft: Forever. Install it on any computer, type `/lazy`, and the UI comes out the same every time. When I change something, I update it here and every computer gets the change through WowUp.
 
@@ -12,6 +12,8 @@ Keys are bound to action bar **slots**, and every slot has the same **role** on 
 
 ## Install
 
+> Renamed from LazyBars. If you installed the old version, delete the `AddOns/LazyBars` folder first.
+
 **With WowUp (recommended, updates automatically on every computer)**
 1. In WowUp choose **Get Addons → Install from URL**.
 2. Paste this repository's GitHub URL.
@@ -20,12 +22,12 @@ Keys are bound to action bar **slots**, and every slot has the same **role** on 
 **By hand**
 Download the zip from the latest GitHub release and unzip it into `World of Warcraft/_forever_/Interface/AddOns/` (the exact folder name for Forever may differ).
 
-If the addon list shows LazyBars as out of date, tick **Load out of date AddOns** on the character screen.
+If the addon list shows Lazy as out of date, tick **Load out of date AddOns** on the character screen.
 
 ## First-time setup
 
 1. **Keyboard:** set up a gaming layer on your split keyboard (recommended). Two layers: [docs/KEYBOARD.md](docs/KEYBOARD.md) is the keyboard (Oryx) layer, which key sends what; [docs/KEYBINDS.md](docs/KEYBINDS.md) is the WoW layer, what each key and click does.
-2. **Game options:** Esc → Options → Keybindings: turn **Character Specific Keybindings** off. The bars LazyBars uses are turned on by `/lazy`.
+2. **Game options:** Esc → Options → Keybindings: turn **Character Specific Keybindings** off. The bars Lazy uses are turned on by `/lazy`.
 3. **In game, out of combat:** type `/lazy`.
 
 Run `/lazy` once on each character. Run it again whenever you learn new spells.
@@ -76,7 +78,7 @@ Movement is **ESDF**. Only the Fight bar changes with form or stance (W is Claw 
 Grouped by feature: each module owns its logic and its data. Delete a module folder and the feature is gone.
 
 ```
-LazyBars.toc                 load order (Core -> Lib -> Modules -> Commands)
+Lazy.toc                 load order (Core -> Lib -> Modules -> Commands)
 Core/
   Init.lua                   namespace + module registry (no WoW logic)
   Commands.lua               the /lazy command
@@ -133,13 +135,13 @@ Dependencies only point one way: Modules use Lib and Core; Lib uses Core; Core u
   })
   ```
 
-  then list the files in `LazyBars.toc` before `Core\Commands.lua`. `/lazy` picks it up automatically.
+  then list the files in `Lazy.toc` before `Core\Commands.lua`. `/lazy` picks it up automatically.
 
 Commit and tag a new version; WowUp updates it on every computer.
 
 ## Native first
 
-The goal is as few addons as possible. LazyBars sets up Blizzard's own features instead:
+The goal is as few addons as possible. Lazy sets up Blizzard's own features instead:
 - **Party/raid frames + click casting** instead of VuhDo/HealBot (`/lazy raidframes`). Every class uses the same mouse scheme: Shift+Left quick heal, Shift+Right second heal, Ctrl+Left big heal, Ctrl+Right dispel, Middle second dispel, Shift+Ctrl+Left/Right buffs (no Alt needed), Shift+Middle emergency or resurrect. Plain left click still targets.
 - **Combined bags** instead of Bagnon, if Forever's client has the option (`combinedBags` in Settings).
 
@@ -150,7 +152,7 @@ Gap: native frames show fewer of your own buffs than VuhDo, so a missing Mark of
 - Must be run **out of combat** (WoW blocks bar and binding changes in combat).
 - `/lazy bars` **empties the bars it manages first** (Fight bar and its form/stance versions, Shift, Ctrl and Modes bars), so nothing you placed by hand stays behind as a duplicate. Your other bars (bar 5, bars 6–8) are left alone; the Edit Mode layout hides them. Set `CLEAR_FIRST = false` in `Modules/ActionBars/Slots.lua` to keep what's there.
 - `/lazy bars` turns on the bars it uses (Action Bar 2, 3 and the right bar).
-- Prowl: Classic clients don't switch to a separate bar while prowling, so Cat Form W and R are small character macros (`LB Claw`, `LB Rake`) that cast Ravage / Pounce while stealthed. They use 2 of your 18 character macro slots.
+- Prowl: Classic clients don't switch to a separate bar while prowling, so Cat Form W and R are small character macros (`Lazy Claw`, `Lazy Rake`) that cast Ravage / Pounce while stealthed. They use 2 of your 18 character macro slots.
 - Action bar contents are saved **per character**, so run `/lazy` on each one. Keybinds are account-wide.
 - It does not set up mounts or food that are items (except the Hearthstone), and does not move or resize bars.
 - It does not automate anything in combat; it only sets things up.

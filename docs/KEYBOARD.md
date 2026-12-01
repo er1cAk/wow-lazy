@@ -10,7 +10,7 @@ There are two separate layouts:
 Switching keyboards means redoing only layer 1. The WoW layer stays the same.
 
 
-LazyBars only binds keys that **every keyboard has**: the number row 1–5, the three letter rows (Q–T, A–G, Z–B), Shift, Ctrl and Space. No Alt key is needed. So the same in-game binds work on:
+Lazy only binds keys that **every keyboard has**: the number row 1–5, the three letter rows (Q–T, A–G, Z–B), Shift, Ctrl and Space. No Alt key is needed. So the same in-game binds work on:
 
 - a **ZSA Moonlander** or **ZSA Voyager** (configured in Oryx),
 - any other split keyboard with at least 6 columns per side and 2 thumb keys,
@@ -38,7 +38,7 @@ Designed for the smallest common board, the Voyager: 6 columns, 4 rows, 2 thumb 
  └───────┴───────┴───────┴───────┴───────┴───────┘
    Moonlander only, extra row under Z (like a normal keyboard's bottom row):
    ┌───────┬───────┐
-   │ Ctrl  │  Alt  │   layer-switch / hold keys move to the arrow keys (Alt isn't used by LazyBars)
+   │ Ctrl  │  Alt  │   layer-switch / hold keys move to the arrow keys (Alt isn't used by Lazy)
    └───────┴───────┘
                                  ┌───────┬───────┐
                  thumb keys →    │ Space │ Ctrl  │
@@ -50,7 +50,7 @@ Designed for the smallest common board, the Voyager: 6 columns, 4 rows, 2 thumb 
 - **ESDF** is movement. Abilities sit around it, so the fingers never leave home.
 - **Shift** on the outer pinky column, bottom row: hold it with the pinky for heals/defensives/CC, and **Shift+1–5** to target yourself and your party.
 - **Thumbs:** Space (jump) on the key closest to the keyboard, **Ctrl** next to it for buffs/utility. Every split board has at least these two.
-- **Moonlander:** the first two keys of the extra row under Z are **Ctrl** and **Alt**, where a normal keyboard has them. Move any layer-switch or hold keys from there to the arrow keys. LazyBars doesn't use Alt at all, so it's only there for typing habits.
+- **Moonlander:** the first two keys of the extra row under Z are **Ctrl** and **Alt**, where a normal keyboard has them. Move any layer-switch or hold keys from there to the arrow keys. Lazy doesn't use Alt at all, so it's only there for typing habits.
 - **Voyager:** no extra row, so Ctrl lives on the thumb next to Space.
 - **Right half:** normal letters and Enter, for chat.
 

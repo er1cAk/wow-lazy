@@ -1,4 +1,4 @@
-# Builds the LazyBars addon zip and publishes it as a GitHub release when a v* tag is pushed.
+# Builds the Lazy addon zip and publishes it as a GitHub release when a v* tag is pushed.
 # WowUp installs and updates the addon from these releases.
 name: Build addon release (WowUp)
 
@@ -12,7 +12,7 @@ permissions:
 
 jobs:
   build-and-publish:
-    name: Package LazyBars and publish release
+    name: Package Lazy and publish release
     runs-on: ubuntu-latest
     env:
       GITHUB_OAUTH: ${{ secrets.GITHUB_TOKEN }}
