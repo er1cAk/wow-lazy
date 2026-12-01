@@ -1,15 +1,15 @@
 -- Lib/KeyOrder.lua: the one place that knows where each key's button sits on screen.
 --
 -- Strict layout: the bars are a picture of the left half of the keyboard, one picture per layer,
--- side by side. Every key sits in its own column and row; movement keys (E S D F) and keys without a
+-- side by side, Shift | plain | Ctrl. Every key sits in its own column and row; movement keys (E S D F) and keys without a
 -- button are empty spots (hidden). Columns are the keyboard's columns, so on a Moonlander or Voyager
 -- (straight columns) every button is exactly above the one below it, like the keys.
 --
---         plain                Shift                Ctrl
---   [1] [2] [3] [4] [5]                                          number row
+--         Shift                plain                Ctrl
+--                         [1] [2] [3] [4] [5]                         number row
 --   [Q] [W]  .  [R] [T]   [Q] [W]  .  [R] [T]   [Q] [W]  .  [R] [T]   top row
---   [A]  .   .   .  [G]    .   .   .   .  [G]    .   .   .   .  [G]   home row
---   [Z] [X] [C] [V] [B]   [Z] [X] [C] [V]  .    [Z] [X] [C] [V]  .    bottom row
+--    .   .   .   .  [G]   [A]  .   .   .  [G]    .   .   .   .  [G]   home row
+--   [Z] [X] [C] [V]  .    [Z] [X] [C] [V] [B]   [Z] [X] [C] [V]  .    bottom row
 --
 -- Each bar is 6 buttons wide (the 6th column stays empty and is the gap between layers):
 --   numbers  plain number row        1 row  (bar 4)

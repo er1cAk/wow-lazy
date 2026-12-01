@@ -37,7 +37,7 @@ Shift+3, Shift+4 and Shift+5 are not shown but target party 2–4. Ctrl+1–5 dr
 **Your own buttons.** Potions, food and trinkets change every few levels, so Lazy leaves them to you: keys that are bound but whose buttons Lazy never touches. 4 and 5 for potions (fast, plain keys), Shift+Z X C V for combat items (Shift = defend), Ctrl+Z X C V for everyday items (Ctrl = out of combat). Empty buttons stay hidden. Ctrl+A is the interact key, Ctrl+B bags, Shift+B character.
 
 **4. The screen is your keyboard, strictly.**
-Every button sits at its key's spot: one small keyboard per layer (plain, Shift, Ctrl) side by side, rows are the keyboard's rows, columns its columns. Movement keys and keys without a button are empty spots, never filled by something else. A strict picture is easier on the mind: you never translate between the bar and your hand.
+Every button sits at its key's spot: one small keyboard per layer side by side, Shift on the left, plain in the middle, Ctrl on the right; rows are the keyboard's rows, columns its columns. Movement keys and keys without a button are empty spots, never filled by something else. A strict picture is easier on the mind: you never translate between the bar and your hand. The plain layer, used most, sits in the middle of the screen.
 
 **5. Forms don't change the keys.**
 In Cat, Bear, Battle Stance or rogue Stealth, only the Fight keys change, and every key keeps its job. W is Claw in Cat and Lacerate in Bear: both are "your main button".
