@@ -38,7 +38,7 @@ SlashCmdList.LAZYBARS = function(arg)
 
   if arg == "" then
     for _, m in ipairs(ns.modules) do call(m, "apply") end
-    Print("done. Turn on Action Bar 2 and 3 in Options > Action Bars if you can't see them.")
+    Print("done.")
     return
   end
 

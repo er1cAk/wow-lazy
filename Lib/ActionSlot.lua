@@ -25,6 +25,14 @@ function ns.ActionSlot.ClearRange(first, count)
   for slot = first, first + count - 1 do ns.ActionSlot.Clear(slot) end
 end
 
+-- Puts a macro (by index) on a slot.
+function ns.ActionSlot.PlaceMacro(slot, macroIndex)
+  ClearCursor()
+  PickupMacro(macroIndex)
+  PlaceAction(slot)
+  ClearCursor()
+end
+
 -- Returns true if the item was in your bags and got placed.
 function ns.ActionSlot.PlaceItem(slot, itemID)
   ClearCursor()

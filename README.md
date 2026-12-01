@@ -25,7 +25,7 @@ If the addon list shows LazyBars as out of date, tick **Load out of date AddOns*
 ## First-time setup
 
 1. **Keyboard:** set up a gaming layer on your split keyboard (recommended). Two layers: [docs/KEYBOARD.md](docs/KEYBOARD.md) is the keyboard (Oryx) layer, which key sends what; [docs/KEYBINDS.md](docs/KEYBINDS.md) is the WoW layer, what each key and click does.
-2. **Game options:** Esc → Options → Keybindings: turn **Character Specific Keybindings** off. Esc → Options → Action Bars: turn on **Action Bar 2** and **Action Bar 3** (do this on each character).
+2. **Game options:** Esc → Options → Keybindings: turn **Character Specific Keybindings** off. Action Bar 2 and 3 are turned on by `/lazy`.
 3. **In game, out of combat:** type `/lazy`.
 
 Run `/lazy` once on each character. Run it again whenever you learn new spells.
@@ -158,7 +158,8 @@ Gap: native frames show fewer of your own buffs than VuhDo, so a missing Mark of
 
 - Must be run **out of combat** (WoW blocks bar and binding changes in combat).
 - `/lazy bars` **empties the bars it manages first** (main bar, form/stance bars, Action Bar 2 and 3), so nothing you placed by hand stays behind as a duplicate. Your other bars (right side, bars 6–8) are left alone. Set `CLEAR_FIRST = false` in `Modules/ActionBars/Slots.lua` to keep what's there.
-- It cannot turn action bars on; do that in Options (or include them in your Edit Mode layout).
+- `/lazy bars` turns on Action Bar 2 and 3 itself.
+- Prowl: Classic clients don't switch to a separate bar while prowling, so Cat Form W and R are small character macros (`LB Claw`, `LB Rake`) that cast Ravage / Pounce while stealthed. They use 2 of your 18 character macro slots.
 - Action bar contents are saved **per character**, so run `/lazy` on each one. Keybinds are account-wide.
 - It does not set up mounts or food that are items (except the Hearthstone), and does not move or resize bars.
 - It does not automate anything in combat; it only sets things up.
