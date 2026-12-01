@@ -1,8 +1,8 @@
 -- Modules/ActionBars/Slots.lua: which action slots each bar uses (Classic numbering) and fixed items.
 -- Loaded first in this module; creates the module's data table.
 --
--- Strict keyboard layout (Lib/KeyOrder.lua has the picture): one small keyboard per layer, side by side,
--- every key at its own spot.
+-- Strict keyboard layout (Lib/KeyOrder.lua has the picture): one small keyboard per layer, side by side
+-- (Shift | plain | Ctrl), every key at its own spot.
 --   MODES   plain number row    1 2 3 (forms / stances / auras ...), 4 5 your potions
 --   MAIN    plain top + home    Q W R T, A G; the game swaps it for forms and stances (FORM1-3)
 --   BOTTOM  plain bottom row    Z X C (fight), V B (racials)

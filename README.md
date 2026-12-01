@@ -80,14 +80,14 @@ Lazy: done: 3 ok, 1 warning, 0 failed, 1 skipped.
 
 ## The layout
 
-The bars are a picture of your keyboard: every button sits at its key's spot, one small keyboard per layer (plain, Shift, Ctrl) side by side at the bottom of the screen. Rows are the keyboard's rows, columns its columns; movement keys and keys without a button are empty spots. Every key has the **same job on every class and in every form**, so a new character or a new form needs no learning.
+The bars are a picture of your keyboard: every button sits at its key's spot, one small keyboard per layer side by side at the bottom of the screen: Shift on the left, plain in the middle, Ctrl on the right. Rows are the keyboard's rows, columns its columns; movement keys and keys without a button are empty spots. Every key has the **same job on every class and in every form**, so a new character or a new form needs no learning.
 
 ```
-      plain                    Shift                    Ctrl
-[1] [2] [3] [4] [5]
+      Shift                    plain                    Ctrl
+                         [1] [2] [3] [4] [5]
 [Q] [W]  ·  [R] [T]      [Q] [W]  ·  [R] [T]      [Q] [W]  ·  [R] [T]
-[A]  ·   ·   ·  [G]       ·   ·   ·   ·  [G]       ·   ·   ·   ·  [G]
-[Z] [X] [C] [V] [B]      [Z] [X] [C] [V]  ·       [Z] [X] [C] [V]  ·
+ ·   ·   ·   ·  [G]      [A]  ·   ·   ·  [G]       ·   ·   ·   ·  [G]
+[Z] [X] [C] [V]  ·       [Z] [X] [C] [V] [B]      [Z] [X] [C] [V]  ·
 ```
 
 | Key | Plain | **Shift** + | **Ctrl** + |

@@ -4,17 +4,17 @@ What each keystroke or click does in the game. `/lazy` sets all of it; nothing h
 
 ## The screen is your keyboard
 
-Every button sits at its key's spot. One small keyboard per layer, side by side: plain, Shift, Ctrl. Columns are the keyboard's columns (straight on a Moonlander or Voyager), rows are its rows. E S D F are movement, so their spots stay empty, and so does every key without a button.
+Every button sits at its key's spot. One small keyboard per layer, side by side: Shift on the left, plain in the middle, Ctrl on the right. Columns are the keyboard's columns (straight on a Moonlander or Voyager), rows are its rows. E S D F are movement, so their spots stay empty, and so does every key without a button.
 
 ```
-          plain                       Shift                       Ctrl
- ┌──1──┬──2──┬──3──┬──4──┬──5──┐                                                        number row
- ├──Q──┼──W──┼─ · ─┼──R──┼──T──┤  ┌─⇧Q──┬─⇧W──┬─ · ─┬─⇧R──┬─⇧T──┐  ┌─^Q──┬─^W──┬─ · ─┬─^R──┬─^T──┐   top row
- ├──A──┼─ · ─┼─ · ─┼─ · ─┼──G──┤  ├─ · ─┼─ · ─┼─ · ─┼─ · ─┼─⇧G──┤  ├─ · ─┼─ · ─┼─ · ─┼─ · ─┼─^G──┤   home row
- ├──Z──┼──X──┼──C──┼──V──┼──B──┤  ├─⇧Z──┼─⇧X──┼─⇧C──┼─⇧V──┼─ · ─┤  ├─^Z──┼─^X──┼─^C──┼─^V──┼─ · ─┤   bottom row
+          Shift                       plain                       Ctrl
+                                  ┌──1──┬──2──┬──3──┬──4──┬──5──┐                      number row
+ ┌─⇧Q──┬─⇧W──┬─ · ─┬─⇧R──┬─⇧T──┐  ├──Q──┼──W──┼─ · ─┼──R──┼──T──┤  ┌─^Q──┬─^W──┬─ · ─┬─^R──┬─^T──┐   top row
+ ├─ · ─┼─ · ─┼─ · ─┼─ · ─┼─⇧G──┤  ├──A──┼─ · ─┼─ · ─┼─ · ─┼──G──┤  ├─ · ─┼─ · ─┼─ · ─┼─ · ─┼─^G──┤   home row
+ ├─⇧Z──┼─⇧X──┼─⇧C──┼─⇧V──┼─ · ─┤  ├──Z──┼──X──┼──C──┼──V──┼──B──┤  ├─^Z──┼─^X──┼─^C──┼─^V──┼─ · ─┤   bottom row
  └─────┴─────┴─────┴─────┴─────┘  └─────┴─────┴─────┴─────┴─────┘  └─────┴─────┴─────┴─────┴─────┘
-  1 2 3 forms · 4 5 your potions   heals · defend · control · dispel   buffs · food · Hearthstone
-  Q-G fight · Z X C fight · V B racials   Z X C V your combat items      Z X C V your everyday items
+ heals · defend · CC · dispel     1 2 3 forms · 4 5 your potions   buffs · food · Hearthstone
+ Z X C V your combat items        Q-G Z X C fight · V B racials    Z X C V your everyday items
 ```
 
 Behind it, 7 of the game's 8 bars, each 6 buttons wide (the empty 6th column is the gap between layers):
