@@ -1,5 +1,30 @@
 # Changelog
 
+## [1.2.0](https://github.com/er1cAk/wow-lazy/compare/v1.1.3...v1.2.0) (2026-12-01)
+
+
+### Features
+
+* automated releases with a changelog from Conventional Commits ([655f69e](https://github.com/er1cAk/wow-lazy/commit/655f69e30f184d8bf8ffd0c279c6f71b3f702b8e))
+* **bars:** item bars for your own potions, food and trinkets ([cf0c3b4](https://github.com/er1cAk/wow-lazy/commit/cf0c3b43558bfb9ced865dc04ffaa0de30582eb8))
+* **bars:** item bars for your own potions, food and trinkets ([c3b569f](https://github.com/er1cAk/wow-lazy/commit/c3b569f13bc7f64b40402e1f21b3ad36488b22a1))
+* **bars:** item bars for your own potions, food and trinkets ([f6c31bf](https://github.com/er1cAk/wow-lazy/commit/f6c31bf55f7eabb1c7c105f42da96ef36e1de8ef))
+* **bars:** item bars for your own potions, food and trinkets ([492797c](https://github.com/er1cAk/wow-lazy/commit/492797c87e42ca826cfc82b3effcf65065dca48f))
+* **binds:** move displaced game keys to Ctrl + right hand, unbind Shift + mouse wheel paging ([cf0c3b4](https://github.com/er1cAk/wow-lazy/commit/cf0c3b43558bfb9ced865dc04ffaa0de30582eb8))
+* **binds:** move displaced game keys to Ctrl + right hand, unbind Shift + mouse wheel paging ([c3b569f](https://github.com/er1cAk/wow-lazy/commit/c3b569f13bc7f64b40402e1f21b3ad36488b22a1))
+* **binds:** move displaced game keys to Ctrl + right hand, unbind Shift + mouse wheel paging ([f6c31bf](https://github.com/er1cAk/wow-lazy/commit/f6c31bf55f7eabb1c7c105f42da96ef36e1de8ef))
+* **binds:** move displaced game keys to Ctrl + right hand, unbind Shift + mouse wheel paging ([492797c](https://github.com/er1cAk/wow-lazy/commit/492797c87e42ca826cfc82b3effcf65065dca48f))
+* list spells not learned yet one per line, with the level they're learned at ([#14](https://github.com/er1cAk/wow-lazy/issues/14)) ([655f69e](https://github.com/er1cAk/wow-lazy/commit/655f69e30f184d8bf8ffd0c279c6f71b3f702b8e))
+* more game settings, docs/SETTINGS.md and /lazy export settings all ([#15](https://github.com/er1cAk/wow-lazy/issues/15)) ([655f69e](https://github.com/er1cAk/wow-lazy/commit/655f69e30f184d8bf8ffd0c279c6f71b3f702b8e))
+
+
+### Fixes
+
+* **binds:** E S D F keep moving with Shift or Ctrl held (the game's Ctrl+S muted sound) ([cf0c3b4](https://github.com/er1cAk/wow-lazy/commit/cf0c3b43558bfb9ced865dc04ffaa0de30582eb8))
+* **binds:** E S D F keep moving with Shift or Ctrl held (the game's Ctrl+S muted sound) ([c3b569f](https://github.com/er1cAk/wow-lazy/commit/c3b569f13bc7f64b40402e1f21b3ad36488b22a1))
+* **binds:** E S D F keep moving with Shift or Ctrl held (the game's Ctrl+S muted sound) ([f6c31bf](https://github.com/er1cAk/wow-lazy/commit/f6c31bf55f7eabb1c7c105f42da96ef36e1de8ef))
+* **binds:** E S D F keep moving with Shift or Ctrl held (the game's Ctrl+S muted sound) ([492797c](https://github.com/er1cAk/wow-lazy/commit/492797c87e42ca826cfc82b3effcf65065dca48f))
+
 ## v1.1.1 – v1.1.3 — 2026-12-01
 - `/lazy` prints one status line per part (ok, warning, skipped, FAILED) with what it did and what's missing, then a summary. `/lazy log` copies the full report.
 - `/lazy export settings` now copies every setting you changed from the game default (graphics and account values left out), to use as the baseline in `CVars.lua`.
