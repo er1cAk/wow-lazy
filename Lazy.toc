@@ -12,6 +12,7 @@ Core\Init.lua
 
 # Lib: shared stateless helpers
 Lib\Log.lua
+Lib\KeyOrder.lua
 Lib\Player.lua
 Lib\Spellbook.lua
 Lib\Macro.lua

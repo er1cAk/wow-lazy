@@ -10,15 +10,16 @@ Erik's personal plug-and-play UI setup for WoW: Forever. Goal: install on any co
 |---|---|
 | `Lazy.toc` | Manifest and **load order** (Core/Init → Lib → Modules → Core/Commands). New files must be listed here. Interface `16001, 11507` is a guess for Forever; verify in game (`/dump select(4, GetBuildInfo())`). |
 | `Core/Init.lua` | Namespace, module registry (`ns.RegisterModule`, `ns.GetModule`), the module contract. No WoW logic. |
-| `Core/Commands.lua` | `/lazy` (all modules by `order`), `/lazy <name>`, `/lazy export <name>`, `/lazy help`. `pcall` per module. Loaded last. |
+| `Core/Commands.lua` | `/lazy` (all modules by `order`), `/lazy <name>`, `/lazy export <name>`, `/lazy help`; runs each module's optional `onLogin` on PLAYER_LOGIN. `pcall` per module. Loaded last. |
 | `Lib/Log.lua` | `ns.Log.Print`. |
+| `Lib/KeyOrder.lua` | Single source for button order: plans list spells by **job** (W R Q T G X C A Z), buttons sit in **keyboard order** (Fight Q W R T A G Z X C, Shift/Ctrl Q W R T G). `Button(kind, planIndex)`, `Keys(kind, prefix)`. Used by Keybinds and ActionBars. |
 | `Lib/Copy.lua` | `ns.Copy.Show(title, text)`: StaticPopup with a selected edit box for copying exports. |
 | `Lib/CVar.lua` | `ns.CVar.Get/Set/ApplyAll/Export`, shared by Settings and RaidFrames. |
 | `Lib/Player.lua` | `ns.Player.Class()`, `ns.Player.Race()` (upper-case tokens). |
 | `Lib/Macro.lua` | `ns.Macro.Ensure(name, body)` (per-character `Lazy ` macros), `StealthBody`. |
 | `Lib/ActionSlot.lua` | `ns.ActionSlot.PlaceSpell(slot, entry)`, `PlaceMacro`, `PlaceItem(slot, itemID)`, `Clear(slot)`, `ClearRange(first, count)`. |
 | `Lib/Spellbook.lua` | `ns.Spellbook.Scan/FindFirst/Pickup` (entries carry `spellID`; `FindFirst` resolves a name or fallback list) (modern C_SpellBook + Classic fallback). Stateless. |
-| `Modules/Keybinds/Layout.lua` | `ns.Keybinds.bars` (binding prefix + keys per bar), ESDF movement, Shift+1–5 targeting. |
+| `Modules/Keybinds/Layout.lua` | `ns.Keybinds.bars` (binding prefix + keys from KeyOrder), ESDF movement, Shift+1–5 targeting, `clear` (default 4–0, -, = and old Alt+1–5 unbound first). |
 | `Modules/Keybinds/Keybinds.lua` | Module `binds`: applies the layout, `SaveBindings(1)`. |
 | `Modules/ActionBars/Slots.lua` | Creates `ns.ActionBars` with `SLOT`, `CLEAR_FIRST`/`MANAGED`/`BAR_SIZE` (bars emptied before placing), `CLASSES = {}`, `RACES = {}`, `ITEMS` (Hearthstone). Loads first in the module. |
 | `Modules/ActionBars/Classes/*.lua` | One file per class: `[S.MAIN]`/`FORM1-3` (Fight), `[S.SHIFT]`, `[S.CTRL]`, `[S.MODES]`; `false` = empty button. |
@@ -44,7 +45,7 @@ Erik's personal plug-and-play UI setup for WoW: Forever. Goal: install on any co
 - **Core** stays tiny: registry + `/lazy` dispatch, no WoW knowledge.
 - **Lib** holds shared, stateless helpers. Dependencies point Modules → Lib → Core only.
 - Module data lives in its own namespace table (`ns.Keybinds`, `ns.ActionBars`), not loose on `ns`.
-- Contract: `{ name, order, description, apply, export? }`.
+- Contract: `{ name, order, description, apply, export?, onLogin? }`.
 - Anything two modules need goes into `Lib/` (e.g. first-known-spell lookup, slot placement, player class/race, CVars). Modules don't call WoW APIs for these directly.
 
 ## Adding a part of the UI
@@ -56,7 +57,7 @@ Create `Modules/<Name>/` with a data file and a logic file calling `ns.RegisterM
 - Keys bind to action **slots**, never to spells; each slot has the same role on every class (see README table). Keep that contract.
 - A plan entry is a spell name, a list of fallbacks, or `{ normal, stealth }` (stealth-conditional macro, since Forever/Classic has no separate Prowl bar — Erik saw no switch); first known spell wins. Always highest rank (Erik confirmed).
 - **Four semantic bars, one per keyboard layer** (Erik's call: Apple-like, minimal, zero learning curve), stacked and centered: Modes (right bar, slots 25+: 1 2 3 forms/stances/auras/aspects/totems/pets, V B racials) / Ctrl (bar 3, slots 49+: buff1, buff2, mount/travel, food/conjure, Hearthstone) / Shift (bar 2, slots 61+: heal/defend 1, 2, emergency, CC, dispel) / Fight (main, 1+ and form bars 73/85/97: W builder, R second, Q opener, T finisher, G execute/taunt, X cooldown, C mobility, A interrupt/stealth, Z pull). Keep every key's job identical across classes and forms. Bars 5–8 hidden, free for later.
-- Forms stay on our Modes bar, not the native stance bar: stance-bar order follows learn order and classes without stances would get dead keys.
+- Forms stay on our Modes bar, not the native stance bar (which is hidden via a state driver, re-applied on login): stance-bar order follows learn order and classes without stances would get dead keys.
 - Never act in combat (`InCombatLockdown` guard). No gameplay automation.
 - Erik wants one canonical copy of files; don't leave duplicate/backup files around.
 - Erik prefers short answers without recaps.

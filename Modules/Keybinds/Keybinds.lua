@@ -7,6 +7,7 @@ ns.RegisterModule({
   description = "keybinds (whole account)",
   apply = function()
     local L = ns.Keybinds
+    for _, key in ipairs(L.clear or {}) do SetBinding(key) end -- no action = unbound
     for key, action in pairs(L.movement) do SetBinding(key, action) end
     for _, bar in ipairs(L.bars) do
       for i, key in ipairs(bar.keys) do SetBinding(key, bar.binding .. i) end

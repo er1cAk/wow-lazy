@@ -1,6 +1,9 @@
 # Changelog
 
 ## Unreleased
+- Buttons now sit in keyboard order: Fight bar Q W R T · A G · Z X C, Shift/Ctrl bars Q W R T G. Each key keeps its job.
+- The game's default number keys 4–0, -, = and old Alt+1–5 binds are cleared, so buttons answer only to their Lazy key (Rip no longer also on 4).
+- The game's stance bar is hidden (forms are on the Modes bar), and stays hidden after reloads.
 - Fix: `/lazy bars` failed with "attempt to call a nil value" in `Lib/ActionSlot.lua` (PickupItem moved to `C_Item.PickupItem` in the modern client).
 - Removed `useCompactPartyFrames`, which Forever doesn't have.
 - Renamed to **Lazy** (was LazyBars): addon folder `Lazy`, Edit Mode layout `Lazy`, macros `Lazy Claw` / `Lazy Rake`. If you had LazyBars installed, delete the old `AddOns/LazyBars` folder and the old `LB Claw` / `LB Rake` macros.

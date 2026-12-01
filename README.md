@@ -62,7 +62,7 @@ Four bars, one per keyboard layer, stacked and centered at the bottom of the scr
 | 1 2 3 · V B | **Modes** bar: forms / stances / auras / aspects / totems / pets · racials | target self, party 1–2 | |
 | 4 5 | | target party 3–4 | |
 
-Movement is **ESDF**. Only the Fight bar changes with form or stance (W is Claw in Cat, Maul in Bear). Full per-class list: [docs/CLASSES.md](docs/CLASSES.md).
+Movement is **ESDF**. Buttons sit in keyboard order (Fight bar: Q W R T · A G · Z X C), so the bars look like your left hand. Only the Fight bar changes with form or stance (W is Claw in Cat, Maul in Bear). The game's stance bar is hidden, since forms are on 1 2 3. Full per-class list: [docs/CLASSES.md](docs/CLASSES.md).
 
 ## How it works
 

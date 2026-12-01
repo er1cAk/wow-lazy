@@ -46,3 +46,12 @@ SlashCmdList.LAZY = function(arg)
   if not m then Print("unknown part '" .. arg .. "'.") return help() end
   if call(m, "apply") then Print(m.description .. " done.") end
 end
+
+-- Run each module's onLogin (things the game forgets on reload, e.g. a hidden frame).
+local loginFrame = CreateFrame("Frame")
+loginFrame:RegisterEvent("PLAYER_LOGIN")
+loginFrame:SetScript("OnEvent", function()
+  for _, m in ipairs(ns.modules) do
+    if m.onLogin then call(m, "onLogin") end
+  end
+end)
