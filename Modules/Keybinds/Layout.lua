@@ -1,5 +1,6 @@
 -- Modules/Keybinds/Layout.lua: the keyboard layout. Same for every class. Edit this.
--- See docs/KEYBINDS.md for the keyboard side.
+-- Portable: only keys every keyboard has (1-5, Q-T, A-G, Z-B, Shift, Ctrl, Alt).
+-- Don't add keys a Voyager or a normal keyboard lacks. See docs/KEYBOARD.md.
 local _, ns = ...
 
 ns.Keybinds = {

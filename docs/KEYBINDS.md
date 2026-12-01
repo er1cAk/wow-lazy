@@ -1,10 +1,10 @@
 # In-game keybinds
 
-The addon sets these with `/lazy binds`. For the keyboard side, see [ORYX.md](ORYX.md).
+The addon sets these with `/lazy binds`. For the keyboard side, see [KEYBOARD.md](KEYBOARD.md).
 
 ## Order of setup
 
-1. Flash the WoW layer (see [ORYX.md](ORYX.md)).
+1. Flash the WoW layer (see [KEYBOARD.md](KEYBOARD.md)).
 2. Game options: Character Specific Keybindings off; Action Bar 2 and 3 on.
 3. Type `/lazy` on each character.
 

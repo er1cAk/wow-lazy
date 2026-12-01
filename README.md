@@ -2,7 +2,7 @@
 
 My plug-and-play UI setup for World of Warcraft: Forever. Install it on any computer, type `/lazy`, and the UI comes out the same every time. When I change something, I update it here and every computer gets the change through WowUp.
 
-> **Built mainly for a split keyboard** (ZSA Moonlander). The whole layout is designed so the left half does everything: ESDF movement, abilities around it, and Space, Shift, Ctrl and Alt on the left thumb cluster. The right hand stays on the mouse and only types in chat. It works on a normal keyboard too, but the thumb modifiers are what make it comfortable.
+> **Built for split keyboards, works on any keyboard.** The left half does everything: ESDF movement, abilities around it, Shift and Ctrl on the outer pinky column, Space and Alt on the thumbs. The right hand stays on the mouse and only types in chat. Only keys every keyboard has are bound, so it works the same on a ZSA Moonlander, a ZSA Voyager, other split boards, or a normal keyboard.
 
 Today it sets up your game options, your Edit Mode layout (bar and frame positions), left-hand keybinds, and fills your action bars for whatever class you are playing.
 
@@ -30,7 +30,7 @@ If the addon list shows LazyBars as out of date, tick **Load out of date AddOns*
   EditMode/                  /lazy editmode
     Layout.lua               your exported Edit Mode string  <- edit
     EditMode.lua             imports and activates it
-docs/ORYX.md](docs/ORYX.md) for the Moonlander / Oryx layer.
+docs/KEYBOARD.md](docs/KEYBOARD.md) for the layout and the Moonlander / Voyager (Oryx) layer.
 2. **Game options:** Esc → Options → Keybindings: turn **Character Specific Keybindings** off. Esc → Options → Action Bars: turn on **Action Bar 2** and **Action Bar 3** (do this on each character).
 3. **In game, out of combat:** type `/lazy`.
 
@@ -107,7 +107,7 @@ Modules/
     Classes/Druid.lua …      spells per slot, one file per class  <- edit
     Races/Tauren.lua …       racial actives, one file per race (V, B)  <- edit
     ActionBars.lua           applies the plan for your class
-docs/ORYX.md                 Moonlander / Oryx layer (diagram + steps)
+docs/KEYBOARD.md             keyboard layout + Oryx layer (Moonlander, Voyager)
 docs/KEYBINDS.md             in-game binds, no-addon fallback
 ```
 

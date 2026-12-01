@@ -2,7 +2,7 @@
 
 Erik's personal plug-and-play UI setup for WoW: Forever. Goal: install on any computer, type `/lazy`, get the identical UI. When Erik changes his setup, the change is captured here and distributed via a public GitHub repo (er1cAk/wow-lazy) installed with WowUp on several computers; releases are built by the BigWigs packager on `v*` tags.
 
-**Designed mainly for a split keyboard (ZSA Moonlander, configured in Oryx).** Left half does everything: ESDF movement, abilities around it, left thumb cluster = Space (closest key, Erik's choice), then Shift, Ctrl, Alt; right hand on the mouse, right half only for typing. Keep new keybinds reachable from the left half without stretching, and keep modifiers on the thumbs. Normal keyboards are a secondary target.
+**Built for split keyboards, portable to any keyboard.** Erik uses a ZSA Moonlander (may switch to a Voyager) and wants the repo usable by others. Left half does everything: ESDF movement, abilities around it, Shift + Ctrl on the outer pinky column, thumbs = Space (closest key) + Alt; right half only for typing. **Only bind keys every keyboard has** (number row 1–5, letter rows Q–T / A–G / Z–B, Shift, Ctrl, Alt, Space) and design for the smallest common split board (Voyager: 6 columns, 4 rows, 2 thumb keys). No tap-hold on the WoW layer.
 
 ## Map
 
@@ -24,7 +24,7 @@ Erik's personal plug-and-play UI setup for WoW: Forever. Goal: install on any co
 | `Modules/Settings/Settings.lua` | Module `settings` (order 5): sets known CVars, lists unknown; `export` shows current values. |
 | `Modules/EditMode/Layout.lua` | `ns.EditMode = { name, layout }`: Erik pastes his Edit Mode export string here. |
 | `Modules/EditMode/EditMode.lua` | Module `editmode` (order 30): imports the string as an Account layout named `name` (replacing an existing one), saves, activates (index offset by preset count). `export` copies the active custom layout. No-op if `C_EditMode` is missing. |
-| `docs/ORYX.md` | Moonlander/Oryx WoW layer: diagram + steps. Keep in sync with `Modules/Keybinds/Layout.lua`. |
+| `docs/KEYBOARD.md` | Portable left-hand layout diagram, Oryx steps (Moonlander/Voyager), other keyboards. Keep in sync with `Modules/Keybinds/Layout.lua`. |
 | `docs/KEYBINDS.md` | In-game bind setup order and a no-addon `/run` fallback. |
 | `README.md` | User-facing description, structure, usage, limitations, known issues, roadmap. |
 | `CHANGELOG.md` | Version history. |
