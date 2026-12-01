@@ -17,7 +17,7 @@ ns.ActionBars.CLASSES.WARRIOR = {
   [S.FORM1] = {
     Q = "Overpower",  W = "Heroic Strike",  R = "Rend",  T = { "Mortal Strike", "Bloodthirst", "Shield Slam" },
     A = "Shield Bash",  G = "Execute",
-    Z = { "Shoot Bow", "Shoot Gun", "Shoot Crossbow", "Throw" },  X = "Bloodrage",
+    Z = { "Shoot Bow", "Shoot Gun", "Shoot Crossbow", "Throw" },  X = "Bloodrage",  C = "Charge",
   },
   -- Defensive C stays empty: Charge is Battle Stance only, Intercept Berserker only, and Forever has no Intervene.
   -- Fight, Defensive Stance (tank)
