@@ -72,29 +72,32 @@ local function slotFor(start, kind, key)
   return button and (start + button - 1)
 end
 
--- The bottom-row Fight keys (Z X C) sit on their own bar, which the game doesn't swap for forms the way
--- it swaps the main bar. Where a key's spell is the same in every form it's placed as a spell; where it
--- differs, one character macro ("Lazy Key X") picks it by form: [bonusbar:N] is the form's own bar.
+-- Keys on bars the game doesn't swap for forms (the bottom row Z X C, and Shift / Ctrl keys a class gives
+-- a form's own spell) can still change with the form. Where a key's spell is the same in every form it's
+-- placed as a spell; where it differs, one character macro ("Lazy Key X") picks it by form: [bonusbar:N]
+-- is the form's own bar.
 local BONUS = { [AB.SLOT.FORM1] = 1, [AB.SLOT.FORM2] = 2, [AB.SLOT.FORM3] = 3 }
 
-local function placeBottomKey(book, plan, key, missing)
-  local slot = slotFor(AB.SLOT.BOTTOM, "bottom", key)
-  local branches = {} -- forms first, the no-form plan (the macro's default) last
-  for start, keys in pairs(plan) do
-    if start == AB.SLOT.MAIN or BONUS[start] then
-      local b, choices = { bonus = BONUS[start] }, keys[key]
-      if type(choices) == "table" and choices.normal then
-        local entry, name = ns.Spellbook.FindFirst(book, choices.normal)
-        local stealthEntry, stealthName = ns.Spellbook.FindFirst(book, choices.stealth)
-        if entry then b.entry, b.name, b.stealth = entry, name, stealthEntry and stealthName or nil
-        else missing[#missing + 1] = name end
-      elseif choices then
-        local entry, name = ns.Spellbook.FindFirst(book, choices)
-        if entry then b.entry, b.name = entry, name else missing[#missing + 1] = name end
-      end
-      branches[#branches + 1] = b
-    end
+-- Fills branch `b` with the first known spell of `choices` (a name, fallbacks, or { normal, stealth });
+-- records the preferred name as missing if none is known. Returns whether a spell was found.
+local function resolve(b, book, choices, missing)
+  if not choices then return false end
+  if type(choices) == "table" and choices.normal then
+    local entry, name = ns.Spellbook.FindFirst(book, choices.normal)
+    local stealthEntry, stealthName = ns.Spellbook.FindFirst(book, choices.stealth)
+    if entry then b.entry, b.name, b.stealth = entry, name, stealthEntry and stealthName or nil return true end
+    missing[#missing + 1] = name
+    return false
   end
+  local entry, name = ns.Spellbook.FindFirst(book, choices)
+  if entry then b.entry, b.name = entry, name return true end
+  missing[#missing + 1] = name
+  return false
+end
+
+-- Places one key from its branches ({ bonus = 1-3 for a form, nil for no form }) on `slot`:
+-- a spell if every branch casts the same, else the macro `macroName`.
+local function placeByForm(slot, macroName, key, branches)
   table.sort(branches, function(a, b) return (a.bonus or 99) < (b.bonus or 99) end)
 
   local default = branches[#branches].bonus == nil and branches[#branches] or nil
@@ -113,7 +116,7 @@ local function placeBottomKey(book, plan, key, missing)
   for _, b in ipairs(branches) do
     if b.bonus then
       local same = default and b.name == default.name and b.stealth == default.stealth
-      if b.name and not same or (not b.name and default) then
+      if (b.name and not same) or (not b.name and default and default.name) then
         local id = (b.name or "") .. "|" .. (b.stealth or "")
         if not groups[id] then groups[id] = { b = b, bars = {} }; order[#order + 1] = id end
         table.insert(groups[id].bars, b.bonus)
@@ -130,7 +133,7 @@ local function placeBottomKey(book, plan, key, missing)
     if default.stealth then clauses[#clauses + 1] = "[stealth] " .. default.stealth end
     if default.name then clauses[#clauses + 1] = default.name end
   end
-  local index = ns.Macro.Ensure("Key " .. key, "#showtooltip\n/cast " .. table.concat(clauses, "; "))
+  local index = ns.Macro.Ensure(macroName, "#showtooltip\n/cast " .. table.concat(clauses, "; "))
   placed = placed + 1
   if index then ns.ActionSlot.PlaceMacro(slot, index) else
     ns.ActionSlot.PlaceSpell(slot, (default and default.entry) or first)
@@ -138,27 +141,82 @@ local function placeBottomKey(book, plan, key, missing)
   end
 end
 
+-- Bottom row: the key's spell in each Fight plan (no form and every form bar).
+local function placeBottomKey(book, plan, key, missing)
+  local branches = {}
+  for start, keys in pairs(plan) do
+    if start == AB.SLOT.MAIN or BONUS[start] then
+      local b = { bonus = BONUS[start] }
+      resolve(b, book, keys[key], missing)
+      branches[#branches + 1] = b
+    end
+  end
+  placeByForm(slotFor(AB.SLOT.BOTTOM, "bottom", key), "Key " .. key, key, branches)
+end
+
+-- Shift / Ctrl key with a form's own spell ([S.FORM3] = { Q = "Frenzied Regeneration" } in the Shift
+-- plan). Every form the class has keeps the shared spell unless it names its own; a form spell you
+-- haven't learned yet falls back to the shared one.
+local function placeModKey(book, plan, start, key, missing)
+  local shared = plan[start]
+  local forms = {}
+  for s in pairs(plan) do if BONUS[s] then forms[s] = true end end
+  for s in pairs(shared) do if BONUS[s] then forms[s] = true end end
+  local branches = {}
+  for s in pairs(forms) do
+    local b, own = { bonus = BONUS[s] }, shared[s] and shared[s][key]
+    if not resolve(b, book, own, missing) then resolve(b, book, shared[key], {}) end
+    branches[#branches + 1] = b
+  end
+  local default = {}
+  resolve(default, book, shared[key], missing)
+  branches[#branches + 1] = default
+  local layer = start == AB.SLOT.SHIFT and "Shift " or "Ctrl "
+  placeByForm(slotFor(start, "mod", key), "Key " .. layer .. key, layer .. key, branches)
+end
+
 local function placeClass(book, missing)
   local class = ns.Player.Class()
   local plan = AB.CLASSES[class]
   if not plan then report:Warn("no action bar plan for class " .. tostring(class) .. " yet") return end
-  local bottomKeys = {}
+  local bottomKeys, modKeys = {}, {}
   for start, keys in pairs(plan) do
     local kind = kindOf(start)
+    -- Shift / Ctrl keys that name a form's own spell ([S.FORM1] = { ... } inside the plan).
+    local formKeys = {}
+    for form, own in pairs(keys) do
+      if type(form) == "number" then
+        if kind == "mod" and BONUS[form] then
+          for key in pairs(own) do formKeys[key] = true end
+        else
+          errors[#errors + 1] = ("%s: a form table only works inside the Shift or Ctrl plan, as S.FORM1-3"):format(class)
+        end
+      end
+    end
+    for key in pairs(formKeys) do
+      if slotFor(start, kind, key) then modKeys[#modKeys + 1] = { start, key }
+      else missing[#missing + 1] = ("%s: key %s isn't on the %s bar"):format(class, tostring(key), kind) end
+    end
     for key, choices in pairs(keys) do
-      local slot = slotFor(start, kind, key)
-      if slot then
-        place(book, slot, choices, missing)
-      elseif kind == "fight" and ns.KeyOrder.Button("bottom", key) then
-        bottomKeys[key] = true
-      else
-        missing[#missing + 1] = ("%s: key %s isn't on the %s bar"):format(class, tostring(key), kind)
+      if type(key) == "string" and not formKeys[key] then
+        local slot = slotFor(start, kind, key)
+        if slot then
+          place(book, slot, choices, missing)
+        elseif kind == "fight" and ns.KeyOrder.Button("bottom", key) then
+          bottomKeys[key] = true
+        else
+          missing[#missing + 1] = ("%s: key %s isn't on the %s bar"):format(class, tostring(key), kind)
+        end
       end
     end
   end
   for key in pairs(bottomKeys) do
     local ok, err = pcall(placeBottomKey, book, plan, key, missing)
     if not ok then errors[#errors + 1] = "key " .. key .. ": " .. tostring(err) end
+  end
+  for _, mk in ipairs(modKeys) do
+    local ok, err = pcall(placeModKey, book, plan, mk[1], mk[2], missing)
+    if not ok then errors[#errors + 1] = "key " .. mk[2] .. ": " .. tostring(err) end
   end
 end
 

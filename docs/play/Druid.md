@@ -20,6 +20,7 @@ Cat builds **combo points** (dots on the target) and spends them.
    - Behind the target? **Q** Shred hits harder than Claw.
 4. **Out of energy:** **X** Shifting Power (talent) turns mana into energy, or wait a second.
 5. **Running away mob:** **Z** Faerie Fire, **C** Dash to catch it.
+6. **Too much threat in a group:** **Shift Q** Cower (in Cat, Shift Q is Cower instead of Healing Touch). **Ctrl R** in Cat tracks humanoids.
 
 Tiger's Fury is gone in Forever; its talent replacement Shifting Power sits on **X**.
 
@@ -34,8 +35,9 @@ Bear builds **rage** by hitting and being hit. The keys do what they do on a war
    - **W** Lacerate until it has 5 stacks, then keep it up (before level 25, W is Maul).
    - **R** Swipe on several mobs.
    - **Q** Maul with spare rage.
-4. **A mob runs off to someone else:** **G** Growl.
+4. **A mob runs off to someone else:** **G** Growl; several at once: **Shift T** Challenging Roar.
 5. **Mob casting:** **A** Bash.
+6. **Low health:** **Shift Q** Frenzied Regeneration (in Bear, Shift Q heals you without leaving the form).
 
 ## Balance (caster damage)
 
