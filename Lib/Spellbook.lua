@@ -1,5 +1,5 @@
--- Core/Spellbook.lua: find spells the character knows and put them on the cursor.
--- Works with both the modern C_SpellBook API and the older Classic globals.
+-- Lib/Spellbook.lua: find spells the character knows and put them on the cursor.
+-- Stateless helper. Works with both the modern C_SpellBook API and the older Classic globals.
 local _, ns = ...
 
 local Spellbook = {}

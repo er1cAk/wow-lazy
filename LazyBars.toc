@@ -5,30 +5,31 @@
 ## Version: @project-version@
 ## IconTexture: Interface\Icons\INV_Misc_Book_09
 
-# 1. Shared namespace and module registry
+# Load order follows the dependency direction: Core -> Lib -> Modules -> Commands.
+
+# Core: namespace and module registry
 Core\Init.lua
 
-# 2. Your settings (edit these)
-Config\Keys.lua
-Config\Slots.lua
+# Lib: shared stateless helpers
+Lib\Log.lua
+Lib\Spellbook.lua
 
-# 3. Per-class action bar plans (edit these)
-Classes\Druid.lua
-Classes\Warrior.lua
-Classes\Paladin.lua
-Classes\Hunter.lua
-Classes\Rogue.lua
-Classes\Priest.lua
-Classes\Mage.lua
-Classes\Warlock.lua
-Classes\Shaman.lua
+# Module: keybinds
+Modules\Keybinds\Layout.lua
+Modules\Keybinds\Keybinds.lua
 
-# 4. Helpers
-Core\Spellbook.lua
+# Module: action bars (Slots first, then class plans, then logic)
+Modules\ActionBars\Slots.lua
+Modules\ActionBars\Classes\Druid.lua
+Modules\ActionBars\Classes\Warrior.lua
+Modules\ActionBars\Classes\Paladin.lua
+Modules\ActionBars\Classes\Hunter.lua
+Modules\ActionBars\Classes\Rogue.lua
+Modules\ActionBars\Classes\Priest.lua
+Modules\ActionBars\Classes\Mage.lua
+Modules\ActionBars\Classes\Warlock.lua
+Modules\ActionBars\Classes\Shaman.lua
+Modules\ActionBars\ActionBars.lua
 
-# 5. Modules: each one sets up one part of the UI
-Modules\Keybinds.lua
-Modules\ActionBars.lua
-
-# 6. Slash command (load last)
+# Core: /lazy command (load last)
 Core\Commands.lua

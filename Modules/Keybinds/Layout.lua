@@ -1,8 +1,9 @@
--- Config/Keys.lua: the keyboard layout. Same for every class. See docs/KEYBINDS.md.
+-- Modules/Keybinds/Layout.lua: the keyboard layout. Same for every class. Edit this.
+-- See docs/KEYBINDS.md for the keyboard side.
 local _, ns = ...
 
-ns.KEYS = {
-  -- Main bar slots 1-9, in this order. Classes/*.lua lists spells in the same order.
+ns.Keybinds = {
+  -- Main bar slots 1-9, in this order. ActionBars class plans list spells in the same order.
   main = { "W", "R", "Q", "T", "G", "X", "C", "A", "Z" },
 
   -- Action Bar 2 slots 1-12.
@@ -14,7 +15,7 @@ ns.KEYS = {
 
   -- Anything else: key = binding action.
   extra = {
-    ["CTRL-G"] = "MULTIACTIONBAR2BUTTON1", -- Action Bar 3 slot 1 (Hearthstone)
+    ["CTRL-G"] = "MULTIACTIONBAR2BUTTON1", -- Action Bar 3 slot 1 (Hearthstone, see ActionBars/Slots.lua)
     ["ALT-1"] = "TARGETSELF",
     ["ALT-2"] = "TARGETPARTYMEMBER1",
     ["ALT-3"] = "TARGETPARTYMEMBER2",

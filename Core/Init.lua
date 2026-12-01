@@ -1,19 +1,23 @@
--- Core/Init.lua: shared namespace, chat output and the module registry.
--- A module is one part of the UI setup (keybinds, action bars, later Edit Mode...).
--- /lazy runs every module in order; /lazy <name> runs one.
+-- Core/Init.lua: the shared namespace and the module registry. Nothing WoW-specific lives here.
+--
+-- Module contract:
+--   ns.RegisterModule({
+--     name        = "bars",                 -- used as /lazy <name>
+--     order       = 20,                     -- lower runs first in plain /lazy
+--     description = "action bars (this character)",
+--     apply       = function() ... end,     -- sets that part of the UI up
+--     export      = function() ... end,     -- optional: capture the current UI as config
+--   })
+--
+-- Dependency direction: Modules -> Lib -> Core. Never the other way.
 local ADDON, ns = ...
 
 ns.ADDON = ADDON
-ns.CLASSES = {}
 ns.modules = {}
 
-function ns.Print(msg)
-  print("|cff66ccff" .. ADDON .. ":|r " .. msg)
-end
-
--- def = { name = "binds", order = 10, description = "...", run = function() ... end }
 function ns.RegisterModule(def)
-  assert(def.name and def.run, "module needs name and run")
+  assert(type(def.name) == "string", "module needs a name")
+  assert(type(def.apply) == "function", "module " .. def.name .. " needs apply()")
   def.order = def.order or 100
   ns.modules[#ns.modules + 1] = def
   table.sort(ns.modules, function(a, b) return a.order < b.order end)

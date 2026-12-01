@@ -64,7 +64,7 @@ Movement is **ESDF** (E forward, D back, S/F strafe). Turn with the mouse.
 
 ## How it works
 
-- `/lazy` reads your class, looks up that class's plan in `Classes/<Class>.lua`, and scans your spellbook.
+- `/lazy bars` reads your class, looks up that class's plan in `Modules/ActionBars/Classes/<Class>.lua`, and scans your spellbook.
 - Each slot lists one or more spells in order of preference. The first one the character knows is placed, so the bars follow your talents (for example the warrior strike slot tries Mortal Strike, then Bloodthirst, then Shield Slam).
 - Spells always go in at their **highest known rank**.
 - Classes with forms or stances get each bar filled at once: druid Cat, Prowl and Bear bars; warrior Battle, Defensive and Berserker bars; rogue Stealth bar. Hybrid specs (feral cat/bear, fury/protection) are covered this way.
@@ -72,28 +72,46 @@ Movement is **ESDF** (E forward, D back, S/F strafe). Turn with the mouse.
 
 ## Project structure
 
+Grouped by feature: each module owns its logic and its data. Delete a module folder and the feature is gone.
+
 ```
-LazyBars.toc          load order of everything below
-Config/
-  Keys.lua            the keyboard layout (which key goes to which slot)
-  Slots.lua           action slot numbers, fixed items (Hearthstone)
-Classes/
-  Druid.lua …         one file per class: which spell goes in which slot
-Modules/
-  Keybinds.lua        /lazy binds — applies Config/Keys.lua
-  ActionBars.lua      /lazy bars  — applies Classes/<Class>.lua
+LazyBars.toc                 load order (Core -> Lib -> Modules -> Commands)
 Core/
-  Init.lua            shared namespace, chat output, module registry
-  Spellbook.lua       finds known spells (highest rank)
-  Commands.lua        the /lazy command
-docs/KEYBINDS.md      keyboard (Moonlander / Oryx) setup
+  Init.lua                   namespace + module registry (no WoW logic)
+  Commands.lua               the /lazy command
+Lib/                         shared, stateless helpers
+  Log.lua                    chat output
+  Spellbook.lua              finds known spells (highest rank)
+Modules/
+  Keybinds/                  /lazy binds
+    Layout.lua               the keyboard layout  <- edit
+    Keybinds.lua             applies it
+  ActionBars/                /lazy bars
+    Slots.lua                bar slot numbers, fixed items (Hearthstone)
+    Classes/Druid.lua …      spells per slot, one file per class  <- edit
+    ActionBars.lua           applies the plan for your class
+docs/KEYBINDS.md             keyboard (Moonlander / Oryx) setup
 ```
+
+Dependencies only point one way: Modules use Lib and Core; Lib uses Core; Core uses nothing.
 
 ## Customising
 
-- **Change a key:** edit `Config/Keys.lua`.
-- **Change a class's spells:** edit `Classes/<Class>.lua`. Each list is in key order W, R, Q, T, G, X, C, A, Z (Bar 2: 1, 2, 3, Shift W/R/Q/T/G, Ctrl W/R/Q/T). Use `{"Spell A", "Spell B"}` to give fallbacks.
-- **Set up a new part of the UI:** add a file in `Modules/` that calls `ns.RegisterModule({ name = "...", order = 30, description = "...", run = function() ... end })` and list it in `LazyBars.toc`. `/lazy` runs it automatically, and `/lazy <name>` runs it alone.
+- **Change a key:** edit `Modules/Keybinds/Layout.lua`.
+- **Change a class's spells:** edit `Modules/ActionBars/Classes/<Class>.lua`. Each list is in key order W, R, Q, T, G, X, C, A, Z (Bar 2: 1, 2, 3, Shift W/R/Q/T/G, Ctrl W/R/Q/T). Use `{"Spell A", "Spell B"}` to give fallbacks.
+- **Add a new part of the UI:** create `Modules/<Name>/` with a data file and a logic file that calls
+
+  ```lua
+  ns.RegisterModule({
+    name = "editmode",          -- /lazy editmode
+    order = 30,                 -- order inside plain /lazy
+    description = "UI layout",
+    apply = function() ... end, -- set it up
+    export = function() ... end -- optional: capture the current UI
+  })
+  ```
+
+  then list the files in `LazyBars.toc` before `Core\Commands.lua`. `/lazy` picks it up automatically.
 
 Commit and tag a new version; WowUp updates it on every computer.
 
@@ -108,14 +126,14 @@ Commit and tag a new version; WowUp updates it on every computer.
 
 ## Known issues
 
-- Untested in WoW Forever. Spell names, the interface number in the `.toc`, and the action slot numbers for forms (73 / 85 / 97, in `Config/Slots.lua`) are taken from Classic.
+- Untested in WoW Forever. Spell names, the interface number in the `.toc`, and the action slot numbers for forms (73 / 85 / 97, in `Modules/ActionBars/Slots.lua`) are taken from Classic.
 - Some Forever spells were renamed or added (for example *Primal Bite*); those are not in the plans yet.
 - The druid Prowl bar (slot 85) assumes Forever keeps Classic's separate stealth bar for cat form.
 
 ## Roadmap
 
-- `Modules/EditMode.lua`: save and restore my own **Edit Mode** layout (bar positions) on every character.
-- `Modules/Settings.lua`: apply my game options (CVars) the same way everywhere.
+- `Modules/EditMode/`: save and restore my own **Edit Mode** layout (bar positions) on every character.
+- `Modules/Settings/`: apply my game options (CVars) the same way everywhere.
 - Fix spell names after in-game testing.
 - Optional in-game editor for the class plans.
 

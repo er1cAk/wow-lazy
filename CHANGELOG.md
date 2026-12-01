@@ -1,8 +1,8 @@
 # Changelog
 
 ## v1.1.0 — 2026-12-01
-- Restructured into `Config/`, `Classes/` (one file per class), `Modules/` and `Core/`.
-- Module system: `/lazy` runs every module, `/lazy <name>` runs one, `/lazy help` lists them.
+- Restructured by feature: `Core/` (registry, command), `Lib/` (shared helpers), `Modules/Keybinds/` and `Modules/ActionBars/` (each with its own data; class plans live under ActionBars).
+- Module system with a fixed contract (`name`, `order`, `description`, `apply`, optional `export`): `/lazy` applies every module, `/lazy <name>` one, `/lazy help` lists them.
 - Each module runs protected, so one failure doesn't stop the rest.
 
 ## v1.0.0 — 2026-12-01

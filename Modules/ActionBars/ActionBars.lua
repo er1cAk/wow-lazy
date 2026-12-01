@@ -1,5 +1,7 @@
--- Modules/ActionBars.lua: fills action bars from Classes/<class>.lua for the current character.
+-- Modules/ActionBars/ActionBars.lua: fills action bars from Classes/<Class>.lua for the current character.
 local _, ns = ...
+
+local AB = ns.ActionBars
 
 local function place(book, slot, choices, missing)
   if type(choices) == "string" then choices = { choices } end
@@ -27,20 +29,20 @@ ns.RegisterModule({
   name = "bars",
   order = 20,
   description = "action bars (this character)",
-  run = function()
+  apply = function()
     local _, class = UnitClass("player")
-    local plan = ns.CLASSES[class]
-    if not plan then ns.Print("no plan for class " .. tostring(class) .. " yet.") return end
+    local plan = AB.CLASSES[class]
+    if not plan then ns.Log.Print("no plan for class " .. tostring(class) .. " yet.") return end
 
     local book = ns.Spellbook.Scan()
     local missing = {}
     for start, list in pairs(plan) do
       for i, choices in ipairs(list) do place(book, start + i - 1, choices, missing) end
     end
-    for slot, itemID in pairs(ns.ITEMS) do placeItem(slot, itemID) end
+    for slot, itemID in pairs(AB.ITEMS) do placeItem(slot, itemID) end
 
     if #missing > 0 then
-      ns.Print("not learned yet (run /lazy again later): " .. table.concat(missing, ", "))
+      ns.Log.Print("not learned yet (run /lazy again later): " .. table.concat(missing, ", "))
     end
   end,
 })

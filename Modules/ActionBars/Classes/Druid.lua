@@ -1,10 +1,10 @@
--- Classes/Druid.lua: druid action bar plan.
+-- Modules/ActionBars/Classes/Druid.lua: druid action bar plan.
 -- Each list is in key order: W, R, Q, T, G, X, C, A, Z (Bar 2: 1, 2, 3, Shift W/R/Q/T/G, Ctrl W/R/Q/T).
 -- An entry is a spell name or {"First choice", "Fallback"}; the first known spell is used, highest rank.
 local _, ns = ...
-local S = ns.SLOT
+local S = ns.ActionBars.SLOT
 
-ns.CLASSES.DRUID = {
+ns.ActionBars.CLASSES.DRUID = {
   -- caster
   [S.MAIN] = {
     "Wrath", "Moonfire", "Starfire", "Insect Swarm", "Hurricane", "Innervate", "Barkskin", "Hibernate", "Faerie Fire" },
