@@ -2,6 +2,8 @@
 
 Erik's personal plug-and-play UI setup for WoW: Forever. Goal: install on any computer, type `/lazy`, get the identical UI. When Erik changes his setup, the change is captured here and distributed via a public GitHub repo (er1cAk/wow-lazy) installed with WowUp on several computers; releases are built by the BigWigs packager on `v*` tags.
 
+**Designed mainly for a split keyboard (ZSA Moonlander, configured in Oryx).** Left half does everything: ESDF movement, abilities around it, Shift/Ctrl/Alt on the left thumb cluster; right hand on the mouse, right half only for typing. Keep new keybinds reachable from the left half without stretching, and keep modifiers on the thumbs. Normal keyboards are a secondary target.
+
 ## Map
 
 | Path | What it is |

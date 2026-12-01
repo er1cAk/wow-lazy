@@ -2,7 +2,9 @@
 
 My plug-and-play UI setup for World of Warcraft: Forever. Install it on any computer, type `/lazy`, and the UI comes out the same every time. When I change something, I update it here and every computer gets the change through WowUp.
 
-Today it sets up left-hand keybinds (made for a split keyboard like the ZSA Moonlander, but it works on any keyboard) and fills your action bars for whatever class you are playing.
+> **Built mainly for a split keyboard** (ZSA Moonlander). The whole layout is designed so the left half does everything: ESDF movement, abilities around it, and Shift / Ctrl / Alt on the left thumb cluster. The right hand stays on the mouse and only types in chat. It works on a normal keyboard too, but the thumb modifiers are what make it comfortable.
+
+Today it sets up left-hand keybinds and fills your action bars for whatever class you are playing.
 
 Keys are bound to action bar **slots**, and every slot has the same **role** on every class: W is always your main filler, T your finisher, Shift+T your crowd control, Ctrl+W your main buff, and so on. Switch characters and your hands already know where things are.
 
@@ -22,7 +24,7 @@ If the addon list shows LazyBars as out of date, tick **Load out of date AddOns*
 
 ## First-time setup
 
-1. **Keyboard (optional):** set up a gaming layer on your keyboard. See [docs/KEYBINDS.md](docs/KEYBINDS.md) for the Moonlander / Oryx steps.
+1. **Keyboard:** set up a gaming layer on your split keyboard (recommended). See [docs/KEYBINDS.md](docs/KEYBINDS.md) for the Moonlander / Oryx steps.
 2. **Game options:** Esc → Options → Keybindings: turn **Character Specific Keybindings** off. Esc → Options → Action Bars: turn on **Action Bar 2** and **Action Bar 3** (do this on each character).
 3. **In game, out of combat:** type `/lazy`.
 
