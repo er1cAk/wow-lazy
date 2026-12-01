@@ -2,6 +2,7 @@ package-as: Lazy
 
 ignore:
   - docs
+  - assets
   - tools
   - CLAUDE.md
   - README.md

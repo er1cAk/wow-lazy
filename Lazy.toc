@@ -3,7 +3,7 @@
 ## Notes: Plug-and-play UI setup for a split keyboard: one command sets game options, Edit Mode layout, left-hand keybinds and action bars the same way on every computer. Type /lazy
 ## Author: Erik
 ## Version: @project-version@
-## IconTexture: Interface\Icons\INV_Misc_Book_09
+## IconTexture: Interface\AddOns\Lazy\Media\Logo
 ## SavedVariables: LazyDB
 
 # Load order follows the dependency direction: Core -> Lib -> Modules -> Commands.

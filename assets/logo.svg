@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <!-- Lazy: a stone keycap dozing off by a campfire, in a gold fantasy frame. Original design. -->
+  <defs>
+    <radialGradient id="night" cx="50%" cy="70%" r="70%">
+      <stop offset="0" stop-color="#2a2550"/>
+      <stop offset="1" stop-color="#0f1328"/>
+    </radialGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#ffb347" stop-opacity="0.75"/>
+      <stop offset="1" stop-color="#ffb347" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f6d77a"/>
+      <stop offset="0.5" stop-color="#d4a23a"/>
+      <stop offset="1" stop-color="#8f6418"/>
+    </linearGradient>
+    <linearGradient id="stoneTop" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#a9b8cc"/>
+      <stop offset="1" stop-color="#7e90a8"/>
+    </linearGradient>
+  </defs>
+  <!-- frame -->
+  <rect x="8" y="8" width="496" height="496" rx="92" fill="url(#gold)"/>
+  <rect x="30" y="30" width="452" height="452" rx="74" fill="#5a3f0e"/>
+  <rect x="38" y="38" width="436" height="436" rx="68" fill="url(#night)"/>
+  <!-- stars -->
+  <g fill="#f6d77a">
+    <circle cx="96" cy="104" r="5"/><circle cx="150" cy="70" r="3"/><circle cx="92" cy="180" r="3"/>
+  </g>
+  <!-- campfire glow -->
+  <ellipse cx="256" cy="420" rx="210" ry="90" fill="url(#glow)"/>
+  <!-- stone keycap -->
+  <rect x="120" y="116" width="272" height="222" rx="54" fill="#4c5a70"/>
+  <rect x="136" y="100" width="240" height="192" rx="44" fill="url(#stoneTop)"/>
+  <!-- sleeping face -->
+  <g fill="none" stroke="#1b2033" stroke-width="20" stroke-linecap="round">
+    <path d="M178 196 q32 28 64 0"/>
+    <path d="M270 196 q32 28 64 0"/>
+    <path d="M238 248 q18 9 36 0"/>
+  </g>
+  <!-- campfire: logs and flame -->
+  <g stroke-linecap="round">
+    <path d="M206 452 L306 420" stroke="#6b3e1f" stroke-width="20"/>
+    <path d="M206 420 L306 452" stroke="#7d4a25" stroke-width="20"/>
+  </g>
+  <path d="M256 438 C226 420 230 392 246 372 C248 388 256 392 262 384 C270 368 266 352 258 340 C290 356 300 392 284 420 C278 432 268 438 256 438 Z" fill="#ff7a1a"/>
+  <path d="M256 434 C242 424 244 408 252 398 C254 408 260 410 264 404 C272 414 270 428 256 434 Z" fill="#ffd34d"/>
+  <!-- z z -->
+  <g fill="none" stroke="url(#gold)" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M386 56 h56 l-56 62 h56" stroke-width="17"/>
+    <path d="M434 134 h28 l-28 32 h28" stroke-width="11"/>
+  </g>
+</svg>
