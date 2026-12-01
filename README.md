@@ -24,7 +24,7 @@ If the addon list shows LazyBars as out of date, tick **Load out of date AddOns*
 
 ## First-time setup
 
-1. **Keyboard:** set up a gaming layer on your split keyboard (recommended). See [docs/KEYBINDS.md](docs/KEYBINDS.md) for the Moonlander / Oryx steps.
+1. **Keyboard:** set up a gaming layer on your split keyboard (recommended). See [docs/ORYX.md](docs/ORYX.md) for the Moonlander / Oryx layer.
 2. **Game options:** Esc → Options → Keybindings: turn **Character Specific Keybindings** off. Esc → Options → Action Bars: turn on **Action Bar 2** and **Action Bar 3** (do this on each character).
 3. **In game, out of combat:** type `/lazy`.
 
@@ -92,7 +92,8 @@ Modules/
     Slots.lua                bar slot numbers, fixed items (Hearthstone)
     Classes/Druid.lua …      spells per slot, one file per class  <- edit
     ActionBars.lua           applies the plan for your class
-docs/KEYBINDS.md             keyboard (Moonlander / Oryx) setup
+docs/ORYX.md                 Moonlander / Oryx layer (diagram + steps)
+docs/KEYBINDS.md             in-game binds, no-addon fallback
 ```
 
 Dependencies only point one way: Modules use Lib and Core; Lib uses Core; Core uses nothing.

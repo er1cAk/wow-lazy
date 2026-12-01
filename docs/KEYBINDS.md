@@ -1,26 +1,10 @@
-# Keyboard setup
+# In-game keybinds
 
-LazyBars binds keys in the game. This page covers the keyboard side, for a ZSA Moonlander configured in Oryx. On a normal keyboard you can skip it.
-
-## Oryx (ZSA Moonlander)
-
-1. Go to configure.zsa.io, sign in and open your layout.
-2. Add a new layer and name it **WoW**.
-3. On the WoW layer, set the **left half** like a normal QWERTY keyboard:
-   - Number row: Esc, 1, 2, 3, 4, 5
-   - Row 2: Tab, Q, W, E, R, T
-   - Row 3: (anything), A, S, D, F, G
-   - Row 4: (anything), Z, X, C, V, B
-4. Use plain keys only. Turn **off** tap-hold, home-row mods and dual-function keys on this layer; they add input delay you will feel in combat.
-5. Left thumb cluster: put **Left Shift, Left Ctrl, Left Alt** on the three biggest thumb keys (plain keys, not one-shot). Put **Enter** on another thumb key so you can open chat.
-6. Add a **Toggle layer: WoW** key on your normal layer, and the same toggle on the WoW layer, to switch between playing and typing.
-7. Keep the right half as normal letters so you can type in chat.
-8. Compile, download, and flash with ZSA's **Keymapp** app (press the reset button when it asks).
-9. Test in a text editor: left keys type plain letters, thumb keys act as Shift / Ctrl / Alt.
+The addon sets these with `/lazy binds`. For the keyboard side, see [ORYX.md](ORYX.md).
 
 ## Order of setup
 
-1. Flash the WoW layer.
+1. Flash the WoW layer (see [ORYX.md](ORYX.md)).
 2. Game options: Character Specific Keybindings off; Action Bar 2 and 3 on.
 3. Type `/lazy` on each character.
 

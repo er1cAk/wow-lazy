@@ -18,7 +18,8 @@ Erik's personal plug-and-play UI setup for WoW: Forever. Goal: install on any co
 | `Modules/ActionBars/Slots.lua` | Creates `ns.ActionBars` with `SLOT`, `CLASSES = {}`, `ITEMS` (Hearthstone). Loads first in the module. |
 | `Modules/ActionBars/Classes/*.lua` | One file per class, `ns.ActionBars.CLASSES.<CLASS> = { [S.MAIN] = {...}, ... }`. |
 | `Modules/ActionBars/ActionBars.lua` | Module `bars`: places the class plan + items. |
-| `docs/KEYBINDS.md` | Moonlander/Oryx setup and a no-addon `/run` fallback. |
+| `docs/ORYX.md` | Moonlander/Oryx WoW layer: diagram + steps. Keep in sync with `Modules/Keybinds/Layout.lua`. |
+| `docs/KEYBINDS.md` | In-game bind setup order and a no-addon `/run` fallback. |
 | `README.md` | User-facing description, structure, usage, limitations, known issues, roadmap. |
 | `CHANGELOG.md` | Version history. |
 | `.pkgmeta`, `.github/workflows/release.yml` | Packaging and release. |
