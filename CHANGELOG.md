@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.2.1](https://github.com/er1cAk/wow-lazy/compare/v1.2.0...v1.2.1) (2026-12-01)
+
+
+### Fixes
+
+* **release:** attach the addon zip to every release ([cdd0c20](https://github.com/er1cAk/wow-lazy/commit/cdd0c2077ecf15f4d3d070ce3601552dd9fb103c))
+* **release:** attach the addon zip to every release ([d0a9327](https://github.com/er1cAk/wow-lazy/commit/d0a93270131288cdc6174e6a003cb3d6633c7b7e))
+
 ## [1.2.0](https://github.com/er1cAk/wow-lazy/compare/v1.1.3...v1.2.0) (2026-12-01)
 
 
