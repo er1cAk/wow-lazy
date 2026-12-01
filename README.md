@@ -4,7 +4,7 @@ My plug-and-play UI setup for World of Warcraft: Forever. Install it on any comp
 
 > **Built mainly for a split keyboard** (ZSA Moonlander). The whole layout is designed so the left half does everything: ESDF movement, abilities around it, and Shift / Ctrl / Alt on the left thumb cluster. The right hand stays on the mouse and only types in chat. It works on a normal keyboard too, but the thumb modifiers are what make it comfortable.
 
-Today it sets up left-hand keybinds and fills your action bars for whatever class you are playing.
+Today it sets up your game options, your Edit Mode layout (bar and frame positions), left-hand keybinds, and fills your action bars for whatever class you are playing.
 
 Keys are bound to action bar **slots**, and every slot has the same **role** on every class: W is always your main filler, T your finisher, Shift+T your crowd control, Ctrl+W your main buff, and so on. Switch characters and your hands already know where things are.
 
@@ -24,7 +24,13 @@ If the addon list shows LazyBars as out of date, tick **Load out of date AddOns*
 
 ## First-time setup
 
-1. **Keyboard:** set up a gaming layer on your split keyboard (recommended). See [docs/ORYX.md](docs/ORYX.md) for the Moonlander / Oryx layer.
+1. **Keyboard:** set up a gaming layer on your split keyboard (recommended). See [  Settings/                  /lazy settings
+    CVars.lua                game options to set  <- edit
+    Settings.lua             applies them
+  EditMode/                  /lazy editmode
+    Layout.lua               your exported Edit Mode string  <- edit
+    EditMode.lua             imports and activates it
+docs/ORYX.md](docs/ORYX.md) for the Moonlander / Oryx layer.
 2. **Game options:** Esc → Options → Keybindings: turn **Character Specific Keybindings** off. Esc → Options → Action Bars: turn on **Action Bar 2** and **Action Bar 3** (do this on each character).
 3. **In game, out of combat:** type `/lazy`.
 
@@ -35,8 +41,12 @@ Run `/lazy` once on each character. Run it again whenever you learn new spells.
 | Command | What it does |
 |---|---|
 | `/lazy` | Sets up everything (runs every module) |
+| `/lazy settings` | Game options (CVars) |
+| `/lazy editmode` | Edit Mode layout |
 | `/lazy binds` | Keybinds only (saved for the whole account) |
 | `/lazy bars` | Action bars only (for the current character) |
+| `/lazy export editmode` | Copy your current Edit Mode layout, to paste into the repo |
+| `/lazy export settings` | Copy your current values of the managed options |
 | `/lazy help` | Lists all parts |
 
 ## The layout
@@ -87,6 +97,7 @@ Core/
 Lib/                         shared, stateless helpers
   Log.lua                    chat output
   Spellbook.lua              finds known spells (highest rank)
+  Copy.lua                   copy-text popup used by exports
 Modules/
   Keybinds/                  /lazy binds
     Layout.lua               the keyboard layout  <- edit
@@ -107,6 +118,8 @@ Dependencies only point one way: Modules use Lib and Core; Lib uses Core; Core u
 - **Change a key:** edit `Modules/Keybinds/Layout.lua`.
 - **Change a race's racials:** edit `Modules/ActionBars/Races/<Race>.lua`.
 - **Change a class's spells:** edit `Modules/ActionBars/Classes/<Class>.lua`. Each list is in key order W, R, Q, T, G, X, C, A, Z (Bar 2: 1, 2, 3, Shift W/R/Q/T/G, Ctrl W/R/Q/T). Use `{"Spell A", "Spell B"}` to give fallbacks.
+- **Change game options:** edit `Modules/Settings/CVars.lua`. `/lazy export settings` shows your current values.
+- **Save your bar positions:** arrange the UI in Edit Mode and save it as a custom layout, type `/lazy export editmode`, copy the string into `Modules/EditMode/Layout.lua`, commit and release. Every computer gets the same layout on the next `/lazy`.
 - **Add a new part of the UI:** create `Modules/<Name>/` with a data file and a logic file that calls
 
   ```lua
@@ -127,7 +140,7 @@ Commit and tag a new version; WowUp updates it on every computer.
 
 - Must be run **out of combat** (WoW blocks bar and binding changes in combat).
 - It **overwrites** the slots in its plan. Slots and bars it doesn't plan are left alone.
-- It cannot turn action bars on; do that in Options.
+- It cannot turn action bars on; do that in Options (or include them in your Edit Mode layout).
 - Action bar contents are saved **per character**, so run `/lazy` on each one. Keybinds are account-wide.
 - It does not set up mounts or food that are items (except the Hearthstone), and does not move or resize bars.
 - It does not automate anything in combat; it only sets things up.
@@ -135,14 +148,15 @@ Commit and tag a new version; WowUp updates it on every computer.
 ## Known issues
 
 - Untested in WoW Forever. Spell names, the interface number in the `.toc`, and the action slot numbers for forms (73 / 85 / 97, in `Modules/ActionBars/Slots.lua`) are taken from Classic.
+- Edit Mode uses the modern `C_EditMode` API. If Forever's client doesn't have it, `/lazy editmode` says so and skips.
+- Some option names (CVars) may differ in Forever; unknown ones are skipped and listed in chat. Action Targeting is left commented out until its CVar name is confirmed.
 - Racial names come from pre-launch guides and may differ in game.
 - Some Forever spells were renamed or added (for example *Primal Bite*); those are not in the plans yet.
 - The druid Prowl bar (slot 85) assumes Forever keeps Classic's separate stealth bar for cat form.
 
 ## Roadmap
 
-- `Modules/EditMode/`: save and restore my own **Edit Mode** layout (bar positions) on every character.
-- `Modules/Settings/`: apply my game options (CVars) the same way everywhere.
+- Macros, chat windows, addon profiles (VuhDo, Questie, GatherMate) as modules.
 - Fix spell names after in-game testing.
 - Optional in-game editor for the class plans.
 
