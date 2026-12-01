@@ -15,11 +15,12 @@ Erik's personal plug-and-play UI setup for WoW: Forever. Goal: install on any co
 | `Lib/Copy.lua` | `ns.Copy.Show(title, text)`: StaticPopup with a selected edit box for copying exports. |
 | `Lib/CVar.lua` | `ns.CVar.Get/Set/ApplyAll/Export`, shared by Settings and RaidFrames. |
 | `Lib/Player.lua` | `ns.Player.Class()`, `ns.Player.Race()` (upper-case tokens). |
-| `Lib/ActionSlot.lua` | `ns.ActionSlot.PlaceSpell(slot, entry)`, `PlaceItem(slot, itemID)`. |
+| `Lib/Macro.lua` | `ns.Macro.Ensure(name, body)` (per-character `LB ` macros), `StealthBody`. |
+| `Lib/ActionSlot.lua` | `ns.ActionSlot.PlaceSpell(slot, entry)`, `PlaceMacro`, `PlaceItem(slot, itemID)`, `Clear(slot)`, `ClearRange(first, count)`. |
 | `Lib/Spellbook.lua` | `ns.Spellbook.Scan/FindFirst/Pickup` (entries carry `spellID`; `FindFirst` resolves a name or fallback list) (modern C_SpellBook + Classic fallback). Stateless. |
 | `Modules/Keybinds/Layout.lua` | `ns.Keybinds` data: main/bar2 key lists, ESDF movement, extra binds. |
 | `Modules/Keybinds/Keybinds.lua` | Module `binds`: applies the layout, `SaveBindings(1)`. |
-| `Modules/ActionBars/Slots.lua` | Creates `ns.ActionBars` with `SLOT`, `CLASSES = {}`, `RACES = {}`, `ITEMS` (Hearthstone). Loads first in the module. |
+| `Modules/ActionBars/Slots.lua` | Creates `ns.ActionBars` with `SLOT`, `CLEAR_FIRST`/`MANAGED`/`BAR_SIZE` (bars emptied before placing), `CLASSES = {}`, `RACES = {}`, `ITEMS` (Hearthstone). Loads first in the module. |
 | `Modules/ActionBars/Classes/*.lua` | One file per class, `ns.ActionBars.CLASSES.<CLASS> = { [S.MAIN] = {...}, ... }`. |
 | `Modules/ActionBars/Races/*.lua` | One file per race (Erik wants each combination reviewable on its own), `ns.ActionBars.RACES.<RACETOKEN> = { [S.BAR3+1] = combat (V), [S.BAR3+2] = utility (B) }`. Keyed by upper-case `UnitRace` token (Undead = SCOURGE). Unknown token (Skyborne guessed) falls back to trying every race. Names from pre-launch guides. |
 | `Modules/ActionBars/ActionBars.lua` | Module `bars`: `placeClass`, `placeRace`, `placeItems` via Lib helpers. |
@@ -52,7 +53,7 @@ Create `Modules/<Name>/` with a data file and a logic file calling `ns.RegisterM
 ## Design rules
 
 - Keys bind to action **slots**, never to spells; each slot has the same role on every class (see README table). Keep that contract.
-- A plan entry is a spell name or a list of fallbacks; first known spell wins. Always highest rank (Erik confirmed).
+- A plan entry is a spell name, a list of fallbacks, or `{ normal, stealth }` (stealth-conditional macro, since Forever/Classic has no separate Prowl bar — Erik saw no switch); first known spell wins. Always highest rank (Erik confirmed).
 - Bar slot starts (Classic numbering): main 1, FORM1 73, FORM2 85, FORM3 97, Bar 2 = 61, Bar 3 = 49 (49 Hearthstone, 50 combat racial, 51 utility racial).
 - Never act in combat (`InCombatLockdown` guard). No gameplay automation.
 - Erik wants one canonical copy of files; don't leave duplicate/backup files around.

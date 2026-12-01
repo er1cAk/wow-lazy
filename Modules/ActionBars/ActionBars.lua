@@ -4,10 +4,39 @@ local _, ns = ...
 
 local AB = ns.ActionBars
 
+-- A plan entry is a spell name, a list of fallbacks, or { normal = ..., stealth = ... }:
+-- one key that casts `stealth` while stealthed (Prowl / Stealth) and `normal` otherwise.
+local function placeStealthPair(book, slot, choices, missing)
+  local normal, normalName = ns.Spellbook.FindFirst(book, choices.normal)
+  local stealth, stealthName = ns.Spellbook.FindFirst(book, choices.stealth)
+  if not normal then missing[#missing + 1] = normalName return end
+  if not stealth then ns.ActionSlot.PlaceSpell(slot, normal) return end
+  local index = ns.Macro.Ensure(normalName, ns.Macro.StealthBody(stealthName, normalName))
+  if index then ns.ActionSlot.PlaceMacro(slot, index) else
+    ns.ActionSlot.PlaceSpell(slot, normal)
+    ns.Log.Print("no free character macro slot for " .. normalName .. "/" .. stealthName .. ".")
+  end
+end
+
 -- Places the first known spell of `choices` on `slot`; records the preferred name if none is known.
 local function place(book, slot, choices, missing)
+  if type(choices) == "table" and choices.normal then return placeStealthPair(book, slot, choices, missing) end
   local entry, name = ns.Spellbook.FindFirst(book, choices)
   if entry then ns.ActionSlot.PlaceSpell(slot, entry) else missing[#missing + 1] = name end
+end
+
+-- Turns on the bars LazyBars uses (Action Bar 2 and 3), on modern and Classic clients.
+local function showBars()
+  if Settings and Settings.SetValue then
+    for _, key in ipairs({ "PROXY_SHOW_ACTIONBAR_2", "PROXY_SHOW_ACTIONBAR_3" }) do
+      pcall(Settings.SetValue, key, true)
+    end
+  end
+  if SetActionBarToggles and GetActionBarToggles then
+    local _, _, right, left, always = GetActionBarToggles()
+    SetActionBarToggles(true, true, right, left, always)
+    if MultiActionBar_Update then MultiActionBar_Update() end
+  end
 end
 
 local function placeClass(book, missing)
@@ -38,6 +67,11 @@ local function placeRace(book, missing)
   ns.Log.Print("no race file for '" .. tostring(race) .. "'; add one in Modules/ActionBars/Races/.")
 end
 
+local function clearManaged()
+  if not AB.CLEAR_FIRST then return end
+  for _, first in ipairs(AB.MANAGED) do ns.ActionSlot.ClearRange(first, AB.BAR_SIZE) end
+end
+
 local function placeItems()
   for slot, itemID in pairs(AB.ITEMS) do ns.ActionSlot.PlaceItem(slot, itemID) end
 end
@@ -49,6 +83,8 @@ ns.RegisterModule({
   apply = function()
     local book = ns.Spellbook.Scan()
     local missing = {}
+    showBars()
+    clearManaged()
     placeClass(book, missing)
     placeRace(book, missing)
     placeItems()
