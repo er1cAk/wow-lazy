@@ -1,4 +1,4 @@
-# Builds the Lazy addon zip for a tag and attaches it to that tag's GitHub release, which WowUp installs.
+# Builds the wow-lazy addon zip for a tag and attaches it to that tag's GitHub release, which WowUp installs.
 # Called by release.yml when a release is published; can also be run by hand to rebuild a tag.
 # The release notes come from release-please, so the packager only builds (-d skips its own upload) and
 # softprops/action-gh-release attaches the zip; it keeps the existing release's notes when no body is given.
@@ -22,7 +22,7 @@ permissions:
 
 jobs:
   build:
-    name: Package Lazy ${{ inputs.tag }}
+    name: Package wow-lazy ${{ inputs.tag }}
     runs-on: ubuntu-latest
     steps:
       - name: Check out the tag

@@ -1,4 +1,4 @@
-package-as: Lazy
+package-as: wow-lazy
 
 ignore:
   - docs

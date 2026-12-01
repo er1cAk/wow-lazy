@@ -25,7 +25,7 @@ Every key has the **same job on every class**: W is always your main button, T y
 
 ## Install
 
-> Renamed from LazyBars. If you installed the old version, delete the `AddOns/LazyBars` folder first.
+> **The addon folder is now `wow-lazy`** (from v1.3.0; it was `Lazy`, and `LazyBars` before that). After updating, delete the old `Interface/AddOns/Lazy` (and `LazyBars`) folder, otherwise both copies load. Lazy warns in chat while an old copy is still there. The `/lazy` command, your layout and macros stay the same.
 
 **With WowUp (recommended, updates automatically on every computer)**
 1. In WowUp choose **Get Addons → Install from URL**.
@@ -109,7 +109,7 @@ The two **item bars** either side of the Fight bar are yours: Lazy binds their k
 Grouped by feature: each module owns its logic and its data. Delete a module folder and the feature is gone.
 
 ```
-Lazy.toc                 load order (Core -> Lib -> Modules -> Commands)
+wow-lazy.toc             load order (Core -> Lib -> Modules -> Commands)
 Core/
   Init.lua                   namespace + module registry (no WoW logic)
   Commands.lua               the /lazy command
@@ -170,7 +170,7 @@ Dependencies only point one way: Modules use Lib and Core; Lib uses Core; Core u
   })
   ```
 
-  then list the files in `Lazy.toc` before `Core\Commands.lua`. `/lazy` picks it up automatically.
+  then list the files in `wow-lazy.toc` before `Core\Commands.lua`. `/lazy` picks it up automatically.
 
 Commit and tag a new version; WowUp updates it on every computer.
 

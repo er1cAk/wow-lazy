@@ -8,7 +8,7 @@ Erik's personal plug-and-play UI setup for WoW: Forever. Goal: install on any co
 
 | Path | What it is |
 |---|---|
-| `Lazy.toc` | Manifest and **load order** (Core/Init → Lib → Modules → Core/Commands). New files must be listed here. Interface `16001, 11507` is a guess for Forever; verify in game (`/dump select(4, GetBuildInfo())`). |
+| `wow-lazy.toc` | Manifest (the addon folder and package are `wow-lazy`, matching the repo, which is also the name WowUp gives it; title `wow-lazy`; `/lazy`, the Edit Mode layout "Lazy" and the "Lazy …" macros keep their names) and **load order** (Core/Init → Lib → Modules → Core/Commands). New files must be listed here. Interface `16001, 11507` is a guess for Forever; verify in game (`/dump select(4, GetBuildInfo())`). |
 | `Core/Init.lua` | Namespace, module registry (`ns.RegisterModule`, `ns.GetModule`), the module contract. No WoW logic. |
 | `Core/Commands.lua` | `/lazy` (all modules by `order`), `/lazy <name>`, `/lazy export <name>`, `/lazy log`, `/lazy help`; prints one status line per module and a summary; runs each module's optional `onLogin` on PLAYER_LOGIN. `pcall` per module. Loaded last. |
 | `Lib/Log.lua` | `ns.Log.Print`; per-module status reports: `NewReport(name)` with `:Done/:Warn/:Skip/:Fail(text)`, `Status`, `Summary` (one coloured line per module + totals), `ShowLast` (`/lazy log`). |
@@ -41,7 +41,7 @@ Erik's personal plug-and-play UI setup for WoW: Forever. Goal: install on any co
 | `docs/KEYBINDS.md` | **Layer 2 (WoW):** what each key, modifier and raid-frame click does; setup order; no-addon `/run` fallback. Keep in sync with `Modules/Keybinds/Layout.lua` and the click-casting files. |
 | `README.md` | User-facing description, structure, usage, limitations, known issues, roadmap. |
 | `CHANGELOG.md` | Version history. |
-| `assets/logo.svg`, `Media/Logo.tga` | Logo (original design: stone keycap dozing by a campfire, gold frame). The SVG is the source and the README image (not packaged); the 64×64 TGA is the AddOns-list icon (`## IconTexture`), rendered from the SVG with `rsvg-convert -w 64` then ImageMagick `convert ... -compress none Media/Logo.tga`. |
+| `assets/logo.svg`, `Media/Logo.tga` | Logo (original design: stone keycap dozing by a campfire, gold frame). The SVG is the source and the README image (not packaged); the 64×64 TGA is the AddOns-list icon (`## IconTexture: Interface\AddOns\wow-lazy\Media\Logo`), rendered from the SVG with `rsvg-convert -w 64` then ImageMagick `convert ... -compress none Media/Logo.tga`. |
 | `.pkgmeta` | Packaging (what's left out of the zip). |
 | `.github/workflows/release.yml`, `release-please-config.json`, `.release-please-manifest.json` | release-please: on push to main keeps a release PR (next semver + CHANGELOG from Conventional Commits); merging it tags, creates the release, calls the build. |
 | `.github/workflows/build-addon-release.yml` | Reusable build (also manual): checks out the tag and BigWigs packager v2 into `.packager`, runs `release.sh -d` with `GITHUB_EVENT_NAME=workflow_call` (on a branch push with a tagged HEAD the packager prints "Found future tag" and builds nothing), writes `release.json` (WowUp matches the flavor, `forever` for 16xxx; without it WowUp ignores a Forever release unless the zip ends in `-forever.zip`), attaches both with softprops/action-gh-release. |
