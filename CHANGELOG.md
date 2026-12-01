@@ -1,5 +1,22 @@
 # Changelog
 
+## [1.4.0](https://github.com/er1cAk/wow-lazy/compare/v1.3.0...v1.4.0) (2026-12-01)
+
+
+### Features
+
+* **bars:** check spells against each bar's form or stance ([e95b208](https://github.com/er1cAk/wow-lazy/commit/e95b2082ca19ddcb7e131c1bbf348906f080b238))
+* **bars:** spell data from Forever's client ([6a42470](https://github.com/er1cAk/wow-lazy/commit/6a42470deed35d15d50e1fdcd4de71d822c7f2a3))
+* **bars:** spell data from Forever's client ([1a61309](https://github.com/er1cAk/wow-lazy/commit/1a61309fab526103e99956b3c8f1625cf56f90dc))
+* **bars:** strict keyboard layout ([7a5b3e0](https://github.com/er1cAk/wow-lazy/commit/7a5b3e01ead93af462022ed3b0f06ef95a20609a))
+* **bars:** strict keyboard layout ([c78024d](https://github.com/er1cAk/wow-lazy/commit/c78024d84a47cc2028c45f3078e7a49a6584b75b))
+* **bars:** talents from Forever's trait tables ([0fb1b46](https://github.com/er1cAk/wow-lazy/commit/0fb1b463c0b22539148a2ba704681f942955545d))
+
+
+### Fixes
+
+* **bars:** keep Charge on the warrior's Battle Stance C ([bd891e4](https://github.com/er1cAk/wow-lazy/commit/bd891e4079f981b8137ddf22782c2b1fa59494e3))
+
 ## [1.3.0](https://github.com/er1cAk/wow-lazy/compare/v1.2.2...v1.3.0) (2026-12-01)
 
 
