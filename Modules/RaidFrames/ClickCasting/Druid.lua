@@ -1,8 +1,8 @@
--- Modules/RaidFrames/ClickCasting/Druid.lua: click-cast on party/raid frames. Edit this.
--- Plain left click still selects the target and plain right click opens the menu.
--- button: LeftButton, RightButton, MiddleButton, Button4, Button5
--- mods:   "", "SHIFT", "CTRL", "ALT", or combinations like "SHIFT-CTRL"
--- spell:  name, or a list of fallbacks; highest known rank is used.
+-- Modules/RaidFrames/ClickCasting/Druid.lua: druid click casting on party/raid frames. Edit this.
+-- Same mouse scheme for every class (plain left click = target, plain right click = menu):
+--   Shift+Left quick heal  | Shift+Right second heal / HoT | Ctrl+Left big heal | Ctrl+Right dispel
+--   Middle second dispel   | Alt+Left buff 1 | Alt+Right buff 2 | Shift+Middle emergency / resurrect
+-- spell: name, or a list of fallbacks; highest known rank is used. Unlearned spells are skipped.
 -- To capture what you set up in the game: /lazy export raidframes
 local _, ns = ...
 

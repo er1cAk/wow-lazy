@@ -3,7 +3,7 @@
 ## v1.2.0 — 2026-12-01
 - New module `settings`: sets game options from `Modules/Settings/CVars.lua` (auto loot, sticky targeting, nameplates, camera zoom...). Unknown options are skipped.
 - New module `editmode`: imports your Edit Mode layout from `Modules/EditMode/Layout.lua` and activates it.
-- New module `raidframes`: Blizzard party/raid frame options and native click casting (Druid defaults), replacing VuhDo/HealBot.
+- New module `raidframes`: Blizzard party/raid frame options and native click casting for every class, same mouse scheme, replacing VuhDo/HealBot.
 - `combinedBags` option (native replacement for Bagnon, if available).
 - `/lazy export editmode`, `/lazy export settings` and `/lazy export raidframes` show the current values in a copy box, to paste into the repo.
 

@@ -37,6 +37,16 @@ function Spellbook.Scan()
   return book
 end
 
+-- choices: a spell name or a list of fallbacks. Returns the first known entry and its name,
+-- or nil and the first (preferred) name, for "not learned yet" messages.
+function Spellbook.FindFirst(book, choices)
+  if type(choices) == "string" then choices = { choices } end
+  for _, name in ipairs(choices) do
+    if book[name] then return book[name], name end
+  end
+  return nil, choices[1]
+end
+
 function Spellbook.Pickup(entry)
   if entry.modern then
     C_SpellBook.PickupSpellBookItem(entry.index, Enum.SpellBookSpellBank.Player)

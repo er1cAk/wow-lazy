@@ -102,7 +102,9 @@ Core/
   Commands.lua               the /lazy command
 Lib/                         shared, stateless helpers
   Log.lua                    chat output
-  Spellbook.lua              finds known spells (highest rank)
+  Player.lua                 your class and race
+  Spellbook.lua              finds known spells (highest rank, fallbacks)
+  ActionSlot.lua             puts spells and items on action slots
   Copy.lua                   copy-text popup used by exports
   CVar.lua                   read/write game options
 Modules/
@@ -127,7 +129,7 @@ Dependencies only point one way: Modules use Lib and Core; Lib uses Core; Core u
 - **Change a class's spells:** edit `Modules/ActionBars/Classes/<Class>.lua`. Each list is in key order W, R, Q, T, G, X, C, A, Z (Bar 2: 1, 2, 3, Shift W/R/Q/T/G, Ctrl W/R/Q/T). Use `{"Spell A", "Spell B"}` to give fallbacks.
 - **Change game options:** edit `Modules/Settings/CVars.lua`. `/lazy export settings` shows your current values.
 - **Save your bar positions:** arrange the UI in Edit Mode and save it as a custom layout, type `/lazy export editmode`, copy the string into `Modules/EditMode/Layout.lua`, commit and release. Every computer gets the same layout on the next `/lazy`.
-- **Click casting:** edit `Modules/RaidFrames/ClickCasting/<Class>.lua`, or set it up in the game's Click Casting window and copy it with `/lazy export raidframes`. Add a file per class you play (and list it in the `.toc`).
+- **Click casting:** edit `Modules/RaidFrames/ClickCasting/<Class>.lua`, or set it up in the game's Click Casting window and copy it with `/lazy export raidframes`. There's a file for every class.
 - **Add a new part of the UI:** create `Modules/<Name>/` with a data file and a logic file that calls
 
   ```lua
@@ -147,7 +149,7 @@ Commit and tag a new version; WowUp updates it on every computer.
 ## Native first
 
 The goal is as few addons as possible. LazyBars sets up Blizzard's own features instead:
-- **Party/raid frames + click casting** instead of VuhDo/HealBot (`/lazy raidframes`). Druid defaults: Shift/Ctrl + left/right click for Rejuvenation, Regrowth, Healing Touch, Remove Curse; middle click Cure/Abolish Poison; Alt + click for Mark of the Wild / Thorns; Shift + middle Rebirth. Plain left click still targets.
+- **Party/raid frames + click casting** instead of VuhDo/HealBot (`/lazy raidframes`). Every class uses the same mouse scheme: Shift+Left quick heal, Shift+Right second heal, Ctrl+Left big heal, Ctrl+Right dispel, Middle second dispel, Alt+Left/Right buffs, Shift+Middle emergency or resurrect. Plain left click still targets.
 - **Combined bags** instead of Bagnon, if Forever's client has the option (`combinedBags` in Settings).
 
 Gap: native frames show fewer of your own buffs than VuhDo, so a missing Mark of the Wild is slightly harder to spot.

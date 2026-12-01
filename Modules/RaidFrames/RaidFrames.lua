@@ -40,24 +40,19 @@ local function clickCastingAvailable()
 end
 
 local function applyClickCasting()
-  local _, class = UnitClass("player")
-  local plan = RF.clickCasting[class]
-  if not plan then return end
+  local plan = RF.clickCasting[ns.Player.Class()]
+  if not plan or #plan == 0 then return end
   if not clickCastingAvailable() then Print("native click casting isn't available in this client, skipped.") return end
 
   local book = ns.Spellbook.Scan()
   local wanted, missing = {}, {}
   for _, b in ipairs(plan) do
-    local choices = type(b.spell) == "table" and b.spell or { b.spell }
-    local entry
-    for _, name in ipairs(choices) do
-      if book[name] and book[name].spellID then entry = book[name] break end
-    end
+    local entry, name = ns.Spellbook.FindFirst(book, b.spell)
     local mask = maskFor(b.mods)
-    if entry and mask then
+    if entry and entry.spellID and mask then
       wanted[#wanted + 1] = { type = Enum.ClickBindingType.Spell, actionID = entry.spellID, button = b.button, modifiers = mask }
     else
-      missing[#missing + 1] = choices[1] .. (mask and "" or " (unknown modifier " .. tostring(b.mods) .. ")")
+      missing[#missing + 1] = name .. (mask and "" or " (unknown modifier " .. tostring(b.mods) .. ")")
     end
   end
 
