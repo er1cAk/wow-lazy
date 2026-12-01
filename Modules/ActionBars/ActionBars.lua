@@ -102,9 +102,9 @@ local function placeByForm(slot, macroName, key, branches)
   table.sort(branches, function(a, b) return (a.bonus or 99) < (b.bonus or 99) end)
 
   local default = branches[#branches].bonus == nil and branches[#branches] or nil
-  local first, same = nil, true
+  local first, firstName, same = nil, nil, true
   for _, b in ipairs(branches) do
-    first = first or b.entry
+    if not first and b.entry then first, firstName = b.entry, b.name end
     if not b.name or b.stealth or b.name ~= branches[1].name then same = false end
   end
   if not first then return end
@@ -134,7 +134,15 @@ local function placeByForm(slot, macroName, key, branches)
     if default.stealth then clauses[#clauses + 1] = "[stealth] " .. default.stealth end
     if default.name then clauses[#clauses + 1] = default.name end
   end
-  local index = ns.Macro.Ensure(macroName, "#showtooltip\n/cast " .. table.concat(clauses, "; "))
+  -- The icon follows the form, like the spell. In a form with nothing on this key the game would show a
+  -- question mark; it shows the key's spell from another form instead (greyed out where it can't be cast).
+  local tip = {}
+  for _, c in ipairs(clauses) do
+    if not c:find("%]%s*$") then tip[#tip + 1] = c end -- an empty clause has no spell to show
+  end
+  if not (default and default.name) then tip[#tip + 1] = firstName end
+  local body = "#showtooltip " .. table.concat(tip, "; ") .. "\n/cast " .. table.concat(clauses, "; ")
+  local index = ns.Macro.Ensure(macroName, body)
   placed = placed + 1
   if index then ns.ActionSlot.PlaceMacro(slot, index) else
     ns.ActionSlot.PlaceSpell(slot, (default and default.entry) or first)

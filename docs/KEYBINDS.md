@@ -30,7 +30,7 @@ Behind it, the game's 8 bars. The grid bars are 6 buttons wide (the empty 6th co
 | Action Bar 5 | Ctrl bottom row | Ctrl + Z X C V: yours |
 | Action Bar 8, 3 rows of 4 | right of the Ctrl grid, outside it | no keys: yours, click only |
 
-Z X C sit on the bottom-row bar, which the game doesn't swap for forms. Where a class's Z, X or C spell differs by form, Lazy makes one character macro for that key that picks the spell by form (`Lazy Key X`: `/cast [bonusbar:1] Shifting Power; [bonusbar:3] Enrage; Innervate`). Where it's the same in every form, the spell goes on the button. Shift and Ctrl keys a class gives a form's own spell work the same way (`Lazy Key Shift Q`).
+Z X C sit on the bottom-row bar, which the game doesn't swap for forms. Where a class's Z, X or C spell differs by form, Lazy makes one character macro for that key that picks the spell by form (`Lazy Key X`: `/cast [bonusbar:1] Shifting Power; [bonusbar:3] Enrage; Innervate`). Where it's the same in every form, the spell goes on the button. Shift and Ctrl keys a class gives a form's own spell work the same way (`Lazy Key Shift Q`). In a form where such a key has nothing, its button shows the key's spell from another form, greyed out, instead of a question mark.
 
 ## Same key, same job, every class
 
