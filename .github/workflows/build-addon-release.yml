@@ -1,26 +1,44 @@
-# Builds the Lazy addon zip and publishes it as a GitHub release when a v* tag is pushed.
-# WowUp installs and updates the addon from these releases.
+# Builds the Lazy addon zip for a tag and attaches it to that tag's GitHub release, which WowUp installs.
+# Called by release.yml when a release is published; can also be run by hand to rebuild a tag.
+# The release notes come from release-please, so the packager only builds (-d skips its own upload).
 name: Build addon release (WowUp)
 
 on:
-  push:
-    tags:
-      - "v*"
+  workflow_call:
+    inputs:
+      tag:
+        type: string
+        required: true
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Tag to rebuild, e.g. v1.2.0"
+        type: string
+        required: true
 
 permissions:
   contents: write
 
 jobs:
-  build-and-publish:
-    name: Package Lazy and publish release
+  build:
+    name: Package Lazy ${{ inputs.tag }}
     runs-on: ubuntu-latest
-    env:
-      GITHUB_OAUTH: ${{ secrets.GITHUB_TOKEN }}
     steps:
-      - name: Check out the repository
-        uses: actions/checkout@v5 # Node.js 24 (v4 ran on deprecated Node.js 20)
+      - name: Check out the tag
+        uses: actions/checkout@v5 # Node.js 24
         with:
+          ref: ${{ inputs.tag }}
           fetch-depth: 0
 
-      - name: Package addon and create the GitHub release
+      - name: Package the addon
         uses: BigWigsMods/packager@v2
+        with:
+          args: -d
+
+      - name: Attach the zip to the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          files=(.release/*.zip)
+          [ -f .release/release.json ] && files+=(.release/release.json)
+          gh release upload "${{ inputs.tag }}" "${files[@]}" --clobber

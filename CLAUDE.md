@@ -41,7 +41,10 @@ Erik's personal plug-and-play UI setup for WoW: Forever. Goal: install on any co
 | `docs/KEYBINDS.md` | **Layer 2 (WoW):** what each key, modifier and raid-frame click does; setup order; no-addon `/run` fallback. Keep in sync with `Modules/Keybinds/Layout.lua` and the click-casting files. |
 | `README.md` | User-facing description, structure, usage, limitations, known issues, roadmap. |
 | `CHANGELOG.md` | Version history. |
-| `.pkgmeta`, `.github/workflows/build-addon-release.yml` | Packaging and release. |
+| `.pkgmeta` | Packaging (what's left out of the zip). |
+| `.github/workflows/release.yml`, `release-please-config.json`, `.release-please-manifest.json` | release-please: on push to main keeps a release PR (next semver + CHANGELOG from Conventional Commits); merging it tags, creates the release, calls the build. |
+| `.github/workflows/build-addon-release.yml` | Reusable build (also manual): BigWigs packager `-d` for the tag, `gh release upload` of the zip (+ release.json). |
+| `.github/workflows/pr-title.yml` | PR titles must be Conventional Commits. |
 
 ## Architecture (Erik's call, staff-engineer view: isolation, long-term maintenance)
 
@@ -71,7 +74,8 @@ Create `Modules/<Name>/` with a data file and a logic file calling `ns.RegisterM
 ## Status
 
 - v1.1.0 (feature-based restructure, racials) merged via PR #1. v1.2.0 Settings + EditMode on branch `editmode-settings` (PR #2); RaidFrames in PR #4; portable keyboard docs (two layers, no Alt) in PR #5, which includes #4. CI Node 24 fix merged (#3). Untested in game; no Lua syntax checker was available.
-- Pushing tags from the Claude session was blocked (HTTP 403); Erik pushes tags from his own machine.
+- Pushing tags from the Claude session was blocked (HTTP 403). Releases are now automated (release-please): Erik only merges the release PR. Versions before automation: tags v1.0.0–v1.1.3.
+- **Commits and PR titles: Conventional Commits** (`feat:`, `fix:`, `docs:`, `refactor:`, `ci:`, `chore:`; scope optional, e.g. `feat(bars):`). They decide the version and the changelog; don't edit CHANGELOG.md by hand.
 
 ## Open work / ideas
 

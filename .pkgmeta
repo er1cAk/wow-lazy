@@ -7,3 +7,6 @@ ignore:
   - README.md
   - CHANGELOG.md
   - LICENSE
+  - version.txt
+  - release-please-config.json
+  - .release-please-manifest.json

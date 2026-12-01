@@ -1,9 +1,6 @@
 # Changelog
 
-## Unreleased
-- More game settings: key-down casting, spell queue, self-cast, loot under mouse, locked bars, health/mana numbers, threat warning, class colours, quick quest text, no tutorials, steady camera, sound in background, interact key setting. Reasons in `docs/SETTINGS.md`.
-- `/lazy export settings all` saves every setting the client has (value, default, description) to SavedVariables. Settings listing now also works on clients without `C_Console`.
-- Spells you haven't learned yet are listed one per line with the level you get them at (or "talent"), soonest first, each only once. Levels for Druid so far (`Modules/ActionBars/Levels/`).
+## v1.1.1 – v1.1.3 — 2026-12-01
 - `/lazy` prints one status line per part (ok, warning, skipped, FAILED) with what it did and what's missing, then a summary. `/lazy log` copies the full report.
 - `/lazy export settings` now copies every setting you changed from the game default (graphics and account values left out), to use as the baseline in `CVars.lua`.
 - New docs for players: `docs/DESIGN.md` (why it's built this way) and `docs/play/` (how to fight, one guide per class: Druid, Warrior, Priest, Paladin, Hunter, Shaman, Mage).
@@ -21,8 +18,6 @@
 - Cat Form W/R become Claw/Ravage and Rake/Pounce macros that switch while prowling.
 - `/lazy bars` turns on Action Bar 2 and 3.
 - `/lazy bars` empties the bars it manages before placing spells, so old copies (e.g. a second Prowl or Mark of the Wild) disappear. `CLEAR_FIRST = false` keeps them.
-
-## v1.2.0 — 2026-12-01
 - New module `settings`: sets game options from `Modules/Settings/CVars.lua` (auto loot, sticky targeting, nameplates, camera zoom...). Unknown options are skipped.
 - New module `editmode`: imports your Edit Mode layout from `Modules/EditMode/Layout.lua` and activates it.
 - New module `raidframes`: Blizzard party/raid frame options and native click casting for every class, same mouse scheme, replacing VuhDo/HealBot.
