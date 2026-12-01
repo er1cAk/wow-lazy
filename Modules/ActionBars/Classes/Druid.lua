@@ -19,31 +19,37 @@ ns.ActionBars.CLASSES.DRUID = {
     A = "Hibernate",  G = "Hurricane",
     Z = "Faerie Fire",  X = "Innervate",  C = "Barkskin",
   },
+  -- Z is Faerie Fire in every form (it works in Cat and Bear and lowers armor).
+  -- Cat X: Shifting Power, the talent that replaced Tiger's Fury in Forever.
   -- Fight, Cat Form (W/R turn into Ravage/Pounce while prowling)
   [S.FORM1] = {
     Q = "Shred",  W = { normal = "Claw", stealth = "Ravage" },  R = { normal = "Rake", stealth = "Pounce" },  T = "Rip",
     A = "Prowl",  G = "Ferocious Bite",
-    Z = "Faerie Fire (Feral)",  X = "Tiger's Fury",  C = "Dash",
+    Z = "Faerie Fire",  X = "Shifting Power",  C = "Dash",
   },
   -- Fight, prowling (only if the client swaps bars for Prowl)
   [S.FORM2] = {
     Q = "Shred",  W = { "Ravage", "Claw" },  R = { "Pounce", "Rake" },  T = "Rip",
     A = "Prowl",  G = "Ferocious Bite",
-    Z = "Faerie Fire (Feral)",  X = "Tiger's Fury",  C = "Dash",
+    Z = "Faerie Fire",  X = "Shifting Power",  C = "Dash",
   },
+  -- Bear keys do the warrior's Defensive Stance jobs: Q Heroic Strike -> Maul, W Sunder Armor -> Lacerate,
+  -- R Revenge -> Swipe, T Shield Slam -> Primal Bite. Demoralizing Roar is on Ctrl T, like the warrior's shouts.
   -- Fight, Bear Form
   [S.FORM3] = {
-    Q = "Demoralizing Roar",  W = "Maul",  R = "Swipe",  T = "Challenging Roar",
+    Q = "Maul",  W = { "Lacerate", "Maul" },  R = "Swipe",  T = "Primal Bite",
     A = "Bash",  G = "Growl",
-    Z = "Faerie Fire (Feral)",  X = "Enrage",  C = "Feral Charge",
+    Z = "Faerie Fire",  X = "Enrage",  C = "Feral Charge",
   },
   -- Shift: heal, defend, control
   [S.SHIFT] = {
     Q = "Healing Touch",  W = "Rejuvenation",  R = "Regrowth",  T = "Entangling Roots",  G = { "Remove Curse", "Abolish Poison", "Cure Poison" },
   },
-  -- Ctrl: buffs, utility
+  -- Resurrects are on the mouse: Shift+Middle Revive, Ctrl+Middle Rebirth on a party frame
+  -- (RaidFrames/ClickCasting/Druid.lua).
+  -- Ctrl: buffs, utility (T: Bear's Demoralizing Roar)
   [S.CTRL] = {
-    Q = "Aquatic Form",  W = "Mark of the Wild",  R = "Thorns",  T = "Omen of Clarity",
+    Q = "Aquatic Form",  W = "Mark of the Wild",  R = "Thorns",  T = "Demoralizing Roar",
   },
   -- Modes: forms
   [S.MODES] = {

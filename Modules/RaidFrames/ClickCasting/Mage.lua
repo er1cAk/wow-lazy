@@ -8,7 +8,7 @@
 local _, ns = ...
 
 ns.RaidFrames.clickCasting.MAGE = {
-  { button = "RightButton",  mods = "CTRL",  spell = { "Remove Curse", "Remove Lesser Curse" } },
+  { button = "RightButton",  mods = "CTRL",  spell = "Remove Lesser Curse" },
   { button = "LeftButton",   mods = "SHIFT-CTRL", spell = "Arcane Intellect" },
   { button = "RightButton",  mods = "SHIFT-CTRL", spell = { "Amplify Magic", "Dampen Magic" } },
 }

@@ -2,26 +2,25 @@
 -- Portable: only keys every keyboard has (1-5, Q-T, A-G, Z-B, Shift, Ctrl). No Alt.
 -- Don't add keys a Voyager or a normal keyboard lacks. See docs/KEYBOARD.md and docs/KEYBINDS.md.
 --
--- One bar per keyboard layer. Every class uses the same key for the same job:
+-- Strict layout: every button sits at its key's spot, one small keyboard per layer (Lib/KeyOrder.lua).
+-- Every class uses the same key for the same job:
 --   W builder   R second attack   Q opener   T finisher   G execute / taunt
 --   X cooldown  C mobility        A interrupt / stealth    Z pull
 -- Shift + the same keys = heal, defend, control. Ctrl + the same keys = buffs, utility.
--- Item bars (yours): left 4 5 potions + Shift Z X C V combat items, right Ctrl Z X C V everyday items.
+-- Yours, never filled by Lazy: 4 5 potions, Shift Z X C V combat items, Ctrl Z X C V everyday items.
 local _, ns = ...
 
 ns.Keybinds = {
-  -- Each bar: the binding prefix for its buttons and { [button] = key }.
-  -- Button order follows the keyboard (Lib/KeyOrder.lua): Fight Q W R T A G Z X C.
+  -- Each bar: the binding prefix for its buttons and { [button] = key }, from the key's spot on screen.
   bars = {
-    { name = "fight", binding = "ACTIONBUTTON",          keys = ns.KeyOrder.Keys("fight") },
-    { name = "shift", binding = "MULTIACTIONBAR1BUTTON", keys = ns.KeyOrder.Keys("mod", "SHIFT-") },
-    { name = "ctrl",  binding = "MULTIACTIONBAR2BUTTON", keys = ns.KeyOrder.Keys("mod", "CTRL-") },
-    { name = "modes", binding = "MULTIACTIONBAR3BUTTON", keys = ns.KeyOrder.Keys("modes") },
-    -- Your item bars: Lazy binds these keys but never fills or clears the buttons. Drag your own
-    -- items on; they change as you level. Left of the Fight bar: combat items (Action Bar 6).
-    -- Right of it: everyday items (Action Bar 5). Keys sit by keyboard row, see Lib/KeyOrder.lua.
-    { name = "items-left",  binding = "MULTIACTIONBAR5BUTTON", keys = ns.KeyOrder.ItemKeys("left") },
-    { name = "items-right", binding = "MULTIACTIONBAR4BUTTON", keys = ns.KeyOrder.ItemKeys("right") },
+    { name = "numbers", binding = "MULTIACTIONBAR3BUTTON", keys = ns.KeyOrder.Keys("numbers") },               -- bar 4: 1-5
+    { name = "fight",   binding = "ACTIONBUTTON",          keys = ns.KeyOrder.Keys("fight") },                 -- main bar
+    { name = "bottom",  binding = "MULTIACTIONBAR6BUTTON", keys = ns.KeyOrder.Keys("bottom") },                -- bar 7: Z-B
+    { name = "shift",   binding = "MULTIACTIONBAR1BUTTON", keys = ns.KeyOrder.Keys("mod", "SHIFT-", "MultiBarBottomLeft") },
+    { name = "ctrl",    binding = "MULTIACTIONBAR2BUTTON", keys = ns.KeyOrder.Keys("mod", "CTRL-", "MultiBarBottomRight") },
+    -- Your item rows: Lazy binds these keys but never fills or clears the buttons.
+    { name = "items-shift", binding = "MULTIACTIONBAR5BUTTON", keys = ns.KeyOrder.Keys("items", "SHIFT-", "MultiBar5") },
+    { name = "items-ctrl",  binding = "MULTIACTIONBAR4BUTTON", keys = ns.KeyOrder.Keys("items", "CTRL-", "MultiBarLeft") },
   },
 
   -- ESDF movement. WASD keys are reused for abilities. Also bound with Shift and Ctrl held, so you
@@ -66,10 +65,11 @@ ns.Keybinds = {
     R = "CTRL-Y",           -- chat reply
     ["SHIFT-R"] = "CTRL-I", -- re-whisper
     ["CTRL-S"] = "CTRL-O",  -- toggle sound (O: off); Ctrl+S strafes left now
+    ["SHIFT-C"] = "CTRL-P", -- item comparison cycling (P: peek); Shift+C is a combat item key now
   },
 
   -- Keys to unbind first: the game's defaults that would still fire Lazy's buttons
-  -- (6-0 press main bar buttons 6-10; 4 and 5 belong to the item bars), Shift + mouse wheel
+  -- (6-0 press main bar buttons 6-10; 4 and 5 are on the number row now), Shift + mouse wheel
   -- (pages the main bar away while you hold Shift and zoom), and binds from older Lazy versions.
   clear = { "6", "7", "8", "9", "0", "-", "=",
             "SHIFT-MOUSEWHEELUP", "SHIFT-MOUSEWHEELDOWN",

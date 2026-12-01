@@ -11,7 +11,7 @@ Paladins work with **seals**: a seal makes your auto-attacks stronger, and **Jud
 1. **Before:** **1** Devotion or **2** Retribution aura, **Ctrl W** Blessing.
 2. **Open:** **R** Seal of Righteousness (or **Q** Seal of Command), walk in, auto-attack.
 3. **Loop:**
-   - **W** Judgement (or Crusader Strike) whenever ready.
+   - **W** Holy Strike whenever it's ready (Judgement before you have it).
    - Put the seal back: **R** (or **Q**).
    - **T** Consecration / Holy Shock when you have mana to spare.
 4. **Mob below 20%:** **G** Hammer of Wrath.
@@ -20,7 +20,7 @@ Paladins work with **seals**: a seal makes your auto-attacks stronger, and **Jud
 
 ## Protection (tank)
 
-**1** Devotion Aura, seal on, **T** Consecration on groups, **W** Judgement, **A** Hammer of Justice on casters. **X** Avenging Wrath on hard pulls.
+**1** Devotion Aura, seal on, **T** Consecration on groups, **W** Holy Strike, **A** Hammer of Justice on casters.
 
 ## Holy (healer)
 

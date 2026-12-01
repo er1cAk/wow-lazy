@@ -1,0 +1,23 @@
+# Checks every pull request with tools/check.py: spell names exist in Forever's client data
+# (Modules/ActionBars/Spells, from tools/gen_spells.py), no passive spell on a key, Fight bar spells castable
+# in their bar's form or stance, docs/CLASSES.md
+# is up to date, wow-lazy.toc lists every Lua file, and all Lua parses.
+name: Check
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Spells, docs, toc, Lua syntax
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5 # Node.js 24
+      - name: Install Lua 5.1 (the game's Lua) for luac
+        run: sudo apt-get update -q && sudo apt-get install -y -q lua5.1
+      - run: python3 tools/check.py

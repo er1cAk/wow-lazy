@@ -34,13 +34,13 @@ Each key has a meaning, not a spell. Learn the meaning once and every character 
 
 Shift+3, Shift+4 and Shift+5 are not shown but target party 2–4. Ctrl+1–5 drive your pet (attack, follow, stay, two abilities).
 
-**Your own bar.** Potions, food and trinkets change every few levels, so Lazy leaves them to you: two bars either side of the Fight bar whose keys are bound but whose buttons Lazy never touches. Left: combat items, 4 and 5 for potions (fast, plain keys) and Shift+Z X C V (Shift = defend). Right: everyday items, Ctrl+Z X C V (Ctrl = out of combat). Their rows mirror the keyboard, and empty buttons stay hidden. Ctrl+A is the interact key, Ctrl+B bags, Shift+B character.
+**Your own buttons.** Potions, food and trinkets change every few levels, so Lazy leaves them to you: keys that are bound but whose buttons Lazy never touches. 4 and 5 for potions (fast, plain keys), Shift+Z X C V for combat items (Shift = defend), Ctrl+Z X C V for everyday items (Ctrl = out of combat). Empty buttons stay hidden. Ctrl+A is the interact key, Ctrl+B bags, Shift+B character.
 
-**4. The screen looks like your hand.**
-Four bars, stacked in the same order as the layers: Modes on top, then Ctrl, Shift, Fight at the bottom. Buttons sit left to right in keyboard order. If you look down, the button under your finger is the one on screen.
+**4. The screen is your keyboard, strictly.**
+Every button sits at its key's spot: one small keyboard per layer (plain, Shift, Ctrl) side by side, rows are the keyboard's rows, columns its columns. Movement keys and keys without a button are empty spots, never filled by something else. A strict picture is easier on the mind: you never translate between the bar and your hand.
 
 **5. Forms don't change the keys.**
-In Cat, Bear, Battle Stance or rogue Stealth, only the Fight bar swaps, and every key keeps its job. W is Claw in Cat and Maul in Bear: both are "your main button".
+In Cat, Bear, Battle Stance or rogue Stealth, only the Fight keys change, and every key keeps its job. W is Claw in Cat and Lacerate in Bear: both are "your main button".
 
 **6. Native first.**
 Blizzard's own raid frames, click casting, Edit Mode and bags instead of extra addons. Fewer addons, fewer things to break after a patch.
@@ -51,7 +51,7 @@ One file per class, one per race, one per click-casting class. Class files are w
 ```lua
 Q = "Shred",  W = "Claw",  R = "Rake",  T = "Rip",
 A = "Prowl",  G = "Ferocious Bite",
-Z = "Faerie Fire (Feral)",  X = "Tiger's Fury",  C = "Dash",
+Z = "Faerie Fire",  C = "Dash",
 ```
 
 **8. Set up, never play for you.**
@@ -59,13 +59,16 @@ Lazy never acts in combat and automates nothing in a fight. It only arranges thi
 
 ## Decisions along the way
 
-- **Buttons follow the keyboard, not a job list.** An early version listed spells by job (W R Q T…), so the bar read W R Q while the keyboard reads Q W E R T. Confusing. Now both match.
+- **Buttons follow the keyboard, not a job list.** An early version listed spells by job (W R Q T…), so the bar read W R Q while the keyboard reads Q W E R T. Confusing. Then the bars were one row per layer (the Fight bar held Q W R T A G Z X C in one line), so a button's row didn't match its key's row. Now every button sits at its key's spot.
+- **Bottom-row Fight keys use a small macro.** The game swaps only the main bar for forms, and the main bar holds the top and home rows. Z X C sit on their own bar, so where their spell differs by form, Lazy writes one character macro per key that picks the spell by form.
 - **Displaced game keys move to Ctrl + right hand.** Sit, sheathe, nameplates, reply and the rest are out-of-combat actions, so they go where the right hand reaches them with Ctrl held. Lazy reads what was on each key before it changes anything and reports every move.
 - **Movement works with any layer key held.** E S D F are bound with Shift and Ctrl too; otherwise the game's Ctrl+S (mute) would fire while you strafe with the Ctrl bar.
 - **Old number binds are cleared.** The game's 4–0 keys still pressed buttons (Rip showed up on 4). `/lazy` unbinds them.
 - **Forms live on 1 2 3, the stance bar is hidden.** The stance bar orders forms by when you learned them, and classes without forms would get dead keys. 1 2 3 is the same for everyone.
 - **Prowl swaps W and R by macro.** Forever doesn't switch to a separate bar while prowling, so Cat W/R cast Ravage/Pounce while stealthed.
 - **Bars are emptied before filling.** No duplicate Prowl or Mark of the Wild from older setups.
+- **Spell names come from the game and are checked.** The first class files were written from Classic guides, so they named spells Forever doesn't have (Tiger's Fury, Faerie Fire (Feral)) or can't cast (Omen of Clarity is passive there). Now `tools/gen_spells.py` reads every class spell from Forever's own data into `Modules/ActionBars/Spells/`, and a check on every pull request rejects a key that names a spell missing from it, a passive one, or one the game won't cast in that bar's form (Maul on the Cat bar, Charge in Defensive Stance).
+- **Resurrects live on the mouse.** You resurrect someone by clicking their party frame, so the druid's Revive (Shift+Middle) and Rebirth (Ctrl+Middle) are click casts, not keys.
 - **Highest rank, first known spell.** A key can list fallbacks (`{ "Mortal Strike", "Bloodthirst" }`); whatever you know goes in, so the bars follow your talents.
 
 ## Play guides

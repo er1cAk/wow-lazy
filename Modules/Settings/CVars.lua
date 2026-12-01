@@ -21,7 +21,7 @@ ns.Settings = {
     -- What you see
     showTargetOfTarget = "1",           -- target-of-target frame
     nameplateShowEnemies = "1",         -- enemy nameplates (Classic caps their range at 20 yards)
-    ShowClassColorInNameplate = "1",    -- enemy players' nameplates in class colour
+    nameplateShowClassColor = "1",      -- enemy players' nameplates in class colour (Forever's name for it)
     statusText = "1",                   -- numbers on health / mana bars
     statusTextDisplay = "BOTH",         -- ... as value and percent
     threatWarning = "3",                -- warn before you pull aggro in a group

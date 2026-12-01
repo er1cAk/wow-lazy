@@ -2,7 +2,7 @@
 
 Totems on **1** Searing (damage) · **2** Strength of Earth / Stoneskin · **3** Mana Spring / Healing Stream. Drop them at the start of a fight; they stay where you put them.
 
-Before you go: **Ctrl W** Water / Lightning Shield, **Ctrl R** weapon buff (Windfury, Flametongue or Rockbiter). **C** Ghost Wolf to travel.
+Before you go: **Ctrl W** Water Shield (talent) or Lightning Shield, **Ctrl R** weapon buff (Windfury, Flametongue or Rockbiter). **C** Ghost Wolf to travel.
 
 ## Enhancement (melee, levelling)
 
@@ -14,11 +14,10 @@ Before you go: **Ctrl W** Water / Lightning Shield, **Ctrl R** weapon buff (Wind
    - **A** Earth Shock to interrupt a cast (or for damage).
    - Auto-attack does the rest.
 4. **Mob running away:** **G** Frost Shock slows it.
-5. **Hard fight:** **X** Shamanistic Rage / Elemental Mastery.
 
 ## Elemental (caster)
 
-Pull with **W** Lightning Bolt, **R** Flame Shock, then **W** again. **T** Chain Lightning on groups. **A** Earth Shock to interrupt, **G** Frost Shock to slow. **X** Elemental Mastery before a big Lightning Bolt.
+Pull with **W** Lightning Bolt, **R** Flame Shock, then **W** again. **T** Chain Lightning on groups. **A** Earth Shock to interrupt, **G** Frost Shock to slow.
 
 ## Restoration (healer)
 
@@ -33,7 +32,7 @@ Heal with the **mouse on party frames**:
 | Middle | Cure Disease |
 | Shift + Middle | Ancestral Spirit |
 
-Drop **3** Mana Spring before the pull. Chain Heal when several are hurt, Healing Wave for the tank.
+Drop **3** Mana Spring before the pull. Chain Heal when several are hurt, Healing Wave for the tank. **X** Nature's Swiftness (instant heal) or Mana Tide Totem on hard fights.
 
 No frames? **Shift W** Lesser Healing Wave, **Shift R** Chain Heal, **Shift Q** Healing Wave, with **Shift 1–5** to pick who.
 

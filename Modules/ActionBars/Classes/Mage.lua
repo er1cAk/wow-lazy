@@ -17,11 +17,11 @@ ns.ActionBars.CLASSES.MAGE = {
   [S.MAIN] = {
     Q = "Fire Blast",  W = "Frostbolt",  R = "Fireball",  T = { "Pyroblast", "Arcane Missiles" },
     A = "Counterspell",  G = "Cone of Cold",
-    Z = "Shoot",  X = { "Arcane Power", "Combustion", "Icy Veins", "Presence of Mind" },  C = "Blink",
+    Z = "Shoot",  X = { "Arcane Power", "Combustion", "Presence of Mind" },  C = "Blink",
   },
   -- Shift: defend, control
   [S.SHIFT] = {
-    Q = { "Ice Block", "Evocation" },  W = { "Ice Barrier", "Mana Shield" },  R = "Frost Nova",  T = "Polymorph",  G = { "Remove Curse", "Remove Lesser Curse" },
+    Q = { "Ice Block", "Evocation" },  W = { "Ice Barrier", "Mana Shield" },  R = "Frost Nova",  T = "Polymorph",  G = "Remove Lesser Curse",
   },
   -- Ctrl: buffs, conjure
   [S.CTRL] = {

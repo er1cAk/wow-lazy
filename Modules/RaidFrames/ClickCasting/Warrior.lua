@@ -8,5 +8,5 @@
 local _, ns = ...
 
 ns.RaidFrames.clickCasting.WARRIOR = {
-  { button = "LeftButton",   mods = "SHIFT-CTRL", spell = "Intervene" },
+  -- No spells that target friendly players (Forever has no Intervene).
 }

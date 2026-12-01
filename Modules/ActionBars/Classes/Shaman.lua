@@ -17,7 +17,7 @@ ns.ActionBars.CLASSES.SHAMAN = {
   [S.MAIN] = {
     Q = "Stormstrike",  W = "Lightning Bolt",  R = "Flame Shock",  T = "Chain Lightning",
     A = "Earth Shock",  G = "Frost Shock",
-    Z = "Purge",  X = { "Elemental Mastery", "Shamanistic Rage" },  C = "Ghost Wolf",
+    Z = "Purge",  X = { "Nature's Swiftness", "Mana Tide Totem" },  C = "Ghost Wolf",
   },
   -- Shift: heal, control
   [S.SHIFT] = {

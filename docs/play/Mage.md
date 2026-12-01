@@ -29,7 +29,7 @@ Frost slows everything, so mobs rarely reach you.
 - **Shift W** Ice Barrier (or Mana Shield): absorbs damage.
 - **Shift Q** Ice Block: untouchable for a few seconds. (Without the Ice Block talent this key is Evocation, which refills mana.)
 - **Shift R** Frost Nova, then **C** Blink.
-- **Shift G** Remove Curse.
+- **Shift G** Remove Lesser Curse.
 
 ## After the fight
 

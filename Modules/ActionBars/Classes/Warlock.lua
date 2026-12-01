@@ -15,7 +15,7 @@ local S = ns.ActionBars.SLOT
 ns.ActionBars.CLASSES.WARLOCK = {
   -- Fight
   [S.MAIN] = {
-    Q = "Immolate",  W = "Shadow Bolt",  R = "Corruption",  T = "Curse of Agony",
+    Q = "Immolate",  W = "Shadow Bolt",  R = "Corruption",  T = "Bane of Agony",
     A = "Drain Life",  G = "Drain Soul",
     Z = "Shoot",  X = "Life Tap",  C = "Howl of Terror",
   },
@@ -23,12 +23,12 @@ ns.ActionBars.CLASSES.WARLOCK = {
   [S.SHIFT] = {
     Q = "Death Coil",  W = "Health Funnel",  R = "Shadow Ward",  T = "Fear",  G = "Banish",
   },
-  -- Ctrl: buffs, mount, healthstone
+  -- Ctrl: buffs, healthstone (Q empty: Felsteed and Dreadsteed are mount-journal mounts in Forever, not spells)
   [S.CTRL] = {
-    Q = { "Summon Dreadsteed", "Summon Felsteed" },  W = { "Demon Armor", "Demon Skin" },  R = "Unending Breath",  T = "Create Healthstone",
+    W = { "Demon Armor", "Demon Skin" },  R = "Unending Breath",  T = "Create Healthstone",
   },
   -- Modes: demons
   [S.MODES] = {
-    ["1"] = "Summon Imp",  ["2"] = "Summon Voidwalker",  ["3"] = { "Summon Felhunter", "Summon Succubus" },
+    ["1"] = "Summon Imp",  ["2"] = "Summon Voidwalker",  ["3"] = { "Summon Felhunter", "Summon Succubus", "Summon Incubus" },
   },
 }

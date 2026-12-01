@@ -15,9 +15,9 @@ local S = ns.ActionBars.SLOT
 ns.ActionBars.CLASSES.PALADIN = {
   -- Fight
   [S.MAIN] = {
-    Q = { "Seal of Command", "Seal of the Crusader" },  W = { "Crusader Strike", "Judgement" },  R = "Seal of Righteousness",  T = { "Holy Shock", "Consecration" },
+    Q = { "Seal of Command", "Seal of the Crusader" },  W = { "Holy Strike", "Judgement" },  R = "Seal of Righteousness",  T = { "Holy Shock", "Consecration" },
     A = "Hammer of Justice",  G = "Hammer of Wrath",
-    Z = { "Exorcism", "Judgement" },  X = { "Avenging Wrath", "Consecration" },  C = { "Divine Shield", "Divine Protection" },
+    Z = { "Exorcism", "Judgement" },  X = "Consecration",  C = { "Divine Shield", "Divine Protection" },
   },
   -- Shift: heal, defend, control
   [S.SHIFT] = {

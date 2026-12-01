@@ -14,7 +14,7 @@ You shoot, the pet tanks.
 2. **Loop:**
    - **R** Serpent Sting once.
    - **T** Aimed Shot (or Multi-Shot on groups).
-   - **W** Steady / Arcane Shot.
+   - **W** Arcane Shot.
    - Auto Shot fires on its own between buttons.
 3. **Mob running off:** **Z** Concussive Shot slows it.
 4. **Hard fight:** **X** Rapid Fire.
