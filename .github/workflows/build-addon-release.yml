@@ -1,6 +1,7 @@
 # Builds the Lazy addon zip for a tag and attaches it to that tag's GitHub release, which WowUp installs.
 # Called by release.yml when a release is published; can also be run by hand to rebuild a tag.
-# The release notes come from release-please, so the packager only builds (-d skips its own upload).
+# The release notes come from release-please, so the packager only builds (-d skips its own upload) and
+# softprops/action-gh-release attaches the zip; it keeps the existing release's notes when no body is given.
 name: Build addon release (WowUp)
 
 on:
@@ -35,10 +36,12 @@ jobs:
         with:
           args: -d
 
+      - name: Show what the packager built
+        run: ls -la .release
+
       - name: Attach the zip to the release
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          files=(.release/*.zip)
-          [ -f .release/release.json ] && files+=(.release/release.json)
-          gh release upload "${{ inputs.tag }}" "${files[@]}" --clobber
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ inputs.tag }}
+          files: .release/*.zip
+          fail_on_unmatched_files: true
