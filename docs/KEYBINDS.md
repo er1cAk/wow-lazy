@@ -8,11 +8,13 @@ The bars sit in a centered stack at the bottom of the screen, in the same order 
 
 ```
             ┌──1──┬──2──┬──3──┬──V──┬──B──┐   Modes   forms / stances / auras · racials
-            ├─^W──┼─^R──┼─^Q──┼─^T──┼─^G──┤   Ctrl    buffs · mount · food · Hearthstone
-            ├─⇧W──┼─⇧R──┼─⇧Q──┼─⇧T──┼─⇧G──┤   Shift   heal · defend · control · dispel
-  ┌──W──┬──R──┼──Q──┼──T──┼──G──┼──X──┼──C──┼──A──┬──Z──┐   Fight   swaps with form / stance
+            ├─^Q──┼─^W──┼─^R──┼─^T──┼─^G──┤   Ctrl    mount · buffs · food · Hearthstone
+            ├─⇧Q──┼─⇧W──┼─⇧R──┼─⇧T──┼─⇧G──┤   Shift   emergency · heals · control · dispel
+  ┌──Q──┬──W──┬──R──┼──T──┼──A──┼──G──┼──Z──┼──X──┬──C──┐   Fight   swaps with form / stance
   └─────┴─────┴─────┴─────┴─────┴─────┴─────┴─────┴─────┘
 ```
+
+Buttons sit in the same left-to-right order as the keys on your keyboard (top row Q W R T, then A G, then Z X C), so the bar looks like your left hand.
 
 ## Same key, same job, every class
 
@@ -67,9 +69,9 @@ If the addon doesn't load, paste these lines into the chat box one at a time. Th
 
 ```
 /run local b=SetBinding b("E","MOVEFORWARD")b("D","MOVEBACKWARD")b("S","STRAFELEFT")b("F","STRAFERIGHT")
-/run local b=SetBinding b("W","ACTIONBUTTON1")b("R","ACTIONBUTTON2")b("Q","ACTIONBUTTON3")b("T","ACTIONBUTTON4")b("G","ACTIONBUTTON5")b("X","ACTIONBUTTON6")b("C","ACTIONBUTTON7")b("A","ACTIONBUTTON8")b("Z","ACTIONBUTTON9")
-/run local b,p=SetBinding,"MULTIACTIONBAR1BUTTON" for i,k in ipairs({"W","R","Q","T","G"}) do b("SHIFT-"..k,p..i) end
-/run local b,p=SetBinding,"MULTIACTIONBAR2BUTTON" for i,k in ipairs({"W","R","Q","T","G"}) do b("CTRL-"..k,p..i) end
+/run local b=SetBinding for i,k in ipairs({"Q","W","R","T","A","G","Z","X","C"}) do b(k,"ACTIONBUTTON"..i) end for _,k in ipairs({"4","5","6","7","8","9","0","-","="}) do b(k) end
+/run local b,p=SetBinding,"MULTIACTIONBAR1BUTTON" for i,k in ipairs({"Q","W","R","T","G"}) do b("SHIFT-"..k,p..i) end
+/run local b,p=SetBinding,"MULTIACTIONBAR2BUTTON" for i,k in ipairs({"Q","W","R","T","G"}) do b("CTRL-"..k,p..i) end
 /run local b,p=SetBinding,"MULTIACTIONBAR3BUTTON" for i,k in ipairs({"1","2","3","V","B"}) do b(k,p..i) end
 /run local b=SetBinding b("SHIFT-1","TARGETSELF") for i=1,4 do b("SHIFT-"..(i+1),"TARGETPARTYMEMBER"..i) end SaveBindings(1)
 ```

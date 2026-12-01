@@ -7,6 +7,7 @@
 --     description = "action bars (this character)",
 --     apply       = function() ... end,     -- sets that part of the UI up
 --     export      = function() ... end,     -- optional: capture the current UI as config
+--     onLogin     = function() ... end,     -- optional: runs on every login / reload (things the game resets)
 --   })
 --
 -- Dependency direction: Modules -> Lib -> Core. Never the other way.

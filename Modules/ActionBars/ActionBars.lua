@@ -48,13 +48,22 @@ local function showBars()
   end
 end
 
+-- Which kind of bar a plan list belongs to (for the button order in Lib/KeyOrder.lua).
+local function kindOf(start)
+  local S = AB.SLOT
+  if start == S.SHIFT or start == S.CTRL then return "mod" end
+  if start == S.MODES then return "modes" end
+  return "fight"
+end
+
 local function placeClass(book, missing)
   local class = ns.Player.Class()
   local plan = AB.CLASSES[class]
   if not plan then ns.Log.Print("no action bar plan for class " .. tostring(class) .. " yet.") return end
   for start, list in pairs(plan) do
     for i, choices in ipairs(list) do
-      if choices then place(book, start + i - 1, choices, missing) end -- false = empty button
+      local button = ns.KeyOrder.Button(kindOf(start), i)
+      if choices and button then place(book, start + button - 1, choices, missing) end -- false = empty button
     end
   end
 end
@@ -78,6 +87,16 @@ local function placeRace(book, missing)
   ns.Log.Print("no race file for '" .. tostring(race) .. "'; add one in Modules/ActionBars/Races/.")
 end
 
+-- Hides the game's stance bar (forms are on the Modes bar). A state driver keeps it hidden
+-- even when you change form; it has to be set again after every reload, hence onLogin.
+local function hideStanceBar()
+  if not AB.HIDE_STANCE_BAR or InCombatLockdown() then return end
+  for _, name in ipairs({ "StanceBar", "StanceBarFrame" }) do
+    local bar = _G[name]
+    if bar then RegisterStateDriver(bar, "visibility", "hide") end
+  end
+end
+
 local function clearManaged()
   if not AB.CLEAR_FIRST then return end
   for _, first in ipairs(AB.MANAGED) do ns.ActionSlot.ClearRange(first, AB.BAR_SIZE) end
@@ -94,11 +113,13 @@ ns.RegisterModule({
   name = "bars",
   order = 20,
   description = "action bars (this character)",
+  onLogin = hideStanceBar,
   apply = function()
     errors = {}
     local book = ns.Spellbook.Scan()
     local missing = {}
     showBars()
+    hideStanceBar()
     clearManaged()
     placeClass(book, missing)
     placeRace(book, missing)

@@ -28,6 +28,9 @@ ns.ActionBars = {
   MANAGED = { SLOT.MAIN, SLOT.FORM1, SLOT.FORM2, SLOT.FORM3, SLOT.SHIFT, SLOT.CTRL, SLOT.MODES },
   BAR_SIZE = 12,
 
+  -- Forms and stances live on the Modes bar (keys 1 2 3), so the game's own stance bar is a duplicate.
+  HIDE_STANCE_BAR = true,
+
   CLASSES = {}, -- filled by Classes/*.lua, keyed by class token (DRUID, WARRIOR, ...)
   RACES = {},   -- filled by Races/*.lua, keyed by upper-case race token (TAUREN, SCOURGE, ...)
   ITEMS = {     -- slot = itemID
