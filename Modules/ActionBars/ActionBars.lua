@@ -39,6 +39,16 @@ ns.RegisterModule({
     for start, list in pairs(plan) do
       for i, choices in ipairs(list) do place(book, start + i - 1, choices, missing) end
     end
+
+    -- Racials: one candidate list per slot, the character only knows its own race's spell.
+    for slot, choices in pairs(AB.RACIALS or {}) do
+      local found = false
+      for _, name in ipairs(choices) do
+        if book[name] then place(book, slot, name, missing); found = true; break end
+      end
+      if not found then missing[#missing + 1] = "racial (slot " .. slot .. ")" end
+    end
+
     for slot, itemID in pairs(AB.ITEMS) do placeItem(slot, itemID) end
 
     if #missing > 0 then

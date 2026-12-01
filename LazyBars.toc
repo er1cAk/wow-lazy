@@ -29,6 +29,7 @@ Modules\ActionBars\Classes\Priest.lua
 Modules\ActionBars\Classes\Mage.lua
 Modules\ActionBars\Classes\Warlock.lua
 Modules\ActionBars\Classes\Shaman.lua
+Modules\ActionBars\Racials.lua
 Modules\ActionBars\ActionBars.lua
 
 # Core: /lazy command (load last)

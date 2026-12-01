@@ -62,6 +62,8 @@ Movement is **ESDF** (E forward, D back, S/F strafe). Turn with the mouse.
 | Ctrl+Q | Mount | |
 | Ctrl+T | Free (food, water, bandage) | |
 | Ctrl+G | Hearthstone | |
+| V | Combat racial (every form) | War Stomp |
+| B | Utility racial | Cultivation |
 | Alt+1 … Alt+5 | Target yourself, party members 1–4 | |
 
 ## How it works
@@ -70,6 +72,7 @@ Movement is **ESDF** (E forward, D back, S/F strafe). Turn with the mouse.
 - Each slot lists one or more spells in order of preference. The first one the character knows is placed, so the bars follow your talents (for example the warrior strike slot tries Mortal Strike, then Bloodthirst, then Shield Slam).
 - Spells always go in at their **highest known rank**.
 - Classes with forms or stances get each bar filled at once: druid Cat, Prowl and Bear bars; warrior Battle, Defensive and Berserker bars; rogue Stealth bar. Hybrid specs (feral cat/bear, fury/protection) are covered this way.
+- Racials go on Action Bar 3 (V = combat, B = utility), so they work in every form. The addon picks your race's ones automatically.
 - Spells you don't know yet are skipped and listed in chat. Run `/lazy` again after you learn them.
 
 ## Project structure
@@ -91,6 +94,7 @@ Modules/
   ActionBars/                /lazy bars
     Slots.lua                bar slot numbers, fixed items (Hearthstone)
     Classes/Druid.lua …      spells per slot, one file per class  <- edit
+    Racials.lua              racial actives for every race (V, B)
     ActionBars.lua           applies the plan for your class
 docs/ORYX.md                 Moonlander / Oryx layer (diagram + steps)
 docs/KEYBINDS.md             in-game binds, no-addon fallback
@@ -130,6 +134,7 @@ Commit and tag a new version; WowUp updates it on every computer.
 ## Known issues
 
 - Untested in WoW Forever. Spell names, the interface number in the `.toc`, and the action slot numbers for forms (73 / 85 / 97, in `Modules/ActionBars/Slots.lua`) are taken from Classic.
+- Racial names come from pre-launch guides and may differ in game.
 - Some Forever spells were renamed or added (for example *Primal Bite*); those are not in the plans yet.
 - The druid Prowl bar (slot 85) assumes Forever keeps Classic's separate stealth bar for cat form.
 

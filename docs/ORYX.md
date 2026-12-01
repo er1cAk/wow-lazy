@@ -20,7 +20,7 @@ Left half (what the game sees). Abilities from the addon are shown under each ke
  │       │stealth│ left  │ back  │ right │execute│       │
  ├───────┼───────┼───────┼───────┼───────┼───────┼───────┘
  │       │   Z   │   X   │   C   │   V   │   B   │
- │       │ pull  │  cd   │escape │       │       │
+ │       │ pull  │  cd   │escape │racial │racial2│
  └───────┴───────┴───────┴───────┴───────┴───────┘
                          ┌───────┬───────┬───────┐
        thumb cluster →   │ Shift │ Ctrl  │  Alt  │   + Enter on a spare thumb key
