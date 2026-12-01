@@ -55,6 +55,29 @@ Two bars of 3 × 4 sit either side of the Fight bar and are **yours**. Lazy bind
 
 Spellbook (P), talents (N), quest log (L) and map (M) keep their default keys.
 
+## Game keys Lazy took, and where they went
+
+Lazy's keys sit on the game's left-hand defaults. Anything the game had there moves to **Ctrl + a right-hand letter**: things you use out of combat, so your left thumb holds Ctrl while the right hand leaves the mouse for a moment. Lazy reads what your account really had on each key, moves it, and lists every change in its status line the first time.
+
+| Game action | Old key | New key |
+|---|---|---|
+| Character panel | C | **Shift+B** |
+| Open all bags | B | **Ctrl+B** |
+| Sheathe / unsheathe weapon | Z | **Ctrl+H** (holster) |
+| Sit / move down | X | **Ctrl+K** (kneel) |
+| Target last hostile | G | **Ctrl+L** (last) |
+| Enemy nameplates | V | **Ctrl+N** (nameplates) |
+| Friendly nameplates | Shift+V | **Ctrl+J** |
+| All nameplates | Ctrl+V | **Ctrl+U** |
+| Chat reply | R | **Ctrl+Y** |
+| Re-whisper | Shift+R | **Ctrl+I** |
+| Toggle sound | Ctrl+S | **Ctrl+O** (off) |
+| Move, strafe | W A S D | **E S D F**, also with Shift or Ctrl held |
+| Turn left / right | Q E (A D on some setups) | mouse: hold right button and move |
+| Action bar page 1–6 | Shift+1–6, Shift+mouse wheel | gone: Shift+1–5 target your party, Shift+wheel zooms |
+
+Spellbook (P), talents (N), quest log (L), map (M), social (O), guild (J), group finder (I), reputation (U) and the other right-hand panel keys stay where the game put them.
+
 ## Mouse: click casting on party/raid frames
 
 Hold a modifier and click a teammate's frame: the spell goes straight onto them, no targeting. Same scheme for every class (`/lazy raidframes`):

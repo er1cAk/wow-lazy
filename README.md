@@ -91,7 +91,7 @@ Four bars, one per keyboard layer, stacked and centered at the bottom of the scr
 | Z X C V | | your combat items (left item bar) | your food, elixirs, everyday items (right item bar) |
 | A · B | | · character | interact · bags |
 
-The two **item bars** either side of the Fight bar are yours: Lazy binds their keys but never fills or clears them. Combat items (potions, bandage, trinkets) go left, everyday items (food, elixirs, quest items) right; empty buttons stay hidden. Movement is **ESDF**. Buttons sit in keyboard order (Fight bar: Q W R T · A G · Z X C), so the bars look like your left hand. Only the Fight bar changes with form or stance (W is Claw in Cat, Maul in Bear). The game's stance bar is hidden, since forms are on 1 2 3. Full per-class list: [docs/CLASSES.md](docs/CLASSES.md).
+The two **item bars** either side of the Fight bar are yours: Lazy binds their keys but never fills or clears them. Combat items (potions, bandage, trinkets) go left, everyday items (food, elixirs, quest items) right; empty buttons stay hidden. Game keys Lazy took (sit, sheathe, nameplates, reply...) move to Ctrl + a right-hand letter; see [docs/KEYBINDS.md](docs/KEYBINDS.md). Movement is **ESDF**, also with Shift or Ctrl held. Buttons sit in keyboard order (Fight bar: Q W R T · A G · Z X C), so the bars look like your left hand. Only the Fight bar changes with form or stance (W is Claw in Cat, Maul in Bear). The game's stance bar is hidden, since forms are on 1 2 3. Full per-class list: [docs/CLASSES.md](docs/CLASSES.md).
 
 ## How it works
 

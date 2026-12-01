@@ -60,6 +60,8 @@ Lazy never acts in combat and automates nothing in a fight. It only arranges thi
 ## Decisions along the way
 
 - **Buttons follow the keyboard, not a job list.** An early version listed spells by job (W R Q T…), so the bar read W R Q while the keyboard reads Q W E R T. Confusing. Now both match.
+- **Displaced game keys move to Ctrl + right hand.** Sit, sheathe, nameplates, reply and the rest are out-of-combat actions, so they go where the right hand reaches them with Ctrl held. Lazy reads what was on each key before it changes anything and reports every move.
+- **Movement works with any layer key held.** E S D F are bound with Shift and Ctrl too; otherwise the game's Ctrl+S (mute) would fire while you strafe with the Ctrl bar.
 - **Old number binds are cleared.** The game's 4–0 keys still pressed buttons (Rip showed up on 4). `/lazy` unbinds them.
 - **Forms live on 1 2 3, the stance bar is hidden.** The stance bar orders forms by when you learned them, and classes without forms would get dead keys. 1 2 3 is the same for everyone.
 - **Prowl swaps W and R by macro.** Forever doesn't switch to a separate bar while prowling, so Cat W/R cast Ravage/Pounce while stealthed.

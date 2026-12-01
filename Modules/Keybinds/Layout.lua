@@ -24,7 +24,8 @@ ns.Keybinds = {
     { name = "items-right", binding = "MULTIACTIONBAR4BUTTON", keys = ns.KeyOrder.ItemKeys("right") },
   },
 
-  -- ESDF movement. WASD keys are reused for abilities.
+  -- ESDF movement. WASD keys are reused for abilities. Also bound with Shift and Ctrl held, so you
+  -- keep moving while holding a layer key (the game's own Ctrl+S would otherwise mute the sound).
   movement = { E = "MOVEFORWARD", D = "MOVEBACKWARD", S = "STRAFELEFT", F = "STRAFERIGHT" },
 
   -- Anything else: key = binding action.
@@ -52,8 +53,25 @@ ns.Keybinds = {
     ["CTRL-5"] = "BONUSACTIONBUTTON5",
   },
 
+  -- Game actions whose default key Lazy took. Whatever the game had on the old key moves to the new
+  -- one: Ctrl + a right-hand letter, for things used out of combat. Read from the game, so it moves
+  -- what your account really had there; /lazy lists every key it moved or freed.
+  moved = {
+    Z = "CTRL-H",           -- sheathe / unsheathe weapon (H: holster)
+    X = "CTRL-K",           -- sit / move down (K: kneel)
+    G = "CTRL-L",           -- target last hostile (L: last)
+    V = "CTRL-N",           -- enemy nameplates (N: nameplates)
+    ["SHIFT-V"] = "CTRL-J", -- friendly nameplates
+    ["CTRL-V"] = "CTRL-U",  -- all nameplates
+    R = "CTRL-Y",           -- chat reply
+    ["SHIFT-R"] = "CTRL-I", -- re-whisper
+    ["CTRL-S"] = "CTRL-O",  -- toggle sound (O: off); Ctrl+S strafes left now
+  },
+
   -- Keys to unbind first: the game's defaults that would still fire Lazy's buttons
-  -- (6-0 press main bar buttons 6-10; 4 and 5 now belong to the Items bar), and binds from older Lazy versions.
+  -- (6-0 press main bar buttons 6-10; 4 and 5 belong to the item bars), Shift + mouse wheel
+  -- (pages the main bar away while you hold Shift and zoom), and binds from older Lazy versions.
   clear = { "6", "7", "8", "9", "0", "-", "=",
+            "SHIFT-MOUSEWHEELUP", "SHIFT-MOUSEWHEELDOWN",
             "ALT-1", "ALT-2", "ALT-3", "ALT-4", "ALT-5" },
 }
