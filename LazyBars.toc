@@ -1,9 +1,44 @@
 ## Interface: 16001, 11507
 ## Title: LazyBars
-## Notes: One command sets your keybinds and fills your action bars for any class. Type /lazy
+## Notes: Plug-and-play UI setup for a split keyboard: one command sets left-hand keybinds and action bars the same way on every computer. Type /lazy
 ## Author: Erik
 ## Version: @project-version@
 ## IconTexture: Interface\Icons\INV_Misc_Book_09
 
-Data.lua
-Core.lua
+# Load order follows the dependency direction: Core -> Lib -> Modules -> Commands.
+
+# Core: namespace and module registry
+Core\Init.lua
+
+# Lib: shared stateless helpers
+Lib\Log.lua
+Lib\Spellbook.lua
+
+# Module: keybinds
+Modules\Keybinds\Layout.lua
+Modules\Keybinds\Keybinds.lua
+
+# Module: action bars (Slots first, then class and race plans, then logic)
+Modules\ActionBars\Slots.lua
+Modules\ActionBars\Classes\Druid.lua
+Modules\ActionBars\Classes\Warrior.lua
+Modules\ActionBars\Classes\Paladin.lua
+Modules\ActionBars\Classes\Hunter.lua
+Modules\ActionBars\Classes\Rogue.lua
+Modules\ActionBars\Classes\Priest.lua
+Modules\ActionBars\Classes\Mage.lua
+Modules\ActionBars\Classes\Warlock.lua
+Modules\ActionBars\Classes\Shaman.lua
+Modules\ActionBars\Races\Tauren.lua
+Modules\ActionBars\Races\Orc.lua
+Modules\ActionBars\Races\Troll.lua
+Modules\ActionBars\Races\Undead.lua
+Modules\ActionBars\Races\Human.lua
+Modules\ActionBars\Races\Dwarf.lua
+Modules\ActionBars\Races\NightElf.lua
+Modules\ActionBars\Races\Gnome.lua
+Modules\ActionBars\Races\Skyborne.lua
+Modules\ActionBars\ActionBars.lua
+
+# Core: /lazy command (load last)
+Core\Commands.lua

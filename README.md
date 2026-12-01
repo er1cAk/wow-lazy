@@ -1,6 +1,10 @@
 # LazyBars
 
-A small World of Warcraft: Forever addon. One command, `/lazy`, sets up left-hand keybinds (made for a split keyboard like the ZSA Moonlander, but it works on any keyboard) and fills your action bars for whatever class you are playing.
+My plug-and-play UI setup for World of Warcraft: Forever. Install it on any computer, type `/lazy`, and the UI comes out the same every time. When I change something, I update it here and every computer gets the change through WowUp.
+
+> **Built mainly for a split keyboard** (ZSA Moonlander). The whole layout is designed so the left half does everything: ESDF movement, abilities around it, and Shift / Ctrl / Alt on the left thumb cluster. The right hand stays on the mouse and only types in chat. It works on a normal keyboard too, but the thumb modifiers are what make it comfortable.
+
+Today it sets up left-hand keybinds and fills your action bars for whatever class you are playing.
 
 Keys are bound to action bar **slots**, and every slot has the same **role** on every class: W is always your main filler, T your finisher, Shift+T your crowd control, Ctrl+W your main buff, and so on. Switch characters and your hands already know where things are.
 
@@ -20,7 +24,7 @@ If the addon list shows LazyBars as out of date, tick **Load out of date AddOns*
 
 ## First-time setup
 
-1. **Keyboard (optional):** set up a gaming layer on your keyboard. See [docs/KEYBINDS.md](docs/KEYBINDS.md) for the Moonlander / Oryx steps.
+1. **Keyboard:** set up a gaming layer on your split keyboard (recommended). See [docs/ORYX.md](docs/ORYX.md) for the Moonlander / Oryx layer.
 2. **Game options:** Esc → Options → Keybindings: turn **Character Specific Keybindings** off. Esc → Options → Action Bars: turn on **Action Bar 2** and **Action Bar 3** (do this on each character).
 3. **In game, out of combat:** type `/lazy`.
 
@@ -30,10 +34,10 @@ Run `/lazy` once on each character. Run it again whenever you learn new spells.
 
 | Command | What it does |
 |---|---|
-| `/lazy` | Sets keybinds and fills the action bars |
-| `/lazy binds` | Sets keybinds only (saved for the whole account) |
-| `/lazy bars` | Fills action bars only (for the current character) |
-| `/lazy help` | Lists the commands |
+| `/lazy` | Sets up everything (runs every module) |
+| `/lazy binds` | Keybinds only (saved for the whole account) |
+| `/lazy bars` | Action bars only (for the current character) |
+| `/lazy help` | Lists all parts |
 
 ## The layout
 
@@ -58,19 +62,66 @@ Movement is **ESDF** (E forward, D back, S/F strafe). Turn with the mouse.
 | Ctrl+Q | Mount | |
 | Ctrl+T | Free (food, water, bandage) | |
 | Ctrl+G | Hearthstone | |
+| V | Combat racial (every form) | War Stomp |
+| B | Utility racial | Cultivation |
 | Alt+1 … Alt+5 | Target yourself, party members 1–4 | |
 
 ## How it works
 
-- `/lazy` reads your class, looks up that class's plan in `Data.lua`, and scans your spellbook.
+- `/lazy bars` reads your class, looks up that class's plan in `Modules/ActionBars/Classes/<Class>.lua`, and scans your spellbook.
 - Each slot lists one or more spells in order of preference. The first one the character knows is placed, so the bars follow your talents (for example the warrior strike slot tries Mortal Strike, then Bloodthirst, then Shield Slam).
 - Spells always go in at their **highest known rank**.
 - Classes with forms or stances get each bar filled at once: druid Cat, Prowl and Bear bars; warrior Battle, Defensive and Berserker bars; rogue Stealth bar. Hybrid specs (feral cat/bear, fury/protection) are covered this way.
+- Racials go on Action Bar 3 (V = combat, B = utility), so they work in every form. Each race has its own file in `Modules/ActionBars/Races/`; the addon picks yours automatically.
 - Spells you don't know yet are skipped and listed in chat. Run `/lazy` again after you learn them.
+
+## Project structure
+
+Grouped by feature: each module owns its logic and its data. Delete a module folder and the feature is gone.
+
+```
+LazyBars.toc                 load order (Core -> Lib -> Modules -> Commands)
+Core/
+  Init.lua                   namespace + module registry (no WoW logic)
+  Commands.lua               the /lazy command
+Lib/                         shared, stateless helpers
+  Log.lua                    chat output
+  Spellbook.lua              finds known spells (highest rank)
+Modules/
+  Keybinds/                  /lazy binds
+    Layout.lua               the keyboard layout  <- edit
+    Keybinds.lua             applies it
+  ActionBars/                /lazy bars
+    Slots.lua                bar slot numbers, fixed items (Hearthstone)
+    Classes/Druid.lua …      spells per slot, one file per class  <- edit
+    Races/Tauren.lua …       racial actives, one file per race (V, B)  <- edit
+    ActionBars.lua           applies the plan for your class
+docs/ORYX.md                 Moonlander / Oryx layer (diagram + steps)
+docs/KEYBINDS.md             in-game binds, no-addon fallback
+```
+
+Dependencies only point one way: Modules use Lib and Core; Lib uses Core; Core uses nothing.
 
 ## Customising
 
-Open `Data.lua` in a text editor and change the `ns.CLASSES` table. Each class has a list per bar, in key order W, R, Q, T, G, X, C, A, Z (Bar 2: 1, 2, 3, Shift W/R/Q/T/G, Ctrl W/R/Q/T). Use a list like `{"Spell A", "Spell B"}` to give fallbacks.
+- **Change a key:** edit `Modules/Keybinds/Layout.lua`.
+- **Change a race's racials:** edit `Modules/ActionBars/Races/<Race>.lua`.
+- **Change a class's spells:** edit `Modules/ActionBars/Classes/<Class>.lua`. Each list is in key order W, R, Q, T, G, X, C, A, Z (Bar 2: 1, 2, 3, Shift W/R/Q/T/G, Ctrl W/R/Q/T). Use `{"Spell A", "Spell B"}` to give fallbacks.
+- **Add a new part of the UI:** create `Modules/<Name>/` with a data file and a logic file that calls
+
+  ```lua
+  ns.RegisterModule({
+    name = "editmode",          -- /lazy editmode
+    order = 30,                 -- order inside plain /lazy
+    description = "UI layout",
+    apply = function() ... end, -- set it up
+    export = function() ... end -- optional: capture the current UI
+  })
+  ```
+
+  then list the files in `LazyBars.toc` before `Core\Commands.lua`. `/lazy` picks it up automatically.
+
+Commit and tag a new version; WowUp updates it on every computer.
 
 ## Limitations
 
@@ -83,13 +134,15 @@ Open `Data.lua` in a text editor and change the `ns.CLASSES` table. Each class h
 
 ## Known issues
 
-- Untested in WoW Forever. Spell names, the interface number in the `.toc`, and the action slot numbers for forms (73 / 85 / 97) are taken from Classic.
+- Untested in WoW Forever. Spell names, the interface number in the `.toc`, and the action slot numbers for forms (73 / 85 / 97, in `Modules/ActionBars/Slots.lua`) are taken from Classic.
+- Racial names come from pre-launch guides and may differ in game.
 - Some Forever spells were renamed or added (for example *Primal Bite*); those are not in the plans yet.
 - The druid Prowl bar (slot 85) assumes Forever keeps Classic's separate stealth bar for cat form.
 
 ## Roadmap
 
-- Save and restore your own **Edit Mode** layout (bar positions) on every character.
+- `Modules/EditMode/`: save and restore my own **Edit Mode** layout (bar positions) on every character.
+- `Modules/Settings/`: apply my game options (CVars) the same way everywhere.
 - Fix spell names after in-game testing.
 - Optional in-game editor for the class plans.
 
