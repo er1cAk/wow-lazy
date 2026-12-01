@@ -12,6 +12,7 @@ ns.Settings = {
     cameraDistanceMaxZoomFactor = "2.6", -- max camera zoom out
     autoQuestWatch = "1",               -- track new quests automatically
     scriptErrors = "1",                 -- show Lua errors (useful while LazyBars is untested)
+    combinedBags = "1",                 -- one combined bag window (native Bagnon replacement, if Forever has it)
 
     -- Action Targeting (Options > Combat). The CVar name in Forever is unconfirmed;
     -- check with /dump C_CVar.GetCVar("SoftTargetEnemy") before enabling.

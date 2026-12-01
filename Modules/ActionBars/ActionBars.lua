@@ -1,28 +1,45 @@
--- Modules/ActionBars/ActionBars.lua: fills action bars from Classes/<Class>.lua for the current character.
+-- Modules/ActionBars/ActionBars.lua: fills action bars from Classes/<Class>.lua and Races/<Race>.lua
+-- for the current character.
 local _, ns = ...
 
 local AB = ns.ActionBars
 
+-- Places the first known spell of `choices` on `slot`; records the preferred name if none is known.
 local function place(book, slot, choices, missing)
-  if type(choices) == "string" then choices = { choices } end
-  for _, name in ipairs(choices) do
-    local entry = book[name]
-    if entry then
-      ClearCursor()
-      ns.Spellbook.Pickup(entry)
-      PlaceAction(slot)
-      ClearCursor()
-      return
-    end
-  end
-  missing[#missing + 1] = choices[1]
+  local entry, name = ns.Spellbook.FindFirst(book, choices)
+  if entry then ns.ActionSlot.PlaceSpell(slot, entry) else missing[#missing + 1] = name end
 end
 
-local function placeItem(slot, itemID)
-  ClearCursor()
-  PickupItem(itemID)
-  if CursorHasItem() then PlaceAction(slot) end
-  ClearCursor()
+local function placeClass(book, missing)
+  local class = ns.Player.Class()
+  local plan = AB.CLASSES[class]
+  if not plan then ns.Log.Print("no action bar plan for class " .. tostring(class) .. " yet.") return end
+  for start, list in pairs(plan) do
+    for i, choices in ipairs(list) do place(book, start + i - 1, choices, missing) end
+  end
+end
+
+-- Uses Races/<Race>.lua. If the race token has no file (e.g. Skyborne's real token differs),
+-- tries every race's spells: a character only knows its own race's racials.
+local function placeRace(book, missing)
+  local race = ns.Player.Race()
+  local plan = AB.RACES[race]
+  if plan then
+    for slot, choices in pairs(plan) do place(book, slot, choices, missing) end
+    return
+  end
+  local placed = {}
+  for _, other in pairs(AB.RACES) do
+    for slot, choices in pairs(other) do
+      local entry = not placed[slot] and ns.Spellbook.FindFirst(book, choices)
+      if entry then ns.ActionSlot.PlaceSpell(slot, entry); placed[slot] = true end
+    end
+  end
+  ns.Log.Print("no race file for '" .. tostring(race) .. "'; add one in Modules/ActionBars/Races/.")
+end
+
+local function placeItems()
+  for slot, itemID in pairs(AB.ITEMS) do ns.ActionSlot.PlaceItem(slot, itemID) end
 end
 
 ns.RegisterModule({
@@ -30,38 +47,11 @@ ns.RegisterModule({
   order = 20,
   description = "action bars (this character)",
   apply = function()
-    local _, class = UnitClass("player")
-    local plan = AB.CLASSES[class]
-    if not plan then ns.Log.Print("no plan for class " .. tostring(class) .. " yet.") return end
-
     local book = ns.Spellbook.Scan()
     local missing = {}
-    for start, list in pairs(plan) do
-      for i, choices in ipairs(list) do place(book, start + i - 1, choices, missing) end
-    end
-
-    -- Racials: look up Races/<Race>.lua by race token. If the token isn't known
-    -- (e.g. Skyborne's real token differs), try every race's spells; only your own are known.
-    local _, raceFile = UnitRace("player")
-    local racePlan = AB.RACES[(raceFile or ""):upper()]
-    if racePlan then
-      for slot, choices in pairs(racePlan) do place(book, slot, choices, missing) end
-    else
-      local placed = {}
-      for _, plan2 in pairs(AB.RACES) do
-        for slot, choices in pairs(plan2) do
-          if not placed[slot] then
-            local probe = {}
-            place(book, slot, choices, probe)
-            if #probe == 0 then placed[slot] = true end
-          end
-        end
-      end
-      ns.Log.Print("no race file for '" .. tostring(raceFile) .. "'; add Races/" .. tostring(raceFile) .. ".lua")
-    end
-
-    for slot, itemID in pairs(AB.ITEMS) do placeItem(slot, itemID) end
-
+    placeClass(book, missing)
+    placeRace(book, missing)
+    placeItems()
     if #missing > 0 then
       ns.Log.Print("not learned yet (run /lazy again later): " .. table.concat(missing, ", "))
     end
