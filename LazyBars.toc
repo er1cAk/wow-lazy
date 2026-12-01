@@ -1,9 +1,34 @@
 ## Interface: 16001, 11507
 ## Title: LazyBars
-## Notes: One command sets your keybinds and fills your action bars for any class. Type /lazy
+## Notes: Plug-and-play UI setup: one command sets keybinds and action bars the same way on every computer. Type /lazy
 ## Author: Erik
 ## Version: @project-version@
 ## IconTexture: Interface\Icons\INV_Misc_Book_09
 
-Data.lua
-Core.lua
+# 1. Shared namespace and module registry
+Core\Init.lua
+
+# 2. Your settings (edit these)
+Config\Keys.lua
+Config\Slots.lua
+
+# 3. Per-class action bar plans (edit these)
+Classes\Druid.lua
+Classes\Warrior.lua
+Classes\Paladin.lua
+Classes\Hunter.lua
+Classes\Rogue.lua
+Classes\Priest.lua
+Classes\Mage.lua
+Classes\Warlock.lua
+Classes\Shaman.lua
+
+# 4. Helpers
+Core\Spellbook.lua
+
+# 5. Modules: each one sets up one part of the UI
+Modules\Keybinds.lua
+Modules\ActionBars.lua
+
+# 6. Slash command (load last)
+Core\Commands.lua
