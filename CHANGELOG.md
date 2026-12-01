@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.2.2](https://github.com/er1cAk/wow-lazy/compare/v1.2.1...v1.2.2) (2026-12-01)
+
+
+### Fixes
+
+* **release:** build the addon zip from the release workflow ([0c35fed](https://github.com/er1cAk/wow-lazy/commit/0c35fedf177112f30fda3eddde41efecf3d2774e))
+* **release:** build the addon zip from the release workflow ([801ed24](https://github.com/er1cAk/wow-lazy/commit/801ed24f95913b32775d3458ea825d928affbec1))
+
 ## [1.2.1](https://github.com/er1cAk/wow-lazy/compare/v1.2.0...v1.2.1) (2026-12-01)
 
 
