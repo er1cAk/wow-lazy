@@ -35,12 +35,15 @@ ns.ActionBars = {
   SLOT = SLOT,
   FRAME = FRAME,
 
-  -- Bars Lazy owns. /lazy bars empties them first, so nothing placed by hand (or by an older plan) is
-  -- left behind as a duplicate. On the number row only Lazy's keys are emptied: 4 and 5 are yours.
-  -- Set CLEAR_FIRST to false to keep whatever is already on them.
+  -- /lazy bars empties only what it fills: the keys this character's plan names (in every form), the
+  -- racial keys and Ctrl G, so nothing from an older plan stays behind. Every other key is yours: what
+  -- you put there stays. On the grid bars below, spots without a key (E S D F, the 6th column) are kept
+  -- empty, so the bars stay a picture of the keyboard. Set CLEAR_FIRST to false to empty nothing.
   CLEAR_FIRST = true,
-  MANAGED = { SLOT.MAIN, SLOT.FORM1, SLOT.FORM2, SLOT.FORM3, SLOT.SHIFT, SLOT.CTRL, SLOT.BOTTOM },
-  MANAGED_KEYS = { [SLOT.MODES] = { "1", "2", "3" } },
+  GRID_BARS = { SLOT.MAIN, SLOT.FORM1, SLOT.FORM2, SLOT.FORM3, SLOT.SHIFT, SLOT.CTRL, SLOT.BOTTOM, SLOT.MODES },
+  -- Your item bars. A spell Lazy put on one of its keys that's also here (or on another key it doesn't
+  -- fill) is a duplicate from an older setup and gets taken off.
+  ITEM_BARS = { SLOT.ITEMS_SHIFT, SLOT.ITEMS_CTRL },
   BAR_SIZE = 12,
 
   -- Forms and stances live on the number row (keys 1 2 3), so the game's own stance bar is a duplicate.

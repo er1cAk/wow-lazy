@@ -40,6 +40,14 @@ function ns.ActionSlot.BindingHasAction(action)
   return false
 end
 
+-- Name of the spell on a slot, or nil if it holds no spell (empty, an item, a macro).
+function ns.ActionSlot.SpellName(slot)
+  local kind, id = GetActionInfo(slot)
+  if kind ~= "spell" or not id then return nil end
+  if C_Spell and C_Spell.GetSpellName then return C_Spell.GetSpellName(id) end
+  return GetSpellInfo and (GetSpellInfo(id)) or nil
+end
+
 -- Empties `count` slots starting at `first`.
 function ns.ActionSlot.ClearRange(first, count)
   for slot = first, first + count - 1 do ns.ActionSlot.Clear(slot) end

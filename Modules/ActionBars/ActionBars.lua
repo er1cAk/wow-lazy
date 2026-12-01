@@ -63,6 +63,7 @@ local function kindOf(start)
   local S = AB.SLOT
   if start == S.SHIFT or start == S.CTRL then return "mod" end
   if start == S.MODES then return "numbers" end
+  if start == S.BOTTOM then return "bottom" end
   return "fight"
 end
 
@@ -258,15 +259,70 @@ local function hideStanceBar()
   end
 end
 
-local function clearManaged()
-  if not AB.CLEAR_FIRST then return end
-  for _, first in ipairs(AB.MANAGED) do ns.ActionSlot.ClearRange(first, AB.BAR_SIZE) end
-  for start, keys in pairs(AB.MANAGED_KEYS) do
-    for _, key in ipairs(keys) do
-      local slot = slotFor(start, kindOf(start), key)
-      if slot then ns.ActionSlot.Clear(slot) end
+-- Every slot Lazy fills on this character: each key the class plan names, in every form (form tables
+-- on Shift / Ctrl included), the racial keys and the fixed items. Every other key is yours.
+local function ownedSlots()
+  local owned = {}
+  local function own(slot) if slot then owned[slot] = true end end
+  for start, keys in pairs(AB.CLASSES[ns.Player.Class()] or {}) do
+    local kind = kindOf(start)
+    for key, v in pairs(keys) do
+      if type(key) == "string" then
+        own(slotFor(start, kind, key) or (kind == "fight" and slotFor(AB.SLOT.BOTTOM, "bottom", key)))
+      elseif kind == "mod" and type(v) == "table" then
+        for formKey in pairs(v) do own(slotFor(start, kind, formKey)) end
+      end
     end
   end
+  local race = AB.RACES[ns.Player.Race()]
+  for _, plan in pairs(race and { race } or AB.RACES) do
+    for key in pairs(plan) do own(raceSlot(key)) end
+  end
+  for _, it in ipairs(AB.ITEMS) do own(slotFor(it.bar, it.kind, it.key)) end
+  return owned
+end
+
+-- Spots on the grid bars with no key (E S D F, the 6th column, buttons past the row's end).
+local function spotsWithoutKey()
+  local spots = {}
+  for _, start in ipairs(AB.GRID_BARS) do
+    local keyed = ns.KeyOrder.Keys(kindOf(start), "", AB.FRAME[start] or AB.FRAME[AB.SLOT.MAIN])
+    for button = 1, AB.BAR_SIZE do
+      if not keyed[button] then spots[start + button - 1] = true end
+    end
+  end
+  return spots
+end
+
+-- Empties what Lazy is about to fill and the spots without a key; leaves the rest of your keys alone.
+local function clearOwned(owned)
+  if not AB.CLEAR_FIRST then return end
+  for slot in pairs(owned) do ns.ActionSlot.Clear(slot) end
+  for slot in pairs(spotsWithoutKey()) do ns.ActionSlot.Clear(slot) end
+end
+
+-- A spell Lazy just put on one of its keys that also sits on a key Lazy doesn't fill (an old racial
+-- left on 4 by an older Lazy) is a duplicate: taken off. Returns the names, for the report.
+local function removeDuplicates(owned)
+  local onKeys, removed = {}, {}
+  for slot in pairs(owned) do
+    local name = ns.ActionSlot.SpellName(slot)
+    if name then onKeys[name] = true end
+  end
+  local bars = {}
+  for _, start in ipairs(AB.GRID_BARS) do bars[#bars + 1] = start end
+  for _, start in ipairs(AB.ITEM_BARS) do bars[#bars + 1] = start end
+  for _, start in ipairs(bars) do
+    for slot = start, start + AB.BAR_SIZE - 1 do
+      local name = not owned[slot] and ns.ActionSlot.SpellName(slot)
+      if name and onKeys[name] then
+        ns.ActionSlot.Clear(slot)
+        removed[#removed + 1] = name
+      end
+    end
+  end
+  table.sort(removed)
+  return removed
 end
 
 local function placeItems()
@@ -321,11 +377,13 @@ ns.RegisterModule({
     local missing = {}
     showBars()
     hideStanceBar()
-    clearManaged()
+    local owned = ownedSlots()
+    clearOwned(owned)
     placeClass(book, missing)
     placeRace(book, missing)
     placeItems()
-    report:Done(placed .. " spells placed")
+    local removed = removeDuplicates(owned)
+    report:Done(placed .. " spells placed" .. (#removed > 0 and "; duplicates taken off other keys:" or ""), removed)
     local lines = notLearned(missing)
     if #lines > 0 then report:Warn(#lines .. " not learned yet (run /lazy again when you learn them)", lines) end
     if #errors > 0 then report:Fail(#errors .. " slot(s) failed: " .. table.concat(errors, "; ")) end
