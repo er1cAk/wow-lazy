@@ -6,6 +6,7 @@
 --   CTRL             Ctrl + Q W R T G   travel, buffs, food, Hearthstone
 --   SHIFT            Shift + Q W R T G  heal, defend, control
 --   FIGHT  (bottom)  Q W R T A G Z X C  the rotation; swaps with form or stance (FORM1-3)
+--   Item bars, either side of Fight: left 4 5 + Shift Z X C V, right Ctrl Z X C V. Yours, never touched.
 -- Buttons sit in keyboard order (Lib/KeyOrder.lua); class files name the key directly.
 local _, ns = ...
 
@@ -17,6 +18,8 @@ local SLOT = {
   SHIFT = 61,  -- Action Bar 2 (bottom left)
   CTRL = 49,   -- Action Bar 3 (bottom right)
   MODES = 25,  -- Action Bar 4 (right bar), turned horizontal by the Edit Mode layout
+  ITEMS_RIGHT = 37,  -- Action Bar 5, everyday items: YOURS. Keys bound, /lazy never fills or clears it.
+  ITEMS_LEFT = 145,  -- Action Bar 6, combat items: YOURS, same.
 }
 
 ns.ActionBars = {

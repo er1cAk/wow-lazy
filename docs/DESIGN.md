@@ -32,7 +32,9 @@ Each key has a meaning, not a spell. Learn the meaning once and every character 
 | **1 2 3** | forms, stances, auras, aspects, totems, pets | target self, party 1–2 | |
 | **V B** | racials (combat, utility) | | |
 
-Shift+3, Shift+4 and Shift+5 are not shown but target party 2–4.
+Shift+3, Shift+4 and Shift+5 are not shown but target party 2–4. Ctrl+1–5 drive your pet (attack, follow, stay, two abilities).
+
+**Your own bar.** Potions, food and trinkets change every few levels, so Lazy leaves them to you: two bars either side of the Fight bar whose keys are bound but whose buttons Lazy never touches. Left: combat items, 4 and 5 for potions (fast, plain keys) and Shift+Z X C V (Shift = defend). Right: everyday items, Ctrl+Z X C V (Ctrl = out of combat). Their rows mirror the keyboard, and empty buttons stay hidden. Ctrl+A is the interact key, Ctrl+B bags, Shift+B character.
 
 **4. The screen looks like your hand.**
 Four bars, stacked in the same order as the layers: Modes on top, then Ctrl, Shift, Fight at the bottom. Buttons sit left to right in keyboard order. If you look down, the button under your finger is the one on screen.
@@ -58,6 +60,8 @@ Lazy never acts in combat and automates nothing in a fight. It only arranges thi
 ## Decisions along the way
 
 - **Buttons follow the keyboard, not a job list.** An early version listed spells by job (W R Q T…), so the bar read W R Q while the keyboard reads Q W E R T. Confusing. Now both match.
+- **Displaced game keys move to Ctrl + right hand.** Sit, sheathe, nameplates, reply and the rest are out-of-combat actions, so they go where the right hand reaches them with Ctrl held. Lazy reads what was on each key before it changes anything and reports every move.
+- **Movement works with any layer key held.** E S D F are bound with Shift and Ctrl too; otherwise the game's Ctrl+S (mute) would fire while you strafe with the Ctrl bar.
 - **Old number binds are cleared.** The game's 4–0 keys still pressed buttons (Rip showed up on 4). `/lazy` unbinds them.
 - **Forms live on 1 2 3, the stance bar is hidden.** The stance bar orders forms by when you learned them, and classes without forms would get dead keys. 1 2 3 is the same for everyone.
 - **Prowl swaps W and R by macro.** Forever doesn't switch to a separate bar while prowling, so Cat W/R cast Ravage/Pounce while stealthed.
