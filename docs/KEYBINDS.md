@@ -2,25 +2,38 @@
 
 What each keystroke or click does in the game. `/lazy` sets all of it; nothing here depends on which keyboard you have. For where the keys physically sit, see [KEYBOARD.md](KEYBOARD.md) (layer 1).
 
-## Four bars, one per keyboard layer
+## The screen is your keyboard
 
-The bars sit in a centered stack at the bottom of the screen, in the same order as the layers on your keyboard. Each shows exactly its buttons; empty ones are hidden.
+Every button sits at its key's spot. One small keyboard per layer, side by side: plain, Shift, Ctrl. Columns are the keyboard's columns (straight on a Moonlander or Voyager), rows are its rows. E S D F are movement, so their spots stay empty, and so does every key without a button.
 
 ```
-                                   ┌──1──┬──2──┬──3──┬──V──┬──B──┐   Modes   forms / stances / auras · racials
-                                   ├─^Q──┼─^W──┼─^R──┼─^T──┼─^G──┤   Ctrl    mount · buffs · food · Hearthstone
- ┌─4─┬─5─┬───┬───┐                 ├─⇧Q──┼─⇧W──┼─⇧R──┼─⇧T──┼─⇧G──┤   Shift   emergency · heals · control · dispel   ┌───┬───┬───┬───┐
- ├───┼───┼───┼───┤                                                                                                     ├───┼───┼───┼───┤
- ├⇧Z─┼⇧X─┼⇧C─┼⇧V─┤ ┌──Q──┬──W──┬──R──┬──T──┬──A──┬──G──┬──Z──┬──X──┬──C──┐                                         ├^Z─┼^X─┼^C─┼^V─┤
- └───┴───┴───┴───┘ └─────┴─────┴─────┴─────┴─────┴─────┴─────┴─────┴─────┘                                         └───┴───┴───┴───┘
-  combat items        Fight   swaps with form / stance                                                                everyday items
+          plain                       Shift                       Ctrl
+ ┌──1──┬──2──┬──3──┬──4──┬──5──┐                                                        number row
+ ├──Q──┼──W──┼─ · ─┼──R──┼──T──┤  ┌─⇧Q──┬─⇧W──┬─ · ─┬─⇧R──┬─⇧T──┐  ┌─^Q──┬─^W──┬─ · ─┬─^R──┬─^T──┐   top row
+ ├──A──┼─ · ─┼─ · ─┼─ · ─┼──G──┤  ├─ · ─┼─ · ─┼─ · ─┼─ · ─┼─⇧G──┤  ├─ · ─┼─ · ─┼─ · ─┼─ · ─┼─^G──┤   home row
+ ├──Z──┼──X──┼──C──┼──V──┼──B──┤  ├─⇧Z──┼─⇧X──┼─⇧C──┼─⇧V──┼─ · ─┤  ├─^Z──┼─^X──┼─^C──┼─^V──┼─ · ─┤   bottom row
+ └─────┴─────┴─────┴─────┴─────┘  └─────┴─────┴─────┴─────┴─────┘  └─────┴─────┴─────┴─────┴─────┘
+  1 2 3 forms · 4 5 your potions   heals · defend · control · dispel   buffs · food · Hearthstone
+  Q-G fight · Z X C fight · V B racials   Z X C V your combat items      Z X C V your everyday items
 ```
 
-Buttons sit in the same left-to-right order as the keys on your keyboard (top row Q W R T, then A G, then Z X C), so the bar looks like your left hand.
+Behind it, 7 of the game's 8 bars, each 6 buttons wide (the empty 6th column is the gap between layers):
+
+| Bar | Layer, rows | Keys |
+|---|---|---|
+| Action Bar 4 | plain number row | 1 2 3 (Lazy), 4 5 (yours) |
+| Main bar, 2 rows | plain top + home rows | Q W R T, A G; the game swaps it for forms and stances |
+| Action Bar 7 | plain bottom row | Z X C, V B racials |
+| Action Bar 2, 2 rows | Shift top + home rows | Shift + Q W R T, G |
+| Action Bar 6 | Shift bottom row | Shift + Z X C V: yours |
+| Action Bar 3, 2 rows | Ctrl top + home rows | Ctrl + Q W R T, G (Hearthstone) |
+| Action Bar 5 | Ctrl bottom row | Ctrl + Z X C V: yours |
+
+Z X C sit on the bottom-row bar, which the game doesn't swap for forms. Where a class's Z, X or C spell differs by form, Lazy makes one character macro for that key that picks the spell by form (`Lazy Key X`: `/cast [bonusbar:1] Shifting Power; [bonusbar:3] Enrage; Innervate`). Where it's the same in every form, the spell goes on the button.
 
 ## Same key, same job, every class
 
-| Key | Plain (Fight bar) | Shift + | Ctrl + |
+| Key | Plain | Shift + | Ctrl + |
 |---|---|---|---|
 | **Q** | opener | emergency | mount / travel |
 | **W** | builder | heal / defend 1 | buff 1 |
@@ -39,19 +52,19 @@ Buttons sit in the same left-to-right order as the keys on your keyboard (top ro
 | **B** (extra) | | character panel | all bags |
 | **E S D F** | move forward, left, back, right | | |
 
-When you change form or stance (Cat, Bear, Battle, Defensive, Berserker, rogue Stealth), only the Fight bar swaps, and each key keeps its job: W is Claw in Cat Form and Lacerate in Bear Form. Prowl doesn't get its own bar in Forever, so Cat W and R are small macros that cast Ravage and Pounce while you're prowling.
+When you change form or stance (Cat, Bear, Battle, Defensive, Berserker, rogue Stealth), only the Fight keys change, and each key keeps its job: W is Claw in Cat Form and Lacerate in Bear Form. Prowl doesn't get its own bar in Forever, so Cat W and R are small macros that cast Ravage and Pounce while you're prowling.
 
 Every class, key by key: [CLASSES.md](CLASSES.md). How to fight with it: [play/](play/README.md). Why it's built this way: [DESIGN.md](DESIGN.md).
 
-## Item bars: yours
+## Your items
 
-Two bars of 3 × 4 sit either side of the Fight bar and are **yours**. Lazy binds their keys but never fills or empties them, so what you put there survives every `/lazy`. Drag items on; empty buttons stay hidden and only show while you drag. The rows follow your keyboard: number row on top, Z X C V row at the bottom. Buttons without a key are click-only.
+The keys below are **yours**: Lazy binds them but never fills or empties their buttons, so what you put there survives every `/lazy`. Drag items on; empty buttons stay hidden and only show while you drag.
 
-| Bar | Row | Keys | Meant for |
-|---|---|---|---|
-| **Left**, combat | top | **4 · 5** | health potion · mana / rage potion |
-| | bottom | **Shift + Z X C V** | bandage, trinket 1, trinket 2, spare (healthstone, explosive...) |
-| **Right**, everyday | bottom | **Ctrl + Z X C V** | food and drink, well-fed food, elixirs / scrolls, quest item or fishing pole |
+| Keys | Where | Meant for |
+|---|---|---|
+| **4 · 5** | plain number row | health potion · mana / rage potion |
+| **Shift + Z X C V** | Shift bottom row | bandage, trinket 1, trinket 2, spare (healthstone, explosive...) |
+| **Ctrl + Z X C V** | Ctrl bottom row | food and drink, well-fed food, elixirs / scrolls, quest item or fishing pole |
 
 Spellbook (P), talents (N), quest log (L) and map (M) keep their default keys.
 

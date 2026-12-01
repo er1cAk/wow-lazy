@@ -1,6 +1,6 @@
 # Druid
 
-Forms on **1** Cat · **2** Bear · **3** Moonkin (or Travel). Press the form key and the Fight bar changes; every key keeps its job.
+Forms on **1** Cat · **2** Bear · **3** Moonkin (or Travel). Press the form key and the Fight keys change; every key keeps its job.
 
 Buffs before you go: **Ctrl W** Mark of the Wild, **Ctrl R** Thorns. **Ctrl Q** Aquatic Form for water. Omen of Clarity is always on in Forever; nothing to press.
 

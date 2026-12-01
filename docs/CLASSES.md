@@ -2,7 +2,7 @@
 
 Generated from `Modules/ActionBars/Classes/*.lua` by `tools/gen_classes_md.py`. Don't edit by hand.
 
-Same key, same job, on every class and in every form. Buttons sit in keyboard order.
+Same key, same job, on every class and in every form. Every button sits at its key's spot (see KEYBINDS.md).
 
 | Bar | Keys |
 |---|---|

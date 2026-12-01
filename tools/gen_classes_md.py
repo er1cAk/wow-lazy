@@ -54,7 +54,7 @@ def jobs(row): return " · ".join(f"{k} {j}" for k, j in row)
 def render(root):
     out = ["# Every class, every key\n",
     "Generated from `Modules/ActionBars/Classes/*.lua` by `tools/gen_classes_md.py`. Don't edit by hand.\n",
-    "Same key, same job, on every class and in every form. Buttons sit in keyboard order.\n",
+    "Same key, same job, on every class and in every form. Every button sits at its key's spot (see KEYBINDS.md).\n",
     "| Bar | Keys |\n|---|---|",
     "| **Modes** (top) | 1 2 3 forms / stances / auras / aspects / totems / pets · V B racials |",
     "| **Ctrl** | " + jobs(CTRL) + " |",

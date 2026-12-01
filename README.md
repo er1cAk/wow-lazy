@@ -27,6 +27,8 @@ Every key has the **same job on every class**: W is always your main button, T y
 
 > **The addon folder is now `wow-lazy`** (from v1.3.0; it was `Lazy`, and `LazyBars` before that). After updating, delete the old `Interface/AddOns/Lazy` (and `LazyBars`) folder, otherwise both copies load. Lazy warns in chat while an old copy is still there. The `/lazy` command, your layout and macros stay the same.
 
+> **Strict keyboard layout (new):** every button now sits at its key's spot. After updating, run `/lazy` once, then move your own items to their new spots: potions on **4 5** (number row), Ctrl items on the Ctrl grid's bottom row. Shift items stay where they were. If old racials still sit on 4 or 5, drag them off; they now live on **V B**.
+
 **With WowUp (recommended, updates automatically on every computer)**
 1. In WowUp choose **Get Addons → Install from URL**.
 2. Paste this repository's GitHub URL.
@@ -78,9 +80,17 @@ Lazy: done: 3 ok, 1 warning, 0 failed, 1 skipped.
 
 ## The layout
 
-Four bars, one per keyboard layer, stacked and centered at the bottom of the screen in the same order as on your keyboard. Every key has the **same job on every class and in every form**, so a new character or a new form needs no learning.
+The bars are a picture of your keyboard: every button sits at its key's spot, one small keyboard per layer (plain, Shift, Ctrl) side by side at the bottom of the screen. Rows are the keyboard's rows, columns its columns; movement keys and keys without a button are empty spots. Every key has the **same job on every class and in every form**, so a new character or a new form needs no learning.
 
-| Key | Plain — **Fight** bar | **Shift** + | **Ctrl** + |
+```
+      plain                    Shift                    Ctrl
+[1] [2] [3] [4] [5]
+[Q] [W]  ·  [R] [T]      [Q] [W]  ·  [R] [T]      [Q] [W]  ·  [R] [T]
+[A]  ·   ·   ·  [G]       ·   ·   ·   ·  [G]       ·   ·   ·   ·  [G]
+[Z] [X] [C] [V] [B]      [Z] [X] [C] [V]  ·       [Z] [X] [C] [V]  ·
+```
+
+| Key | Plain | **Shift** + | **Ctrl** + |
 |---|---|---|---|
 | Q | opener | emergency | mount / travel |
 | W | builder | heal / defend 1 | buff 1 |
@@ -88,12 +98,12 @@ Four bars, one per keyboard layer, stacked and centered at the bottom of the scr
 | T | finisher | crowd control | food / water / conjure |
 | A · G | interrupt / stealth · execute / taunt | · dispel | · Hearthstone |
 | Z · X · C | pull · cooldown · mobility | | |
-| 1 2 3 · V B | **Modes** bar: forms / stances / auras / aspects / totems / pets · racials | target self, party 1–2 | pet attack, follow, stay |
-| 4 5 | potions (your left item bar) | target party 3–4 | pet ability 1–2 |
-| Z X C V | | your combat items (left item bar) | your food, elixirs, everyday items (right item bar) |
+| 1 2 3 · V B | forms / stances / auras / aspects / totems / pets · racials | target self, party 1–2 | pet attack, follow, stay |
+| 4 5 | your potions | target party 3–4 | pet ability 1–2 |
+| Z X C V | | your combat items | your food, elixirs, everyday items |
 | A · B | | · character | interact · bags |
 
-The two **item bars** either side of the Fight bar are yours: Lazy binds their keys but never fills or clears them. Combat items (potions, bandage, trinkets) go left, everyday items (food, elixirs, quest items) right; empty buttons stay hidden. Game keys Lazy took (sit, sheathe, nameplates, reply, item comparison...) move to Ctrl + a right-hand letter; see [docs/KEYBINDS.md](docs/KEYBINDS.md). Movement is **ESDF**, also with Shift or Ctrl held. Buttons sit in keyboard order (Fight bar: Q W R T · A G · Z X C), so the bars look like your left hand. Only the Fight bar changes with form or stance (W is Claw in Cat, Lacerate in Bear). The game's stance bar is hidden, since forms are on 1 2 3. Full per-class list: [docs/CLASSES.md](docs/CLASSES.md).
+**Your items:** 4 5, Shift Z X C V and Ctrl Z X C V are yours: Lazy binds them but never fills or clears them. Potions on 4 5, combat items (bandage, trinkets) on Shift, everyday items (food, elixirs, quest items) on Ctrl; empty buttons stay hidden. Game keys Lazy took (sit, sheathe, nameplates, reply, item comparison...) move to Ctrl + a right-hand letter; see [docs/KEYBINDS.md](docs/KEYBINDS.md). Movement is **ESDF**, also with Shift or Ctrl held. Only the Fight keys change with form or stance (W is Claw in Cat, Lacerate in Bear): the main bar swaps by itself, and Z X C, which sit on their own bar, get a small macro per key where the spell differs by form. The game's stance bar is hidden, since forms are on 1 2 3. Full per-class list: [docs/CLASSES.md](docs/CLASSES.md).
 
 ## How it works
 
@@ -101,7 +111,7 @@ The two **item bars** either side of the Fight bar are yours: Lazy binds their k
 - Each key lists one or more spells in order of preference. The first one the character knows is placed, so the bars follow your talents (for example the warrior strike slot tries Mortal Strike, then Bloodthirst, then Shield Slam).
 - Spells always go in at their **highest known rank**.
 - Classes with forms or stances get each bar filled at once: druid Cat, Prowl and Bear bars; warrior Battle, Defensive and Berserker bars; rogue Stealth bar. Hybrid specs (feral cat/bear, fury/protection) are covered this way.
-- Racials go on the Modes bar (V = combat, B = utility), so they work in every form. Each race has its own file in `Modules/ActionBars/Races/`; the addon picks yours automatically.
+- Racials go on V (combat) and B (utility) in the bottom row, on their own bar, so they work in every form. Each race has its own file in `Modules/ActionBars/Races/`; the addon picks yours automatically.
 - Spells you don't know yet are skipped and listed in chat with the level you learn them at. Run `/lazy` again after you learn them.
 - Every spell name is checked against Forever's own data: `Modules/ActionBars/Spells/<Class>.lua` lists every spell each class can learn (level, ranks, talent, passive, forms it can't be cast in), generated from the game client's tables by `tools/gen_spells.py`.
 
@@ -116,7 +126,7 @@ Core/
   Commands.lua               the /lazy command
 Lib/                         shared, stateless helpers
   Log.lua                    chat output
-  KeyOrder.lua               which button each key sits on (keyboard order)
+  KeyOrder.lua               which button each key sits on (its spot on the keyboard)
   Player.lua                 your class and race
   Spellbook.lua              finds known spells (highest rank, fallbacks)
   ActionSlot.lua             puts spells and items on action slots
@@ -190,7 +200,7 @@ Gap: native frames show fewer of your own buffs than VuhDo, so a missing Mark of
 ## Limitations
 
 - Must be run **out of combat** (WoW blocks bar and binding changes in combat).
-- `/lazy bars` **empties the bars it manages first** (Fight bar and its form/stance versions, Shift, Ctrl and Modes bars), so nothing you placed by hand stays behind as a duplicate. Your item bars (bars 5 and 6) and bars 7–8 are never touched; the Edit Mode layout hides bars 7–8. Set `CLEAR_FIRST = false` in `Modules/ActionBars/Slots.lua` to keep what's there.
+- `/lazy bars` **empties the bars it manages first** (main bar and its form/stance versions, the bottom row, Shift and Ctrl bars, and keys 1 2 3), so nothing you placed by hand stays behind as a duplicate. Your items (4 5, Shift and Ctrl Z X C V) and bar 8 are never touched; the Edit Mode layout hides bar 8. Set `CLEAR_FIRST = false` in `Modules/ActionBars/Slots.lua` to keep what's there.
 - `/lazy bars` turns on the bars it uses (Action Bar 2, 3 and the right bar).
 - Prowl: Classic clients don't switch to a separate bar while prowling, so Cat Form W and R are small character macros (`Lazy Claw`, `Lazy Rake`) that cast Ravage / Pounce while stealthed. They use 2 of your 18 character macro slots.
 - Action bar contents are saved **per character**, so run `/lazy` on each one. Keybinds are account-wide.
