@@ -127,25 +127,34 @@ local function placeItems()
   end
 end
 
--- "Tiger's Fury - level 24" lines for the spells you don't have yet: each once,
--- soonest first, talents and unknown levels last. Levels come from Levels/<Class>.lua.
+-- Whether this character's race can ever learn a spell (some are race-only, e.g. priest racials).
+local function raceCanLearn(info)
+  local id = ns.Player.RaceID()
+  if not (info and info.races and id and bit) then return true end
+  local mask = id <= 32 and info.races[1] or info.races[2]
+  return bit.band(mask, bit.lshift(1, (id - 1) % 32)) ~= 0
+end
+
+-- "Shred - level 20" lines for the spells you don't have yet: each once, soonest first, then talents,
+-- then the rest. Spells your race can never learn are left out. Data: Spells/<Class>.lua.
 local function notLearned(missing)
-  local levels = AB.LEVELS[ns.Player.Class()] or {}
+  local spells = AB.SPELLS[ns.Player.Class()] or {}
   local seen, list = {}, {}
   for _, name in ipairs(missing) do
-    if not seen[name] then
+    local info = spells[name]
+    if not seen[name] and raceCanLearn(info) then
       seen[name] = true
-      list[#list + 1] = { name = name, level = levels[name] }
+      list[#list + 1] = { name = name, level = info and info.level, talent = info and info.talent }
     end
   end
-  local function rank(e) return type(e.level) == "number" and e.level or (e.level and 1000 or 2000) end
+  local function rank(e) return e.level or (e.talent and 1000 or 2000) end
   table.sort(list, function(a, b)
     if rank(a) ~= rank(b) then return rank(a) < rank(b) end
     return a.name < b.name
   end)
   local lines = {}
   for i, e in ipairs(list) do
-    local when = type(e.level) == "number" and ("level " .. e.level) or e.level
+    local when = e.level and ("level " .. e.level .. (e.talent and ", talent" or "")) or (e.talent and "talent")
     lines[i] = when and (e.name .. " - " .. when) or e.name
   end
   return lines

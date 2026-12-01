@@ -22,7 +22,7 @@
 |---|---|---|
 | `showTargetOfTarget` | 1 | See who your target is hitting |
 | `nameplateShowEnemies` | 1 | Enemy nameplates (Classic caps their range at 20 yards; raising it is blocked) |
-| `ShowClassColorInNameplate` | 1 | Enemy players' nameplates in class colour |
+| `nameplateShowClassColor` | 1 | Enemy players' nameplates in class colour (Forever's name; Classic's `ShowClassColorInNameplate` doesn't exist there) |
 | `statusText`, `statusTextDisplay` | 1, BOTH | Health and mana as numbers and percent |
 | `threatWarning`, `threatShowNumeric` | 3, 1 | Warning before you pull aggro in a group |
 | `colorChatNamesByClass` | 1 | Names in chat in class colour |

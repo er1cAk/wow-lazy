@@ -2,14 +2,16 @@
 
 Forms on **1** Cat · **2** Bear · **3** Moonkin (or Travel). Press the form key and the Fight bar changes; every key keeps its job.
 
-Buffs before you go: **Ctrl W** Mark of the Wild, **Ctrl R** Thorns, **Ctrl T** Omen of Clarity. **Ctrl Q** Aquatic Form for water.
+Buffs before you go: **Ctrl W** Mark of the Wild, **Ctrl R** Thorns. **Ctrl Q** Aquatic Form for water. Omen of Clarity is always on in Forever; nothing to press.
+
+**Z** is Faerie Fire in every form: it pulls and lowers the target's armor.
 
 ## Feral, Cat (damage)
 
 Cat builds **combo points** (dots on the target) and spends them.
 
 1. **Before:** **1** Cat Form, **A** Prowl to sneak up.
-2. **Open:** **X** Tiger's Fury, then from Prowl:
+2. **Open:** from Prowl:
    - **R** = Pounce (stuns), or
    - **W** = Ravage (big hit, from behind).
 3. **Loop:** **W** Claw until 4–5 points, then
@@ -19,14 +21,20 @@ Cat builds **combo points** (dots on the target) and spends them.
 4. **Out of energy:** wait a second, it refills.
 5. **Running away mob:** **Z** Faerie Fire, **C** Dash to catch it.
 
+Tiger's Fury is gone in Forever; **X** stays empty in Cat for now.
+
 ## Feral, Bear (tank, or when it gets rough)
 
-Bear builds **rage** by hitting and being hit.
+Bear builds **rage** by hitting and being hit. The keys do what they do on a warrior tank.
 
 1. **Pull:** **Z** Faerie Fire, or **C** Feral Charge.
-2. **Open:** **Q** Demoralizing Roar (they hit you softer), **X** Enrage for rage.
-3. **Loop:** **W** Maul on one mob, **R** Swipe on several.
-4. **A mob runs off to someone else:** **G** Growl. Many mobs: **T** Challenging Roar.
+2. **Open:** **Ctrl T** Demoralizing Roar (they hit you softer), **X** Enrage for rage.
+3. **Loop:**
+   - **T** Primal Bite whenever it's ready (big threat).
+   - **W** Lacerate until it has 5 stacks, then keep it up (before level 25, W is Maul).
+   - **R** Swipe on several mobs.
+   - **Q** Maul with spare rage.
+4. **A mob runs off to someone else:** **G** Growl.
 5. **Mob casting:** **A** Bash.
 
 ## Balance (caster damage)
@@ -50,7 +58,8 @@ Heal with the **mouse on party frames** (no targeting needed):
 | Ctrl + Left | Healing Touch (big) |
 | Ctrl + Right | Remove Curse |
 | Middle | Abolish / Cure Poison |
-| Shift + Middle | Rebirth |
+| Shift + Middle | Revive (after the fight) |
+| Ctrl + Middle | Rebirth (during the fight) |
 
 Solo or no frames? **Shift W** Rejuvenation, **Shift R** Regrowth, **Shift Q** Healing Touch on yourself or your target. **Shift 1** targets you, **Shift 2–5** your party.
 
@@ -60,4 +69,4 @@ Leave form and heal: **Shift W** Rejuvenation, **Shift R** Regrowth, then back w
 
 ## After the fight
 
-Eat or drink, recast **Ctrl W** if it fell off. **Ctrl G** Hearthstone home.
+Someone died? **Shift + Middle** click their frame: Revive. Eat or drink, recast **Ctrl W** if it fell off. **Ctrl G** Hearthstone home.

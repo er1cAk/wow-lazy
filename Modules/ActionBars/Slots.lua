@@ -37,7 +37,7 @@ ns.ActionBars = {
 
   CLASSES = {}, -- filled by Classes/*.lua, keyed by class token (DRUID, WARRIOR, ...)
   RACES = {},   -- filled by Races/*.lua, keyed by upper-case race token (TAUREN, SCOURGE, ...)
-  LEVELS = {},  -- filled by Levels/*.lua: spell name = level learned (or "talent"), for the not-learned list
+  SPELLS = {},  -- filled by Spells/*.lua (generated from the game's data): every spell each class can learn
   ITEMS = {     -- slot = itemID
     [SLOT.CTRL + 4] = 6948, -- Hearthstone (Ctrl+G, 5th button)
   },

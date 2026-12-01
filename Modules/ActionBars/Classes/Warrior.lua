@@ -23,7 +23,7 @@ ns.ActionBars.CLASSES.WARRIOR = {
   [S.FORM2] = {
     Q = "Heroic Strike",  W = "Sunder Armor",  R = "Revenge",  T = { "Shield Slam", "Bloodthirst", "Mortal Strike" },
     A = "Shield Bash",  G = "Taunt",
-    Z = { "Shoot Bow", "Shoot Gun", "Shoot Crossbow", "Throw" },  X = "Bloodrage",  C = { "Intervene", "Charge" },
+    Z = { "Shoot Bow", "Shoot Gun", "Shoot Crossbow", "Throw" },  X = "Bloodrage",  C = "Charge",
   },
   -- Fight, Berserker Stance
   [S.FORM3] = {
@@ -33,7 +33,7 @@ ns.ActionBars.CLASSES.WARRIOR = {
   },
   -- Shift: defend, control
   [S.SHIFT] = {
-    Q = "Last Stand",  W = "Shield Block",  R = "Shield Wall",  T = { "Intimidating Shout", "Hamstring" },  G = "Berserker Rage",
+    Q = { "Last Stand", "Victory Rush" },  W = "Shield Block",  R = "Shield Wall",  T = { "Intimidating Shout", "Hamstring" },  G = "Berserker Rage",
   },
   -- Ctrl: shouts, utility
   [S.CTRL] = {

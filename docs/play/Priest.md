@@ -12,7 +12,7 @@ The lazy priest loop: shield, DoT, wand.
 2. **Open:** **Q** Mind Blast (big hit, pulls the mob).
 3. **Loop:**
    - **R** Shadow Word: Pain once.
-   - **T** Devouring Plague if you have it.
+   - **T** Devouring Plague (every priest gets it at 20 in Forever).
    - **W** Mind Flay (or Smite) to finish.
    - Saving mana? **Z** Shoot (wand) instead of W.
 4. **Mob low:** **G** Shadow Word: Death.

@@ -40,7 +40,7 @@ Shift+3, Shift+4 and Shift+5 are not shown but target party 2–4. Ctrl+1–5 dr
 Four bars, stacked in the same order as the layers: Modes on top, then Ctrl, Shift, Fight at the bottom. Buttons sit left to right in keyboard order. If you look down, the button under your finger is the one on screen.
 
 **5. Forms don't change the keys.**
-In Cat, Bear, Battle Stance or rogue Stealth, only the Fight bar swaps, and every key keeps its job. W is Claw in Cat and Maul in Bear: both are "your main button".
+In Cat, Bear, Battle Stance or rogue Stealth, only the Fight bar swaps, and every key keeps its job. W is Claw in Cat and Lacerate in Bear: both are "your main button".
 
 **6. Native first.**
 Blizzard's own raid frames, click casting, Edit Mode and bags instead of extra addons. Fewer addons, fewer things to break after a patch.
@@ -51,7 +51,7 @@ One file per class, one per race, one per click-casting class. Class files are w
 ```lua
 Q = "Shred",  W = "Claw",  R = "Rake",  T = "Rip",
 A = "Prowl",  G = "Ferocious Bite",
-Z = "Faerie Fire (Feral)",  X = "Tiger's Fury",  C = "Dash",
+Z = "Faerie Fire",  C = "Dash",
 ```
 
 **8. Set up, never play for you.**
@@ -66,6 +66,8 @@ Lazy never acts in combat and automates nothing in a fight. It only arranges thi
 - **Forms live on 1 2 3, the stance bar is hidden.** The stance bar orders forms by when you learned them, and classes without forms would get dead keys. 1 2 3 is the same for everyone.
 - **Prowl swaps W and R by macro.** Forever doesn't switch to a separate bar while prowling, so Cat W/R cast Ravage/Pounce while stealthed.
 - **Bars are emptied before filling.** No duplicate Prowl or Mark of the Wild from older setups.
+- **Spell names come from the game and are checked.** The first class files were written from Classic guides, so they named spells Forever doesn't have (Tiger's Fury, Faerie Fire (Feral)) or can't cast (Omen of Clarity is passive there). Now `tools/gen_spells.py` reads every class spell from Forever's own data into `Modules/ActionBars/Spells/`, and a check on every pull request rejects a key that names a spell missing from it, or a passive one.
+- **Resurrects live on the mouse.** You resurrect someone by clicking their party frame, so the druid's Revive (Shift+Middle) and Rebirth (Ctrl+Middle) are click casts, not keys.
 - **Highest rank, first known spell.** A key can list fallbacks (`{ "Mortal Strike", "Bloodthirst" }`); whatever you know goes in, so the bars follow your talents.
 
 ## Play guides

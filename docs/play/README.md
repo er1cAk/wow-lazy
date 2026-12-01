@@ -9,6 +9,8 @@ Short "press this, then this" guides for the Lazy layout. One page per class.
 - [Hunter](Hunter.md)
 - [Shaman](Shaman.md): Enhancement, Elemental, Restoration
 - [Mage](Mage.md): Frost, Fire, Arcane
+- [Rogue](Rogue.md)
+- [Warlock](Warlock.md): Affliction
 
 ## Words you'll see
 
@@ -22,6 +24,6 @@ Short "press this, then this" guides for the Lazy layout. One page per class.
 Your own items (potions on **4 5**, bandage and trinkets on **Shift Z X C V**, food and elixirs on **Ctrl Z X C V**) go on the item bars either side of the Fight bar; Lazy never touches them. **Ctrl A** loots and talks to NPCs.
 
 Every guide follows the same order: **before the fight → open → loop → in trouble → after**.
-Spell names come from Classic. If a key is empty, you haven't learned that spell yet, or Forever renamed it.
+Spell names come from Forever's own game data (build 1.60.1.71139). If a key is empty, you haven't learned that spell yet; `/lazy` lists what's missing and at which level.
 
 Exact spells for every key: [CLASSES.md](../CLASSES.md).

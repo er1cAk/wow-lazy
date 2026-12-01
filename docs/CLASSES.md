@@ -17,18 +17,18 @@ The Fight bar changes with your form or stance; the other three stay the same.
 
 | Key | Job | caster | Cat Form | prowling | Bear Form |
 |---|---|---|---|---|---|
-| **Q** | opener | Starfire | Shred | Shred | Demoralizing Roar |
-| **W** | builder | Wrath | Claw (stealth: Ravage) | Ravage / Claw | Maul |
+| **Q** | opener | Starfire | Shred | Shred | Maul |
+| **W** | builder | Wrath | Claw (stealth: Ravage) | Ravage / Claw | Lacerate / Maul |
 | **R** | second attack | Moonfire | Rake (stealth: Pounce) | Pounce / Rake | Swipe |
-| **T** | finisher | Insect Swarm | Rip | Rip | Challenging Roar |
+| **T** | finisher | Insect Swarm | Rip | Rip | Primal Bite |
 | **A** | interrupt / stealth | Hibernate | Prowl | Prowl | Bash |
 | **G** | execute / taunt | Hurricane | Ferocious Bite | Ferocious Bite | Growl |
-| **Z** | pull | Faerie Fire | Faerie Fire (Feral) | Faerie Fire (Feral) | Faerie Fire (Feral) |
-| **X** | cooldown | Innervate | Tiger's Fury | Tiger's Fury | Enrage |
+| **Z** | pull | Faerie Fire | Faerie Fire | Faerie Fire | Faerie Fire |
+| **X** | cooldown | Innervate | — | — | Enrage |
 | **C** | mobility | Barkskin | Dash | Dash | Feral Charge |
 
 **Shift +** Q Healing Touch · W Rejuvenation · R Regrowth · T Entangling Roots · G Remove Curse / Abolish Poison / Cure Poison  
-**Ctrl +** Q Aquatic Form · W Mark of the Wild · R Thorns · T Omen of Clarity · G Hearthstone  
+**Ctrl +** Q Aquatic Form · W Mark of the Wild · R Thorns · T Demoralizing Roar · G Hearthstone  
 **Modes** 1 Cat Form · 2 Dire Bear Form / Bear Form · 3 Moonkin Form / Travel Form · V/B racials
 
 ## Hunter
@@ -36,7 +36,7 @@ The Fight bar changes with your form or stance; the other three stay the same.
 | Key | Job | no form |
 |---|---|---|
 | **Q** | opener | Hunter's Mark |
-| **W** | builder | Steady Shot / Arcane Shot |
+| **W** | builder | Arcane Shot |
 | **R** | second attack | Serpent Sting |
 | **T** | finisher | Aimed Shot / Multi-Shot |
 | **A** | interrupt / stealth | Scatter Shot / Intimidation |
@@ -60,10 +60,10 @@ The Fight bar changes with your form or stance; the other three stay the same.
 | **A** | interrupt / stealth | Counterspell |
 | **G** | execute / taunt | Cone of Cold |
 | **Z** | pull | Shoot |
-| **X** | cooldown | Arcane Power / Combustion / Icy Veins / Presence of Mind |
+| **X** | cooldown | Arcane Power / Combustion / Presence of Mind |
 | **C** | mobility | Blink |
 
-**Shift +** Q Ice Block / Evocation · W Ice Barrier / Mana Shield · R Frost Nova · T Polymorph · G Remove Curse / Remove Lesser Curse  
+**Shift +** Q Ice Block / Evocation · W Ice Barrier / Mana Shield · R Frost Nova · T Polymorph · G Remove Lesser Curse  
 **Ctrl +** Q — · W Arcane Intellect · R Amplify Magic / Dampen Magic · T Conjure Water · G Hearthstone  
 **Modes** 1 Ice Armor / Frost Armor · 2 Mage Armor · 3 Conjure Food · V/B racials
 
@@ -72,13 +72,13 @@ The Fight bar changes with your form or stance; the other three stay the same.
 | Key | Job | no form |
 |---|---|---|
 | **Q** | opener | Seal of Command / Seal of the Crusader |
-| **W** | builder | Crusader Strike / Judgement |
+| **W** | builder | Holy Strike / Judgement |
 | **R** | second attack | Seal of Righteousness |
 | **T** | finisher | Holy Shock / Consecration |
 | **A** | interrupt / stealth | Hammer of Justice |
 | **G** | execute / taunt | Hammer of Wrath |
 | **Z** | pull | Exorcism / Judgement |
-| **X** | cooldown | Avenging Wrath / Consecration |
+| **X** | cooldown | Consecration |
 | **C** | mobility | Divine Shield / Divine Protection |
 
 **Shift +** Q Lay on Hands · W Flash of Light · R Holy Light · T Repentance / Turn Undead · G Cleanse / Purify  
@@ -117,7 +117,7 @@ The Fight bar changes with your form or stance; the other three stay the same.
 | **X** | cooldown | Adrenaline Rush / Blade Flurry / Cold Blood | Cold Blood / Adrenaline Rush |
 | **C** | mobility | Sprint | Sprint |
 
-**Shift +** Q Vanish · W Evasion · R Feint · T Kidney Shot / Gouge · G Cloak of Shadows  
+**Shift +** Q Vanish · W Evasion · R Feint · T Kidney Shot / Gouge · G —  
 **Ctrl +** Q — · W — · R — · T — · G Hearthstone  
 **Modes** 1 Stealth · 2 Blind · 3 Gouge · V/B racials
 
@@ -132,11 +132,11 @@ The Fight bar changes with your form or stance; the other three stay the same.
 | **A** | interrupt / stealth | Earth Shock |
 | **G** | execute / taunt | Frost Shock |
 | **Z** | pull | Purge |
-| **X** | cooldown | Elemental Mastery / Shamanistic Rage |
+| **X** | cooldown | Nature's Swiftness / Mana Tide Totem |
 | **C** | mobility | Ghost Wolf |
 
 **Shift +** Q Healing Wave · W Lesser Healing Wave / Healing Wave · R Chain Heal · T Earthbind Totem · G Cure Poison / Cure Disease  
-**Ctrl +** Q — · W Water Shield / Lightning Shield · R Windfury Weapon / Flametongue Weapon / Rockbiter Weapon · T Water Walking · G Hearthstone  
+**Ctrl +** Q — · W Lightning Shield · R Windfury Weapon / Flametongue Weapon / Rockbiter Weapon · T Water Walking · G Hearthstone  
 **Modes** 1 Searing Totem · 2 Strength of Earth Totem / Stoneskin Totem · 3 Mana Spring Totem / Healing Stream Totem · V/B racials
 
 ## Warlock
@@ -146,7 +146,7 @@ The Fight bar changes with your form or stance; the other three stay the same.
 | **Q** | opener | Immolate |
 | **W** | builder | Shadow Bolt |
 | **R** | second attack | Corruption |
-| **T** | finisher | Curse of Agony |
+| **T** | finisher | Bane of Agony |
 | **A** | interrupt / stealth | Drain Life |
 | **G** | execute / taunt | Drain Soul |
 | **Z** | pull | Shoot |
@@ -154,8 +154,8 @@ The Fight bar changes with your form or stance; the other three stay the same.
 | **C** | mobility | Howl of Terror |
 
 **Shift +** Q Death Coil · W Health Funnel · R Shadow Ward · T Fear · G Banish  
-**Ctrl +** Q Summon Dreadsteed / Summon Felsteed · W Demon Armor / Demon Skin · R Unending Breath · T Create Healthstone · G Hearthstone  
-**Modes** 1 Summon Imp · 2 Summon Voidwalker · 3 Summon Felhunter / Summon Succubus · V/B racials
+**Ctrl +** Q — · W Demon Armor / Demon Skin · R Unending Breath · T Create Healthstone · G Hearthstone  
+**Modes** 1 Summon Imp · 2 Summon Voidwalker · 3 Summon Felhunter / Summon Succubus / Summon Incubus · V/B racials
 
 ## Warrior
 
@@ -169,9 +169,9 @@ The Fight bar changes with your form or stance; the other three stay the same.
 | **G** | execute / taunt | Execute | Taunt | Execute |
 | **Z** | pull | Shoot Bow / Shoot Gun / Shoot Crossbow / Throw | Shoot Bow / Shoot Gun / Shoot Crossbow / Throw | Shoot Bow / Shoot Gun / Shoot Crossbow / Throw |
 | **X** | cooldown | Bloodrage | Bloodrage | Recklessness / Bloodrage |
-| **C** | mobility | Charge | Intervene / Charge | Intercept |
+| **C** | mobility | Charge | Charge | Intercept |
 
-**Shift +** Q Last Stand · W Shield Block · R Shield Wall · T Intimidating Shout / Hamstring · G Berserker Rage  
+**Shift +** Q Last Stand / Victory Rush · W Shield Block · R Shield Wall · T Intimidating Shout / Hamstring · G Berserker Rage  
 **Ctrl +** Q — · W Battle Shout · R Demoralizing Shout · T Thunder Clap · G Hearthstone  
 **Modes** 1 Battle Stance · 2 Defensive Stance · 3 Berserker Stance · V/B racials
 

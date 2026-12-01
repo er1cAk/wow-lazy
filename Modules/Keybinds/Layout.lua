@@ -66,6 +66,7 @@ ns.Keybinds = {
     R = "CTRL-Y",           -- chat reply
     ["SHIFT-R"] = "CTRL-I", -- re-whisper
     ["CTRL-S"] = "CTRL-O",  -- toggle sound (O: off); Ctrl+S strafes left now
+    ["SHIFT-C"] = "CTRL-P", -- item comparison cycling (P: peek); Shift+C is a combat item key now
   },
 
   -- Keys to unbind first: the game's defaults that would still fire Lazy's buttons

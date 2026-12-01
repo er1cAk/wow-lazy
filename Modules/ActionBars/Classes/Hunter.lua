@@ -15,7 +15,7 @@ local S = ns.ActionBars.SLOT
 ns.ActionBars.CLASSES.HUNTER = {
   -- Fight
   [S.MAIN] = {
-    Q = "Hunter's Mark",  W = { "Steady Shot", "Arcane Shot" },  R = "Serpent Sting",  T = { "Aimed Shot", "Multi-Shot" },
+    Q = "Hunter's Mark",  W = "Arcane Shot",  R = "Serpent Sting",  T = { "Aimed Shot", "Multi-Shot" },
     A = { "Scatter Shot", "Intimidation" },  G = "Raptor Strike",
     Z = "Concussive Shot",  X = "Rapid Fire",  C = "Disengage",
   },

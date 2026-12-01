@@ -25,9 +25,9 @@ ns.ActionBars.CLASSES.ROGUE = {
     A = "Stealth",  G = "Pick Pocket",
     Z = "Distract",  X = { "Cold Blood", "Adrenaline Rush" },  C = "Sprint",
   },
-  -- Shift: defend, control
+  -- Shift: defend, control (G empty: no Cloak of Shadows in Forever, rogues have no dispel)
   [S.SHIFT] = {
-    Q = "Vanish",  W = "Evasion",  R = "Feint",  T = { "Kidney Shot", "Gouge" },  G = "Cloak of Shadows",
+    Q = "Vanish",  W = "Evasion",  R = "Feint",  T = { "Kidney Shot", "Gouge" },
   },
   -- Modes: stealth and stuns
   [S.MODES] = {

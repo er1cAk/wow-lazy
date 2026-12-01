@@ -10,11 +10,11 @@ My plug-and-play UI setup for World of Warcraft: Forever. Install it on any comp
 
 Every key has the **same job on every class**: W is always your main button, T your big hit, Shift+T your crowd control, Ctrl+W your main buff. Switch characters and your hands already know where things are.
 
-- **How to fight with it**, class by class: [docs/play/](docs/play/README.md) (Druid, Warrior, Priest, Paladin, Hunter, Shaman, Mage)
+- **How to fight with it**, class by class: [docs/play/](docs/play/README.md) (all nine classes)
 - **Why it's built this way:** [docs/DESIGN.md](docs/DESIGN.md)
 - **Every key of every class:** [docs/CLASSES.md](docs/CLASSES.md)
 
-> Status: early and **untested in game**. Spell names come from Classic and may differ in Forever. Expect a few empty slots until the names are fixed.
+> Status: early and **untested in game**. Spell names come from Forever's own game data (build 1.60.1.71139) and are checked on every change, so a key never names a spell Forever doesn't have.
 
 ## Lazy start
 
@@ -68,9 +68,9 @@ After each run, Lazy prints one line per part, with what it did and what went wr
 Lazy: settings ok - 8 set
 Lazy: binds ok - 31 keys bound
 Lazy: bars warning - 28 spells placed; 3 not learned yet (run /lazy again when you learn them)
-    Tiger's Fury - level 24
+    Lacerate - level 25
     Dash - level 26
-    Feral Charge - talent
+    Primal Bite - level 40
 Lazy: editmode skipped - Edit Mode isn't available in this client
 Lazy: raidframes ok - frame options set; 8 click bindings
 Lazy: done: 3 ok, 1 warning, 0 failed, 1 skipped.
@@ -93,7 +93,7 @@ Four bars, one per keyboard layer, stacked and centered at the bottom of the scr
 | Z X C V | | your combat items (left item bar) | your food, elixirs, everyday items (right item bar) |
 | A · B | | · character | interact · bags |
 
-The two **item bars** either side of the Fight bar are yours: Lazy binds their keys but never fills or clears them. Combat items (potions, bandage, trinkets) go left, everyday items (food, elixirs, quest items) right; empty buttons stay hidden. Game keys Lazy took (sit, sheathe, nameplates, reply...) move to Ctrl + a right-hand letter; see [docs/KEYBINDS.md](docs/KEYBINDS.md). Movement is **ESDF**, also with Shift or Ctrl held. Buttons sit in keyboard order (Fight bar: Q W R T · A G · Z X C), so the bars look like your left hand. Only the Fight bar changes with form or stance (W is Claw in Cat, Maul in Bear). The game's stance bar is hidden, since forms are on 1 2 3. Full per-class list: [docs/CLASSES.md](docs/CLASSES.md).
+The two **item bars** either side of the Fight bar are yours: Lazy binds their keys but never fills or clears them. Combat items (potions, bandage, trinkets) go left, everyday items (food, elixirs, quest items) right; empty buttons stay hidden. Game keys Lazy took (sit, sheathe, nameplates, reply, item comparison...) move to Ctrl + a right-hand letter; see [docs/KEYBINDS.md](docs/KEYBINDS.md). Movement is **ESDF**, also with Shift or Ctrl held. Buttons sit in keyboard order (Fight bar: Q W R T · A G · Z X C), so the bars look like your left hand. Only the Fight bar changes with form or stance (W is Claw in Cat, Lacerate in Bear). The game's stance bar is hidden, since forms are on 1 2 3. Full per-class list: [docs/CLASSES.md](docs/CLASSES.md).
 
 ## How it works
 
@@ -102,7 +102,8 @@ The two **item bars** either side of the Fight bar are yours: Lazy binds their k
 - Spells always go in at their **highest known rank**.
 - Classes with forms or stances get each bar filled at once: druid Cat, Prowl and Bear bars; warrior Battle, Defensive and Berserker bars; rogue Stealth bar. Hybrid specs (feral cat/bear, fury/protection) are covered this way.
 - Racials go on the Modes bar (V = combat, B = utility), so they work in every form. Each race has its own file in `Modules/ActionBars/Races/`; the addon picks yours automatically.
-- Spells you don't know yet are skipped and listed in chat. Run `/lazy` again after you learn them.
+- Spells you don't know yet are skipped and listed in chat with the level you learn them at. Run `/lazy` again after you learn them.
+- Every spell name is checked against Forever's own data: `Modules/ActionBars/Spells/<Class>.lua` lists every spell each class can learn (level, ranks, passive), generated from the game client's tables by `tools/gen_spells.py`.
 
 ## Project structure
 
@@ -129,6 +130,7 @@ Modules/
     Slots.lua                bar slot numbers, fixed items (Hearthstone)
     Classes/Druid.lua …      spells per key, one file per class  <- edit
     Races/Tauren.lua …       racial actives, one file per race (V, B)  <- edit
+    Spells/Druid.lua …       every spell each class can learn, from the game's data (generated)
     ActionBars.lua           applies the plan for your class
   Settings/                  /lazy settings
     CVars.lua                game options to set  <- edit
@@ -146,6 +148,8 @@ docs/play/                   how to fight, one guide per class
 docs/KEYBOARD.md             layer 1: keyboard / Oryx (Moonlander, Voyager)
 docs/KEYBINDS.md             layer 2: WoW keys + click casting, no-addon fallback
 docs/CLASSES.md              every class, every key (generated by tools/gen_classes_md.py)
+tools/gen_spells.py          builds Modules/ActionBars/Spells/ from the game client's tables
+tools/check.py               the pull-request check: spell names, passives, CLASSES.md, .toc, Lua syntax
 ```
 
 Dependencies only point one way: Modules use Lib and Core; Lib uses Core; Core uses nothing.
@@ -154,7 +158,8 @@ Dependencies only point one way: Modules use Lib and Core; Lib uses Core; Core u
 
 - **Change a key:** edit `Modules/Keybinds/Layout.lua`.
 - **Change a race's racials:** edit `Modules/ActionBars/Races/<Race>.lua`.
-- **Change a class's spells:** edit `Modules/ActionBars/Classes/<Class>.lua`. Spells are written by the key you press, in keyboard rows (`Q = "Shred",  W = "Claw"`). Leave a key out to keep it empty. Use `{"Spell A", "Spell B"}` for fallbacks. Run `python3 tools/gen_classes_md.py` afterwards to refresh `docs/CLASSES.md`.
+- **Change a class's spells:** edit `Modules/ActionBars/Classes/<Class>.lua`. Spells are written by the key you press, in keyboard rows (`Q = "Shred",  W = "Claw"`). Leave a key out to keep it empty. Use `{"Spell A", "Spell B"}` for fallbacks. Names must match `Modules/ActionBars/Spells/<Class>.lua`. Run `python3 tools/gen_classes_md.py` afterwards to refresh `docs/CLASSES.md`, then `python3 tools/check.py` (the same check runs on every pull request).
+- **After a Forever patch:** run `python3 tools/gen_spells.py --build <new build>` (it downloads the game's tables from wago.tools), then `python3 tools/check.py` lists every key whose spell changed.
 - **Change game options:** edit `Modules/Settings/CVars.lua`. To start from your own setup, type `/lazy export settings` and paste the result in; or send the `SET` lines from `WTF/Config.wtf`.
 - **Save your bar positions:** arrange the UI in Edit Mode and save it as a custom layout, type `/lazy export editmode`, copy the string into `Modules/EditMode/Layout.lua`, commit and release. Every computer gets the same layout on the next `/lazy`.
 - **Click casting:** edit `Modules/RaidFrames/ClickCasting/<Class>.lua`, or set it up in the game's Click Casting window and copy it with `/lazy export raidframes`. There's a file for every class.
@@ -177,7 +182,7 @@ Commit and tag a new version; WowUp updates it on every computer.
 ## Native first
 
 The goal is as few addons as possible. Lazy sets up Blizzard's own features instead:
-- **Party/raid frames + click casting** instead of VuhDo/HealBot (`/lazy raidframes`). Every class uses the same mouse scheme: Shift+Left quick heal, Shift+Right second heal, Ctrl+Left big heal, Ctrl+Right dispel, Middle second dispel, Shift+Ctrl+Left/Right buffs (no Alt needed), Shift+Middle emergency or resurrect. Plain left click still targets.
+- **Party/raid frames + click casting** instead of VuhDo/HealBot (`/lazy raidframes`). Every class uses the same mouse scheme: Shift+Left quick heal, Shift+Right second heal, Ctrl+Left big heal, Ctrl+Right dispel, Middle second dispel, Shift+Ctrl+Left/Right buffs (no Alt needed), Shift+Middle emergency or resurrect (druids: Ctrl+Middle Rebirth in combat). Plain left click still targets.
 - **Combined bags** instead of Bagnon, if Forever's client has the option (`combinedBags` in Settings).
 
 Gap: native frames show fewer of your own buffs than VuhDo, so a missing Mark of the Wild is slightly harder to spot.
@@ -194,18 +199,18 @@ Gap: native frames show fewer of your own buffs than VuhDo, so a missing Mark of
 
 ## Known issues
 
-- Untested in WoW Forever. Spell names, the interface number in the `.toc`, and the action slot numbers for forms (73 / 85 / 97, in `Modules/ActionBars/Slots.lua`) are taken from Classic.
+- Untested in WoW Forever. Spell names come from Forever's data, but the interface number in the `.toc` and the action slot numbers for forms (73 / 85 / 97, in `Modules/ActionBars/Slots.lua`) are taken from Classic.
 - Click casting uses the modern `C_ClickBindings` API; if Forever doesn't have it, only the frame options are set.
 - Edit Mode uses the modern `C_EditMode` API. If Forever's client doesn't have it, `/lazy editmode` says so and skips.
 - Some option names (CVars) may differ in Forever; unknown ones are skipped and listed in chat. Action Targeting is left commented out until its CVar name is confirmed.
 - Racial names come from pre-launch guides and may differ in game.
-- Some Forever spells were renamed or added (for example *Primal Bite*); those are not in the plans yet.
+- Mounts that Forever keeps in the mount journal (the warlock's Felsteed and Dreadsteed) aren't spells, so the warlock's Ctrl Q is empty.
 - The druid Prowl bar (slot 85) assumes Forever keeps Classic's separate stealth bar for cat form.
 
 ## Roadmap
 
 - Macros, chat windows, addon profiles (VuhDo, Questie, GatherMate) as modules.
-- Fix spell names after in-game testing.
+- Mount keys from the mount journal.
 - Optional in-game editor for the class plans.
 
 ## Releasing (for the maintainer)

@@ -39,7 +39,7 @@ Buttons sit in the same left-to-right order as the keys on your keyboard (top ro
 | **B** (extra) | | character panel | all bags |
 | **E S D F** | move forward, left, back, right | | |
 
-When you change form or stance (Cat, Bear, Battle, Defensive, Berserker, rogue Stealth), only the Fight bar swaps, and each key keeps its job: W is Claw in Cat Form and Maul in Bear Form. Prowl doesn't get its own bar in Forever, so Cat W and R are small macros that cast Ravage and Pounce while you're prowling.
+When you change form or stance (Cat, Bear, Battle, Defensive, Berserker, rogue Stealth), only the Fight bar swaps, and each key keeps its job: W is Claw in Cat Form and Lacerate in Bear Form. Prowl doesn't get its own bar in Forever, so Cat W and R are small macros that cast Ravage and Pounce while you're prowling.
 
 Every class, key by key: [CLASSES.md](CLASSES.md). How to fight with it: [play/](play/README.md). Why it's built this way: [DESIGN.md](DESIGN.md).
 
@@ -72,6 +72,7 @@ Lazy's keys sit on the game's left-hand defaults. Anything the game had there mo
 | Chat reply | R | **Ctrl+Y** |
 | Re-whisper | Shift+R | **Ctrl+I** |
 | Toggle sound | Ctrl+S | **Ctrl+O** (off) |
+| Item comparison cycling | Shift+C | **Ctrl+P** (peek) |
 | Move, strafe | W A S D | **E S D F**, also with Shift or Ctrl held |
 | Turn left / right | Q E (A D on some setups) | mouse: hold right button and move |
 | Action bar page 1–6 | Shift+1–6, Shift+mouse wheel | gone: Shift+1–5 target your party, Shift+wheel zooms |
@@ -93,7 +94,8 @@ Hold a modifier and click a teammate's frame: the spell goes straight onto them,
 | Middle | second dispel | Cure / Abolish Poison |
 | Shift + Ctrl + Left | buff 1 | Mark of the Wild |
 | Shift + Ctrl + Right | buff 2 | Thorns |
-| Shift + Middle | emergency / resurrect | Rebirth |
+| Shift + Middle | emergency / resurrect | Revive |
+| Ctrl + Middle | combat resurrect (druid only) | Rebirth |
 
 No Alt anywhere, so it works on a 4-row board like the Voyager.
 

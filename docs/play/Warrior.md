@@ -36,7 +36,7 @@ Before you go: **Ctrl W** Battle Shout.
 ## In trouble
 
 - **Shift W** Shield Block, **Shift R** Shield Wall (big cooldown).
-- **Shift Q** Last Stand: extra health for a while.
+- **Shift Q** Victory Rush right after a kill: a hit that heals you. With the Last Stand talent, this key is Last Stand (extra health for a while).
 - **Shift T** Intimidating Shout: mobs run in fear.
 - **Shift G** Berserker Rage: breaks fear.
 - Racials on **V** / **B**.

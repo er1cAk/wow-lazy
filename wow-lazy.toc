@@ -25,7 +25,7 @@ Lib\CVar.lua
 Modules\Keybinds\Layout.lua
 Modules\Keybinds\Keybinds.lua
 
-# Module: action bars (Slots first, then class and race plans, then logic)
+# Module: action bars (Slots first, then class and race plans, the game's spell data, then logic)
 Modules\ActionBars\Slots.lua
 Modules\ActionBars\Classes\Druid.lua
 Modules\ActionBars\Classes\Warrior.lua
@@ -45,7 +45,15 @@ Modules\ActionBars\Races\Dwarf.lua
 Modules\ActionBars\Races\NightElf.lua
 Modules\ActionBars\Races\Gnome.lua
 Modules\ActionBars\Races\Skyborne.lua
-Modules\ActionBars\Levels\Druid.lua
+Modules\ActionBars\Spells\Druid.lua
+Modules\ActionBars\Spells\Warrior.lua
+Modules\ActionBars\Spells\Paladin.lua
+Modules\ActionBars\Spells\Hunter.lua
+Modules\ActionBars\Spells\Rogue.lua
+Modules\ActionBars\Spells\Priest.lua
+Modules\ActionBars\Spells\Mage.lua
+Modules\ActionBars\Spells\Warlock.lua
+Modules\ActionBars\Spells\Shaman.lua
 Modules\ActionBars\ActionBars.lua
 
 # Module: game options
