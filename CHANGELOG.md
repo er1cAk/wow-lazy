@@ -1,5 +1,19 @@
 # Changelog
 
+## [1.6.0](https://github.com/er1cAk/wow-lazy/compare/v1.5.0...v1.6.0) (2026-12-02)
+
+
+### Features
+
+* **bars:** druid Nature's Grasp on Ctrl T ([#36](https://github.com/er1cAk/wow-lazy/issues/36)) ([4b281ab](https://github.com/er1cAk/wow-lazy/commit/4b281ab04d7f28eae392ceded1160755b3877749))
+* **bars:** veteran panel batch 1: druid, warrior, racials, native mouseover cast ([#37](https://github.com/er1cAk/wow-lazy/issues/37)) ([4955aaa](https://github.com/er1cAk/wow-lazy/commit/4955aaa37bd8185bc0d0c28a843acb4e978526c0))
+
+
+### Fixes
+
+* **bars:** /lazy keeps what you put on keys it doesn't use ([#34](https://github.com/er1cAk/wow-lazy/issues/34)) ([ecb6ebd](https://github.com/er1cAk/wow-lazy/commit/ecb6ebd30ff5c53f258e34541812a910f996f5c1))
+* **bars:** form macros show a spell in every form, not a question mark ([#35](https://github.com/er1cAk/wow-lazy/issues/35)) ([1637524](https://github.com/er1cAk/wow-lazy/commit/163752409dce1c92bcaf4c222d672518ee645da6))
+
 ## [1.5.0](https://github.com/er1cAk/wow-lazy/compare/v1.4.0...v1.5.0) (2026-12-01)
 
 
