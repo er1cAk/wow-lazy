@@ -27,7 +27,7 @@ Each key has a meaning, not a spell. Learn the meaning once and every character 
 | **A** | interrupt / stealth | | |
 | **G** | execute / taunt | dispel | Hearthstone |
 | **Z** | pull (ranged) | | |
-| **X** | cooldown | | |
+| **X** | cooldown (+ burst racial) | | |
 | **C** | mobility (charge, blink, sprint) | | |
 | **1 2 3** | forms, stances, auras, aspects, totems, pets | target self, party 1–2 | |
 | **V B** | racials (combat, utility) | | |
@@ -72,6 +72,9 @@ Lazy never acts in combat and automates nothing in a fight. It only arranges thi
 - **Only Lazy's own keys are emptied before filling.** No duplicate Prowl or Mark of the Wild from older setups, and what you put on the other keys survives every `/lazy` (it used to empty whole bars). A spell Lazy places that also sits on one of your keys is taken off as a duplicate.
 - **Spell names come from the game and are checked.** The first class files were written from Classic guides, so they named spells Forever doesn't have (Tiger's Fury, Faerie Fire (Feral)) or can't cast (Omen of Clarity is passive there). Now `tools/gen_spells.py` reads every class spell from Forever's own data into `Modules/ActionBars/Spells/`, and a check on every pull request rejects a key that names a spell missing from it, a passive one, or one the game won't cast in that bar's form (Maul on the Cat bar, Charge in Defensive Stance).
 - **Resurrects live on the mouse.** You resurrect someone by clicking their party frame, so the druid's Revive (Shift+Middle) and Rebirth (Ctrl+Middle) are click casts, not keys.
+- **Smart keys, one action per press.** A veteran presses the right interrupt for the stance, finishes with Execute or Victory Rush, and heals out of Cat without a form key first. A plan key can now be a small macro: the first spell that applies (`clauses`), two spells where the first is off the global cooldown (`lines`), or leave the form and cast (`dropForm`). Each press still does one thing you chose; nothing is timed or targeted for you.
+- **Mouseover by the game's setting, not by macro.** Forever has native mouseover cast (`enableMouseoverCast`). It covers every key, keeps real spell buttons (cooldowns, range, icons) and spends no macro slots, where `[@mouseover,help]` macros would need one per key.
+- **Burst racial with the cooldown.** Blood Fury, Berserking, Elune's Light and Eureka! are worth most when stacked with the class cooldown, so X casts both. The rest stay on V and B. Warlocks keep X for Life Tap, so their burst goes on B.
 - **Highest rank, first known spell.** A key can list fallbacks (`{ "Mortal Strike", "Bloodthirst" }`); whatever you know goes in, so the bars follow your talents.
 
 ## Play guides

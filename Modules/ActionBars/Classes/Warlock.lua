@@ -13,6 +13,7 @@ local _, ns = ...
 local S = ns.ActionBars.SLOT
 
 ns.ActionBars.CLASSES.WARLOCK = {
+  BURST = false, -- X is Life Tap, pressed all the time: the race's burst racial goes on B instead
   -- Fight
   [S.MAIN] = {
     Q = "Immolate",  W = "Shadow Bolt",  R = "Corruption",  T = "Bane of Agony",

@@ -11,6 +11,7 @@
 | `ActionButtonUseKeyDown` | 1 | Spells fire when the key goes down, not when you let go |
 | `SpellQueueWindow` | 150 | Queue the next spell a little early. Rule of thumb: your ping + 100 ms |
 | `autoSelfCast` | 1 | Shift heals land on you when no friend is targeted (no Shift+1 first) |
+| `enableMouseoverCast` | 1 | Forever's native mouseover cast: a spell goes to the unit under the mouse, else your target. Heal a party member, Polymorph an add or Roots a runner without switching target. The game's Mouseover Cast Key stays None (Shift and Ctrl are Lazy's layers). Applies to every spell, damage too: keep the cursor off mobs you don't want to pull |
 | `interactOnLeftClick` | 0 | No accidental NPC or corpse clicks mid-fight |
 | `lockActionBars` | 1 | Spells can't be dragged off the bars by accident |
 | `deselectOnClick` | 0 | Sticky targeting: clicking the ground keeps your target |

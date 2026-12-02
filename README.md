@@ -98,13 +98,13 @@ The bars are a picture of your keyboard: every button sits at its key's spot, on
 | R | second attack | heal / defend 2 | buff 2 |
 | T | finisher | crowd control | food / water / conjure |
 | A · G | interrupt / stealth · execute / taunt | · dispel | · Hearthstone |
-| Z · X · C | pull · cooldown · mobility | | |
+| Z · X · C | pull · cooldown (+ burst racial) · mobility | | |
 | 1 2 3 · V B | forms / stances / auras / aspects / totems / pets · racials | target self, party 1–2 | pet attack, follow, stay |
 | 4 5 | your potions | target party 3–4 | pet ability 1–2 |
 | Z X C V | | your combat items | your food, elixirs, everyday items |
 | A · B | | · character | interact · bags |
 
-**Your items:** 4 5, Shift Z X C V and Ctrl Z X C V are yours: Lazy binds them but never fills or clears them. Potions on 4 5, combat items (bandage, trinkets) on Shift, everyday items (food, elixirs, quest items) on Ctrl; empty buttons stay hidden. Game keys Lazy took (sit, sheathe, nameplates, reply, item comparison...) move to Ctrl + a right-hand letter; see [docs/KEYBINDS.md](docs/KEYBINDS.md). A key with nothing on it on this character keeps the game's own action (a Tauren has no B racial, so B opens the bags). Movement is **ESDF**, also with Shift or Ctrl held. The Fight keys change with form or stance (W is Claw in Cat, Lacerate in Bear): the main bar swaps by itself, and Z X C, which sit on their own bar, get a small macro per key where the spell differs by form. Shift and Ctrl keys stay the same in every form, except where a form can't cast the caster spell and gets its own instead (druid: Shift Q is Frenzied Regeneration in Bear, Cower in Cat); those get the same kind of macro. The game's stance bar is hidden, since forms are on 1 2 3. Full per-class list: [docs/CLASSES.md](docs/CLASSES.md).
+**Your items:** 4 5, Shift Z X C V and Ctrl Z X C V are yours: Lazy binds them but never fills or clears them. Potions on 4 5, combat items (bandage, trinkets) on Shift, everyday items (food, elixirs, quest items) on Ctrl; empty buttons stay hidden. Game keys Lazy took (sit, sheathe, nameplates, reply, item comparison...) move to Ctrl + a right-hand letter; see [docs/KEYBINDS.md](docs/KEYBINDS.md). A key with nothing on it on this character keeps the game's own action (a Tauren has no B racial, so B opens the bags). Movement is **ESDF**, also with Shift or Ctrl held. The Fight keys change with form or stance (W is Claw in Cat, Lacerate in Bear): the main bar swaps by itself, and Z X C, which sit on their own bar, get a small macro per key where the spell differs by form. Shift and Ctrl keys stay the same in every form, except where a form can't cast the caster spell and gets its own instead (druid: Shift Q is Frenzied Regeneration in Bear, Barkskin in Cat); those get the same kind of macro. A caster heal or buff that has no form version leaves the form and casts in one press. Spells cast on the unit under your mouse (game setting, see below), else your target, else you. The game's stance bar is hidden, since forms are on 1 2 3. Full per-class list: [docs/CLASSES.md](docs/CLASSES.md).
 
 ## How it works
 
@@ -112,7 +112,9 @@ The bars are a picture of your keyboard: every button sits at its key's spot, on
 - Each key lists one or more spells in order of preference. The first one the character knows is placed, so the bars follow your talents (for example the warrior strike slot tries Mortal Strike, then Bloodthirst, then Shield Slam).
 - Spells always go in at their **highest known rank**.
 - Classes with forms or stances get each bar filled at once: druid Cat, Prowl and Bear bars; warrior Battle, Defensive and Berserker bars; rogue Stealth bar. Hybrid specs (feral cat/bear, fury/protection) are covered this way.
-- Racials go on V (combat) and B (utility) in the bottom row, on their own bar, so they work in every form. Each race has its own file in `Modules/ActionBars/Races/`; the addon picks yours automatically.
+- A key can be a small **smart macro** that still does one thing per press: the first spell that applies (warrior A: Shield Bash with a shield, Pummel in Berserker, else switch to Berserker), two spells where the first is off the global cooldown (druid Shift Q: Nature's Swiftness + Healing Touch), or leave the form and cast (druid heals). Lazy writes them as `Lazy Key …` character macros; the game shows the spell's icon. No automation: every press is yours, and a macro never chooses targets or timing for you.
+- Racials: a race's burst (Orc Blood Fury, Troll Berserking, Night Elf Elune's Light, Gnome Eureka!) fires with your X cooldown in the same press; the rest go on V (combat) and B (utility) in the bottom row, on their own bar, so they work in every form. Warlocks keep X for Life Tap, so their burst racial goes on B. Each race has its own file in `Modules/ActionBars/Races/`; the addon picks yours automatically.
+- **Mouseover cast** is the game's own setting (`enableMouseoverCast`, turned on by `/lazy settings`): a spell goes to the unit under your mouse, on the world or on a frame, else your target, else you for a helpful spell. No mouseover macros needed.
 - Spells you don't know yet are skipped and listed in chat with the level you learn them at. Run `/lazy` again after you learn them.
 - Every spell name is checked against Forever's own data: `Modules/ActionBars/Spells/<Class>.lua` lists every spell each class can learn (level, ranks, talent, passive, forms it can't be cast in), generated from the game client's tables by `tools/gen_spells.py`.
 
@@ -203,7 +205,7 @@ Gap: native frames show fewer of your own buffs than VuhDo, so a missing Mark of
 - Must be run **out of combat** (WoW blocks bar and binding changes in combat).
 - `/lazy bars` **empties only what it fills**: the keys your class plan names (in every form), V B and Ctrl G, so nothing from an older setup stays behind. Everything you put on any other key stays, so add your own spells and items wherever Lazy has nothing. Spots without a key stay empty, and a spell Lazy places that also sits on one of your keys (an old racial on 4) is taken off; the report lists it. Bar 8's click-only buttons are never touched. Set `CLEAR_FIRST = false` in `Modules/ActionBars/Slots.lua` to empty nothing.
 - `/lazy bars` turns on the bars it uses (Action Bar 2, 3 and the right bar).
-- Prowl: Classic clients don't switch to a separate bar while prowling, so Cat Form W and R are small character macros (`Lazy Claw`, `Lazy Rake`) that cast Ravage / Pounce while stealthed. They use 2 of your 18 character macro slots.
+- Prowl: Classic clients don't switch to a separate bar while prowling, so Cat Form W and R are small character macros (`Lazy Claw`, `Lazy Rake`) that cast Ravage / Pounce while stealthed. Smart keys and form keys are character macros too: a level-60 druid uses 13 of its 30 character macro slots, other classes fewer.
 - Action bars and keybinds are saved **per character**, so run `/lazy` on each one (keybinds turn on the game's Character Specific Keybindings). A character that hasn't run it yet uses the binds an older Lazy saved for the whole account.
 - It does not set up mounts or food that are items (except the Hearthstone), and does not move or resize bars.
 - It does not automate anything in combat; it only sets things up.
@@ -214,7 +216,8 @@ Gap: native frames show fewer of your own buffs than VuhDo, so a missing Mark of
 - Click casting uses the modern `C_ClickBindings` API; if Forever doesn't have it, only the frame options are set.
 - Edit Mode uses the modern `C_EditMode` API. If Forever's client doesn't have it, `/lazy editmode` says so and skips.
 - Some option names (CVars) may differ in Forever; unknown ones are skipped and listed in chat. Action Targeting is left commented out until its CVar name is confirmed.
-- Racial names come from pre-launch guides and may differ in game.
+- Racial names are checked against Forever's client data, but whether a burst racial is off the global cooldown (needed for X to fire both) is still to verify in game.
+- Smart macros (form, stance and `[equipped:Shields]` conditions, leaving a form before a heal) are untested in Forever; the list to check is in the pull request that added them.
 - Mounts that Forever keeps in the mount journal (the warlock's Felsteed and Dreadsteed) aren't spells, so the warlock's Ctrl Q is empty.
 - The druid Prowl bar (slot 85) assumes Forever keeps Classic's separate stealth bar for cat form.
 

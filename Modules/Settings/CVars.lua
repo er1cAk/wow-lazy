@@ -11,6 +11,7 @@ ns.Settings = {
     ActionButtonUseKeyDown = "1",       -- spells fire when the key goes down, not up
     SpellQueueWindow = "150",           -- queue the next spell a bit early (about your ping + 100 ms)
     autoSelfCast = "1",                 -- heals land on you when no friend is targeted
+    enableMouseoverCast = "1",          -- spells go to the unit under the mouse (no key held), else your target
     interactOnLeftClick = "0",          -- no accidental NPC / corpse clicks in a fight
     lockActionBars = "1",               -- no dragging spells off the bars by accident
     deselectOnClick = "0",              -- sticky targeting: clicking the ground keeps your target

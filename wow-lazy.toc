@@ -27,6 +27,7 @@ Modules\Keybinds\Keybinds.lua
 
 # Module: action bars (Slots first, then class and race plans, the game's spell data, then logic)
 Modules\ActionBars\Slots.lua
+Modules\ActionBars\Macros.lua
 Modules\ActionBars\Classes\Druid.lua
 Modules\ActionBars\Classes\Warrior.lua
 Modules\ActionBars\Classes\Paladin.lua
