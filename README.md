@@ -26,7 +26,7 @@ Every key has the **same job on every class**: W is always your main button, T y
 
 > **The addon folder is now `wow-lazy`** (from v1.3.0; it was `Lazy`, and `LazyBars` before that). After updating, delete the old `Interface/AddOns/Lazy` (and `LazyBars`) folder, otherwise both copies load. Lazy warns in chat while an old copy is still there. The `/lazy` command, your layout and macros stay the same.
 
-> **Strict keyboard layout (new):** every button now sits at its key's spot. After updating, run `/lazy` once, then move your own items to their new spots: potions on **4 5** (number row), Ctrl items on the Ctrl grid's bottom row. Shift items stay where they were. If old racials still sit on 4 or 5, drag them off; they now live on **V B**.
+> **Strict keyboard layout (new):** every button now sits at its key's spot. After updating, run `/lazy` once, then move your own items to their new spots: potions on **4 5** (number row), Ctrl items on the Ctrl grid's bottom row. Shift items stay where they were. Racials now live on **V B**: `/lazy` takes an old copy off 4 or 5 by itself (Cultivation, which has no key anymore, you drag off).
 
 **With WowUp (recommended, updates automatically on every computer)**
 1. In WowUp choose **Get Addons → Install from URL**.
@@ -53,7 +53,7 @@ Run `/lazy` once on each character. Run it again whenever you learn new spells.
 | `/lazy settings` | Game options (CVars) |
 | `/lazy editmode` | Edit Mode layout |
 | `/lazy raidframes` | Native party/raid frames + click casting |
-| `/lazy binds` | Keybinds only (saved for this character; keys with nothing on them keep the game's own action) |
+| `/lazy binds` | Keybinds only (saved for this character; keys with nothing on them keep your own bind or the game's action) |
 | `/lazy bars` | Action bars only (for the current character) |
 | `/lazy export editmode` | Copy your current Edit Mode layout, to paste into the repo |
 | `/lazy export raidframes` | Copy your current raid frame options and click casting |
@@ -201,7 +201,7 @@ Gap: native frames show fewer of your own buffs than VuhDo, so a missing Mark of
 ## Limitations
 
 - Must be run **out of combat** (WoW blocks bar and binding changes in combat).
-- `/lazy bars` **empties the bars it manages first** (main bar and its form/stance versions, the bottom row, Shift and Ctrl bars, and keys 1 2 3), so nothing you placed by hand stays behind as a duplicate. Your items (4 5, Shift and Ctrl Z X C V) and the click-only buttons on bar 8 are never touched. Set `CLEAR_FIRST = false` in `Modules/ActionBars/Slots.lua` to keep what's there.
+- `/lazy bars` **empties only what it fills**: the keys your class plan names (in every form), V B and Ctrl G, so nothing from an older setup stays behind. Everything you put on any other key stays, so add your own spells and items wherever Lazy has nothing. Spots without a key stay empty, and a spell Lazy places that also sits on one of your keys (an old racial on 4) is taken off; the report lists it. Bar 8's click-only buttons are never touched. Set `CLEAR_FIRST = false` in `Modules/ActionBars/Slots.lua` to empty nothing.
 - `/lazy bars` turns on the bars it uses (Action Bar 2, 3 and the right bar).
 - Prowl: Classic clients don't switch to a separate bar while prowling, so Cat Form W and R are small character macros (`Lazy Claw`, `Lazy Rake`) that cast Ravage / Pounce while stealthed. They use 2 of your 18 character macro slots.
 - Action bars and keybinds are saved **per character**, so run `/lazy` on each one (keybinds turn on the game's Character Specific Keybindings). A character that hasn't run it yet uses the binds an older Lazy saved for the whole account.

@@ -1,7 +1,8 @@
 -- Modules/Keybinds/Keybinds.lua: applies Layout.lua for this character.
 -- Runs after the bars are filled. A key whose button is empty in every form gets the game's own action
--- back (no B racial: B opens the bags), so Lazy only takes the keys it uses on this character. That
--- makes keybinds per character: they're saved as this character's set ("Character Specific Keybindings").
+-- back (no B racial: B opens the bags), so Lazy only takes the keys it uses on this character; if you
+-- bound something of your own to such a key, it stays. That makes keybinds per character: they're
+-- saved as this character's set ("Character Specific Keybindings").
 -- Before changing anything it reads what the game had on each key, so actions Lazy displaces are
 -- moved to their new key (Layout.moved) or listed as freed, never lost silently.
 local _, ns = ...
@@ -90,14 +91,20 @@ ns.RegisterModule({
     for _, key in ipairs(L.clear or {}) do look(key) end
     for _, newKey in pairs(L.moved or {}) do look(newKey) end
 
-    local bound, failed, lines, given, unbound = 0, {}, {}, {}, {}
+    local bound, failed, lines, given, unbound, kept = 0, {}, {}, {}, {}, {}
     local function bind(key, action)
       if SetBinding(key, action) then bound = bound + 1 else failed[#failed + 1] = key end
     end
-    for _, key in ipairs(L.clear or {}) do SetBinding(key) end -- no action = unbound
+    -- The clear keys lose only what would press a bar button (the game's 6-0, Shift+wheel paging,
+    -- an older Lazy's Alt+1-5); something you bound there yourself stays.
+    for _, key in ipairs(L.clear or {}) do
+      if isBarButton(GetBindingAction(key) or "") then SetBinding(key) end -- no action = unbound
+    end
     for key, action in pairs(plan) do
-      if empty[key] then
-        local default = defaults[key]
+      local own, default = before[key], defaults[key]
+      if empty[key] and own and own ~= default then
+        kept[#kept + 1] = keyText(key) .. " " .. actionText(own) -- your own bind on a key Lazy doesn't use
+      elseif empty[key] then
         if default and default ~= "" and not isBarButton(default) and not MOVEMENT[default] then
           bind(key, default)
           given[#given + 1] = keyText(key) .. " " .. actionText(default)
@@ -131,6 +138,8 @@ ns.RegisterModule({
     table.sort(lines)
     table.sort(given)
     table.sort(unbound)
+    table.sort(kept)
+    if #kept > 0 then lines[#lines + 1] = "nothing on them here, your own bind kept: " .. table.concat(kept, ", ") end
     if #given > 0 then lines[#lines + 1] = "nothing on them here, game's own key again: " .. table.concat(given, ", ") end
     if #unbound > 0 then lines[#lines + 1] = "nothing on them here, unbound: " .. table.concat(unbound, ", ") end
 

@@ -59,7 +59,7 @@ Every class, key by key: [CLASSES.md](CLASSES.md). How to fight with it: [play/]
 
 ## Your items
 
-The keys below are **yours**: Lazy binds them but never fills or empties their buttons, so what you put there survives every `/lazy`. Drag items on; empty buttons stay hidden and only show while you drag.
+The keys below are **yours**: Lazy binds them but never fills or empties their buttons, so what you put there survives every `/lazy`. Drag items on; empty buttons stay hidden and only show while you drag. So is every key Lazy has nothing on for your character: put a spell or item on it and it stays, and the key presses it.
 
 | Keys | Where | Meant for |
 |---|---|---|
@@ -94,7 +94,7 @@ Lazy's keys sit on the game's left-hand defaults. Anything the game had there mo
 
 Spellbook (P), talents (N), quest log (L), map (M), social (O), guild (J), group finder (I), reputation (U) and the other right-hand panel keys stay where the game put them.
 
-**Keys Lazy doesn't use on a character stay the game's.** Keybinds are set after the bars and saved for each character. A key whose button is empty in every form gets the game's own action back: a Tauren has no B racial, so B opens the bags; a class without a pull spell gets its sheathe key back on Z. Where the game's own action would press a bar button or move you (an empty 3 would press main bar button 3, an empty A would turn left), the key is left unbound instead. Your item keys (4 5, Shift and Ctrl Z X C V) stay bound even while empty. `/lazy` lists every key it gave back or left unbound. Learned a spell for an empty key? Run `/lazy` again.
+**Keys Lazy doesn't use on a character stay the game's.** Keybinds are set after the bars and saved for each character. A key whose button is empty in every form keeps what you bound to it yourself; otherwise it gets the game's own action back: a Tauren has no B racial, so B opens the bags; a class without a pull spell gets its sheathe key back on Z. Where the game's own action would press a bar button or move you (an empty 3 would press main bar button 3, an empty A would turn left), the key is left unbound instead. Your item keys (4 5, Shift and Ctrl Z X C V) stay bound even while empty. `/lazy` lists every key it gave back or left unbound. Learned a spell for an empty key? Run `/lazy` again.
 
 ## Mouse: click casting on party/raid frames
 
