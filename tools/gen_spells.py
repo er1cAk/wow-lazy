@@ -1,11 +1,12 @@
 # Generates Modules/ActionBars/Spells/<Class>.lua: every spell each class can learn in WoW Forever,
 # read from the game client's own tables (wago.tools CSV exports of one build).
 #
-#   python3 tools/gen_spells.py                     # build below, tables cached in tools/.cache/<build>/
+#   python3 tools/gen_spells.py                     # build below, tables from data/forever/<build>/
 #   python3 tools/gen_spells.py --build 1.60.2.xxxxx
 #
-# Missing tables are downloaded from wago.tools (needs internet), or download them by hand from
-# https://wago.tools/db2/<Table>/csv?build=<build>&useHotfixes into tools/.cache/<build>/<Table>.<build>.csv.
+# The tables are stored in the repo (data/forever/<build>/, see its README). A missing one is downloaded
+# from wago.tools when there's internet, or download it by hand from
+# https://wago.tools/db2/<Table>/csv?build=<build>&useHotfixes into data/forever/<build>/<Table>.<build>.csv.
 # After a new build: rerun, then `python3 tools/check.py` shows which class-file names broke.
 #
 # Forms: SpellShapeshift (forms a spell needs or can't be used in) + SpellShapeshiftForm give notIn, the
@@ -253,7 +254,7 @@ def generate(build, cache, out_dir):
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description="Generate Modules/ActionBars/Spells/*.lua from WoW Forever client tables.")
     p.add_argument("--build", default=BUILD)
-    p.add_argument("--cache", help="folder with the CSVs (default tools/.cache/<build>)")
+    p.add_argument("--cache", help="folder with the CSVs (default data/forever/<build>)")
     p.add_argument("--out", default=os.path.join(ROOT, "Modules", "ActionBars", "Spells"))
     a = p.parse_args()
-    generate(a.build, a.cache or os.path.join(ROOT, "tools", ".cache", a.build), a.out)
+    generate(a.build, a.cache or os.path.join(ROOT, "data", "forever", a.build), a.out)

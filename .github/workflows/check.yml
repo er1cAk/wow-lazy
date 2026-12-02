@@ -1,7 +1,8 @@
 # Checks every pull request with tools/check.py: spell names exist in Forever's client data
 # (Modules/ActionBars/Spells, from tools/gen_spells.py), no passive spell on a key, Fight bar spells castable
 # in their bar's form or stance, docs/CLASSES.md
-# is up to date, wow-lazy.toc lists every Lua file, and all Lua parses.
+# is up to date, Spells/ matches the stored Forever tables (data/forever/), wow-lazy.toc lists every Lua file,
+# and all Lua parses.
 name: Check
 
 on:
