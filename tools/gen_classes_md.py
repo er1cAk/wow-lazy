@@ -15,12 +15,15 @@ def parse_value(s, i):
     i = skip(s, i)
     if s[i] == '"':
         j = s.index('"', i + 1); return s[i+1:j], j + 1
-    if s.startswith("false", i): return None, i + 5
+    if s.startswith("false", i): return False, i + 5
+    if s.startswith("true", i): return True, i + 4
     if s[i] == "{":
         i += 1; items = []; d = {}
         while True:
             i = skip(s, i)
-            if s[i] == "}": return (d if d else items), i + 1
+            if s[i] == "}":
+                if d and items: d["_list"] = items  # { "Rejuvenation", dropForm = true }
+                return (d if d else items), i + 1
             m = re.match(r'(?:(\w+)|\["([^"]+)"\]|\[S\.(\w+)\])\s*=\s*', s[i:])
             if m:
                 k = m.group(1) or m.group(2) or m.group(3); v, i = parse_value(s, i + m.end()); d[k] = v
@@ -37,10 +40,19 @@ def class_plans(src):
     return plans
 
 def show(x):
-    if x is None: return "—"
+    """A plan entry as text: "A / B" first known, "a + b" one press tries a then b, "a ; b" one /cast
+    line with conditions, [..] macro conditions."""
+    if x is None or x is False: return "—"
     if isinstance(x, str): return x
-    if isinstance(x, dict): return f"{show(x['normal'])} (stealth: {show(x['stealth'])})"
-    return " / ".join(show(i) for i in x)
+    if isinstance(x, list): return " / ".join(show(i) for i in x)
+    if "normal" in x: s = f"{show(x['normal'])} (stealth: {show(x['stealth'])})"
+    elif "lines" in x: s = " + ".join(show(l) for l in x["lines"])
+    elif "clauses" in x: s = " ; ".join(show(c) for c in x["clauses"])
+    elif "spell" in x: s = f"{x.get('cond', '')} {show(x['spell'])}".strip()
+    else: s = " / ".join(show(i) for i in x.get("_list", []))
+    if x.get("needs"): s += f" (with {x['needs']})"
+    if x.get("dropForm"): s += " (leaves the form)"
+    return s
 
 # Keyboard order, with each key's job.
 FIGHT = [("Q","opener"),("W","builder"),("R","second attack"),("T","finisher"),
@@ -61,7 +73,8 @@ def render(root):
     "| **Ctrl** | " + jobs(CTRL) + " |",
     "| **Shift** | " + jobs(SHIFT) + " |",
     "| **Fight** (bottom) | " + jobs(FIGHT) + " |\n",
-    "The Fight bar changes with your form or stance. Shift and Ctrl stay the same, except a key a form gives its own spell (in brackets).\n"]
+    "The Fight bar changes with your form or stance. Shift and Ctrl stay the same, except a key a form gives its own spell (in brackets).\n",
+    "How to read a key: `A / B` the first one you know · `a + b` one press tries a, then b (b fires when a can't, or both when a is off the global cooldown) · `[...]` a macro condition (`[combat]` in combat, `[stance:3]` Berserker Stance, `[swimming]`...) · (leaves the form) drops Cat or Bear and casts in the same press · X also casts your race's burst racial. Friendly spells go to the friend under the mouse, else your friendly target, else you (the game's mouseover and self cast, set by `/lazy`).\n"]
 
     for path in sorted(glob.glob(os.path.join(root, "Modules/ActionBars/Classes/*.lua"))):
         src = open(path).read()
@@ -92,12 +105,14 @@ def render(root):
         m = plans.get("MODES", ("", {}))[1]
         out.append("**Modes** " + " · ".join(f"{k} {show(m.get(k))}" for k in MODES) + " · V/B racials\n")
 
-    out.append("## Racials (V combat · B utility)\n\n| Race | V | B |\n|---|---|---|")
+    out.append("## Racials (X burst · V defensive / escape · B utility)\n\n"
+               "The burst racial fires with your X cooldown in one press (a class that keeps X for something else gets it on B).\n\n"
+               "| Race | with X | V | B |\n|---|---|---|---|")
     for path in sorted(glob.glob(os.path.join(root, "Modules/ActionBars/Races/*.lua"))):
         src = open(path).read()
         m = re.search(r"RACES\.\w+ = ", src)
         r = parse_value(src, m.end())[0]
-        out.append(f"| {os.path.basename(path)[:-4]} | {show(r.get('V'))} | {show(r.get('B'))} |")
+        out.append(f"| {os.path.basename(path)[:-4]} | {show(r.get('burst'))} | {show(r.get('V'))} | {show(r.get('B'))} |")
     return "\n".join(out) + "\n"
 
 if __name__ == "__main__":

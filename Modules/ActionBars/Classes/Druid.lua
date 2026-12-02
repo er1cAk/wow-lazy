@@ -6,10 +6,15 @@
 --   Shift + Q emergency   W heal/defend 1   R heal/defend 2   T crowd control   G dispel
 --   Ctrl  + Q mount/travel   W buff 1   R buff 2   T food/water/conjure   G Hearthstone (automatic)
 --   Modes   1 2 3 forms / stances / auras / aspects / totems / pets   (V B racials: see Races/)
--- A spell is a name, { "First choice", "Fallback" }, or { normal = "Claw", stealth = "Ravage" }
--- (a different spell while stealthed). Leave a key out to keep its button empty.
+-- A key holds a spell, { "First choice", "Fallback" }, or a smart entry (see Modules/ActionBars/Macros.lua):
+--   { normal = "Claw", stealth = "Ravage" }   another spell while prowling
+--   { "Rejuvenation", dropForm = true }        leaves Cat / Bear / Moonkin and casts, one press
+--   { lines = { "Nature's Swiftness", "Healing Touch" } }   one press tries each line in turn
+--   { clauses = { "[swimming] Aquatic Form", "Travel Form" } }   one /cast with conditions
 -- Shift and Ctrl are the same in every form, except keys a form names itself: [S.FORM3] = { Q = ... }
--- inside the Shift plan is Shift Q in Bear Form.
+-- inside the Shift plan is Shift Q in Bear Form. Leave a key out to keep its button empty.
+-- Friendly spells go to the friend under the mouse, else your friendly target, else you: that's the
+-- game's mouseover and self cast, which /lazy turns on (Settings), not a macro.
 -- The highest known rank is used; unlearned spells are skipped and listed in chat.
 local _, ns = ...
 local S = ns.ActionBars.SLOT
@@ -22,18 +27,19 @@ ns.ActionBars.CLASSES.DRUID = {
     Z = "Faerie Fire",  X = "Innervate",  C = "Barkskin",
   },
   -- Z is Faerie Fire in every form (it works in Cat and Bear and lowers armor).
-  -- Cat X: Shifting Power, the talent that replaced Tiger's Fury in Forever.
+  -- Cat X: Shifting Power, the talent that replaced Tiger's Fury. Cat C: the Cat version of Feral Charge
+  -- (talent) to jump in, else Dash.
   -- Fight, Cat Form (W/R turn into Ravage/Pounce while prowling)
   [S.FORM1] = {
     Q = "Shred",  W = { normal = "Claw", stealth = "Ravage" },  R = { normal = "Rake", stealth = "Pounce" },  T = "Rip",
     A = "Prowl",  G = "Ferocious Bite",
-    Z = "Faerie Fire",  X = "Shifting Power",  C = "Dash",
+    Z = "Faerie Fire",  X = "Shifting Power",  C = { "Feral Charge", "Dash" },
   },
   -- Fight, prowling (only if the client swaps bars for Prowl)
   [S.FORM2] = {
     Q = "Shred",  W = { "Ravage", "Claw" },  R = { "Pounce", "Rake" },  T = "Rip",
     A = "Prowl",  G = "Ferocious Bite",
-    Z = "Faerie Fire",  X = "Shifting Power",  C = "Dash",
+    Z = "Faerie Fire",  X = "Shifting Power",  C = { "Feral Charge", "Dash" },
   },
   -- Bear keys do the warrior's Defensive Stance jobs: Q Heroic Strike -> Maul, W Sunder Armor -> Lacerate,
   -- R Revenge -> Swipe, T Shield Slam -> Primal Bite. Demoralizing Roar is on Ctrl T, like the warrior's shouts.
@@ -43,22 +49,28 @@ ns.ActionBars.CLASSES.DRUID = {
     A = "Bash",  G = "Growl",
     Z = "Faerie Fire",  X = "Enrage",  C = "Feral Charge",
   },
-  -- Caster heals don't work in Cat or Bear, so there Shift Q and T cast the form's own spell.
+  -- Heals and the dispel leave Cat or Bear and cast in one press. Q (emergency): Nature's Swiftness +
+  -- Healing Touch in one press (the Restoration talent; else plain Healing Touch); in Cat Barkskin (it works
+  -- in every form in Forever), in Bear Frenzied Regeneration. W in Cat: Cower, in Bear: Barkskin.
   -- Shift: heal, defend, control
   [S.SHIFT] = {
-    Q = "Healing Touch",  W = "Rejuvenation",  R = "Regrowth",  T = "Entangling Roots",  G = { "Remove Curse", "Abolish Poison", "Cure Poison" },
-    [S.FORM1] = { Q = "Cower" },                                           -- Cat: drop threat
-    [S.FORM2] = { Q = "Cower" },                                           -- prowling
-    [S.FORM3] = { Q = "Frenzied Regeneration",  T = "Challenging Roar" },  -- Bear: heal yourself, taunt all
+    Q = { lines = { "Nature's Swiftness", "Healing Touch" }, dropForm = true },
+    W = { "Rejuvenation", dropForm = true },  R = { "Regrowth", dropForm = true },
+    T = { "Entangling Roots", dropForm = true },  G = { "Remove Curse", "Abolish Poison", "Cure Poison", dropForm = true },
+    [S.FORM1] = { Q = "Barkskin",  W = "Cower" },                                            -- Cat
+    [S.FORM2] = { Q = "Barkskin",  W = "Cower" },                                            -- prowling
+    [S.FORM3] = { Q = "Frenzied Regeneration",  W = "Barkskin",  T = "Challenging Roar" },  -- Bear: heal yourself, taunt all
   },
   -- Resurrects are on the mouse: Shift+Middle Revive, Ctrl+Middle Rebirth on a party frame
   -- (RaidFrames/ClickCasting/Druid.lua).
-  -- Ctrl: buffs, utility (T: Nature's Grasp, Bear T: Demoralizing Roar, a shout like the warrior's; Cat R: Track Humanoids)
+  -- Ctrl Q is one travel key: Aquatic Form in water, Cat Form indoors, Travel Form outdoors; Dash in Cat.
+  -- Ctrl: buffs, utility (T: Nature's Grasp, Bear T: Demoralizing Roar; Cat R: Track Humanoids)
   [S.CTRL] = {
-    Q = "Aquatic Form",  W = "Mark of the Wild",  R = "Thorns",  T = "Nature's Grasp",
-    [S.FORM1] = { R = "Track Humanoids" },  -- Cat
-    [S.FORM2] = { R = "Track Humanoids" },  -- prowling
-    [S.FORM3] = { T = "Demoralizing Roar" },  -- Bear
+    Q = { clauses = { "[swimming] Aquatic Form", "[indoors] Cat Form", "[outdoors] Travel Form", "Cat Form" } },
+    W = { "Mark of the Wild", dropForm = true },  R = { "Thorns", dropForm = true },  T = "Nature's Grasp",
+    [S.FORM1] = { Q = "Dash",  R = "Track Humanoids" },  -- Cat
+    [S.FORM2] = { Q = "Dash",  R = "Track Humanoids" },  -- prowling
+    [S.FORM3] = { T = "Demoralizing Roar" },             -- Bear
   },
   -- Modes: forms
   [S.MODES] = {

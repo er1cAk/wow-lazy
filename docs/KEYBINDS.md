@@ -43,17 +43,19 @@ Z X C sit on the bottom-row bar, which the game doesn't swap for forms. Where a 
 | **A** | interrupt / stealth | | |
 | **G** | execute / taunt | dispel / cleanse | Hearthstone |
 | **Z** | pull | | |
-| **X** | cooldown | | |
+| **X** | cooldown (+ burst racial in the same press) | | |
 | **C** | mobility (gap closer / escape) | | |
 | **1 2 3** | forms / stances / auras / aspects / totems / pets | target self, party 1–2 | pet attack, follow, stay |
-| **V B** | racials (combat, utility) | | |
+| **V B** | racials (combat, utility; warlock: burst racial on B) | | |
 | **4 5** | items: potions | target party 3–4 | pet ability 1–2 |
 | **Z X C V** (items) | | combat items | food, elixirs, everyday items |
 | **A** (extra) | | | interact (loot, talk, pick up) |
 | **B** (extra) | | character panel | all bags |
 | **E S D F** | move forward, left, back, right | | |
 
-When you change form or stance (Cat, Bear, Battle, Defensive, Berserker, rogue Stealth), the Fight keys change, and each key keeps its job: W is Claw in Cat Form and Lacerate in Bear Form. Shift and Ctrl stay the same, except a few keys where the form can't cast the caster spell and gets its own: a druid's Shift Q is Healing Touch, Cower in Cat and Frenzied Regeneration in Bear. Prowl doesn't get its own bar in Forever, so Cat W and R are small macros that cast Ravage and Pounce while you're prowling.
+When you change form or stance (Cat, Bear, Battle, Defensive, Berserker, rogue Stealth), the Fight keys change, and each key keeps its job: W is Claw in Cat Form and Lacerate in Bear Form. Shift and Ctrl stay the same, except a few keys where the form can't cast the caster spell and gets its own: a druid's Shift Q is Nature's Swiftness + Healing Touch, Barkskin in Cat and Frenzied Regeneration in Bear. A caster heal or buff with no form version leaves the form and casts in the same press.
+
+With the game's mouseover cast on (`/lazy settings` turns it on), every key casts on the unit under your mouse, on the world or on a party frame, else on your target, else on you for a helpful spell. Prowl doesn't get its own bar in Forever, so Cat W and R are small macros that cast Ravage and Pounce while you're prowling.
 
 Every class, key by key: [CLASSES.md](CLASSES.md). How to fight with it: [play/](play/README.md). Why it's built this way: [DESIGN.md](DESIGN.md).
 

@@ -48,15 +48,30 @@ def spell_data():
     return data
 
 
-def names_in(entry):
-    """Spell names in a plan entry: a name, a list of fallbacks, or { normal, stealth }."""
-    if entry is None:
+def split_cond(s):
+    """"[stance:3][combat] Pummel" -> ("[stance:3][combat]", "Pummel")."""
+    m = re.match(r"^\s*((?:\[[^\]]*\])*)\s*(.*?)\s*$", s)
+    return m.group(1), m.group(2)
+
+
+def names_in(entry, cond=""):
+    """(name, condition, role) for each spell in a plan entry. role "key": cast by the key; "needs": a
+    spell you must also know for that choice (it only has to exist). Entries: see Modules/ActionBars/Macros.lua."""
+    if entry is None or entry is False or entry is True:
         return []
     if isinstance(entry, str):
-        return [entry]
-    if isinstance(entry, dict):
-        return names_in(entry.get("normal")) + names_in(entry.get("stealth"))
-    return [n for e in entry for n in names_in(e)]
+        c, name = split_cond(entry)
+        return [(name, cond + c, "key")]
+    if isinstance(entry, list):
+        return [n for e in entry for n in names_in(e, cond)]
+    out = []
+    if entry.get("needs"):
+        out.append((entry["needs"], cond, "needs"))
+    for k in ("normal", "stealth", "lines", "clauses", "_list"):
+        out += names_in(entry.get(k), cond)
+    if "spell" in entry:
+        out += names_in(entry["spell"], cond + entry.get("cond", ""))
+    return out
 
 
 def check_names(spells):
@@ -72,9 +87,9 @@ def check_names(spells):
                         errors.append(f"{rel(path)}: {bar} {key}: form tables only go inside SHIFT or CTRL, for a form the class has")
                         continue
                     for k, e in entry.items():
-                        uses += [(f"{bar} {key} {k}", n, FORM_BARS[token][key]) for n in names_in(e)]
+                        uses += [(f"{bar} {key} {k}", n, FORM_BARS[token][key], c, role) for n, c, role in names_in(e)]
                 else:
-                    uses += [(f"{bar} {key}", n, forms) for n in names_in(entry)]
+                    uses += [(f"{bar} {key}", n, forms, c, role) for n, c, role in names_in(entry)]
         check_uses(path, token, uses, spells)
     for path in sorted(glob.glob(os.path.join(ROOT, "Modules/RaidFrames/ClickCasting/*.lua"))):
         src = open(path, encoding="utf-8").read()
@@ -82,7 +97,7 @@ def check_names(spells):
         uses = []
         for m in re.finditer(r'button = "(\w+)",\s*mods = "([\w-]*)",\s*spell = ', src):
             entry = parse_value(src, m.end())[0]
-            uses += [(f"{m.group(2) or 'plain'} {m.group(1)}", n, None) for n in names_in(entry)]
+            uses += [(f"{m.group(2) or 'plain'} {m.group(1)}", n, None, c, role) for n, c, role in names_in(entry)]
         check_uses(path, token, uses, spells)
 
 
@@ -91,11 +106,15 @@ def check_uses(path, token, uses, spells):
     if known is None:
         errors.append(f"{rel(path)}: no Spells file for {token} (run tools/gen_spells.py)")
         return
-    for where, name, forms in uses:
+    for where, name, forms, cond, role in uses:
         if name not in known:
             errors.append(f"{rel(path)}: {where}: \"{name}\" isn't a {token.lower()} spell in Forever's data")
+        elif role == "needs":
+            continue  # only has to exist (a talent of the spec the choice belongs to)
         elif known[name]["passive"]:
             errors.append(f"{rel(path)}: {where}: \"{name}\" is passive, so the key would do nothing")
+        elif forms is not None and re.search(r"stance|bonusbar|form", cond):
+            continue  # the macro condition already limits it to the stance or form it needs
         elif forms is not None:
             dead = [f for f in forms if f in known[name]["notIn"]]
             if dead:

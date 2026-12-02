@@ -13,6 +13,8 @@ Same key, same job, on every class and in every form. Every button sits at its k
 
 The Fight bar changes with your form or stance. Shift and Ctrl stay the same, except a key a form gives its own spell (in brackets).
 
+How to read a key: `A / B` the first one you know · `a + b` one press tries a, then b (b fires when a can't, or both when a is off the global cooldown) · `[...]` a macro condition (`[combat]` in combat, `[stance:3]` Berserker Stance, `[swimming]`...) · (leaves the form) drops Cat or Bear and casts in the same press · X also casts your race's burst racial. Friendly spells go to the friend under the mouse, else your friendly target, else you (the game's mouseover and self cast, set by `/lazy`).
+
 ## Druid
 
 | Key | Job | caster | Cat Form | prowling | Bear Form |
@@ -25,10 +27,10 @@ The Fight bar changes with your form or stance. Shift and Ctrl stay the same, ex
 | **G** | execute / taunt | Hurricane | Ferocious Bite | Ferocious Bite | Growl |
 | **Z** | pull | Faerie Fire | Faerie Fire | Faerie Fire | Faerie Fire |
 | **X** | cooldown | Innervate | Shifting Power | Shifting Power | Enrage |
-| **C** | mobility | Barkskin | Dash | Dash | Feral Charge |
+| **C** | mobility | Barkskin | Feral Charge / Dash | Feral Charge / Dash | Feral Charge |
 
-**Shift +** Q Healing Touch (Cat Form, prowling: Cower · Bear Form: Frenzied Regeneration) · W Rejuvenation · R Regrowth · T Entangling Roots (Bear Form: Challenging Roar) · G Remove Curse / Abolish Poison / Cure Poison  
-**Ctrl +** Q Aquatic Form · W Mark of the Wild · R Thorns (Cat Form, prowling: Track Humanoids) · T Nature's Grasp (Bear Form: Demoralizing Roar) · G Hearthstone  
+**Shift +** Q Nature's Swiftness + Healing Touch (leaves the form) (Cat Form, prowling: Barkskin · Bear Form: Frenzied Regeneration) · W Rejuvenation (leaves the form) (Cat Form, prowling: Cower · Bear Form: Barkskin) · R Regrowth (leaves the form) · T Entangling Roots (leaves the form) (Bear Form: Challenging Roar) · G Remove Curse / Abolish Poison / Cure Poison (leaves the form)  
+**Ctrl +** Q [swimming] Aquatic Form ; [indoors] Cat Form ; [outdoors] Travel Form ; Cat Form (Cat Form, prowling: Dash) · W Mark of the Wild (leaves the form) · R Thorns (leaves the form) (Cat Form, prowling: Track Humanoids) · T Nature's Grasp (Bear Form: Demoralizing Roar) · G Hearthstone  
 **Modes** 1 Cat Form · 2 Dire Bear Form / Bear Form · 3 Moonkin Form / Travel Form · V/B racials
 
 ## Hunter
@@ -165,26 +167,28 @@ The Fight bar changes with your form or stance. Shift and Ctrl stay the same, ex
 | **W** | builder | Heroic Strike | Sunder Armor | Heroic Strike |
 | **R** | second attack | Rend | Revenge | Whirlwind |
 | **T** | finisher | Mortal Strike / Bloodthirst / Shield Slam | Shield Slam / Bloodthirst / Mortal Strike | Bloodthirst / Mortal Strike |
-| **A** | interrupt / stealth | Shield Bash | Shield Bash | Pummel |
-| **G** | execute / taunt | Execute | Taunt | Execute |
+| **A** | interrupt / stealth | [equipped:Shields,nostance:3] Shield Bash ; [stance:3] Pummel ; Berserker Stance | [equipped:Shields,nostance:3] Shield Bash ; [stance:3] Pummel ; Berserker Stance | [equipped:Shields,nostance:3] Shield Bash ; [stance:3] Pummel ; Berserker Stance |
+| **G** | execute / taunt | Execute + Victory Rush | Taunt | Execute + Victory Rush |
 | **Z** | pull | Shoot Bow / Shoot Gun / Shoot Crossbow / Throw | Shoot Bow / Shoot Gun / Shoot Crossbow / Throw | Shoot Bow / Shoot Gun / Shoot Crossbow / Throw |
-| **X** | cooldown | Bloodrage | Bloodrage | Recklessness / Bloodrage |
-| **C** | mobility | Charge | — | Intercept |
+| **X** | cooldown | Sweeping Strikes / Death Wish / Bloodrage | Bloodrage | Recklessness / Death Wish / Bloodrage |
+| **C** | mobility | Charge + [combat] Bloodrage | Battle Stance | [combat] Bloodrage + Intercept |
 
-**Shift +** Q Last Stand / Victory Rush · W Shield Block · R Shield Wall · T Intimidating Shout / Hamstring · G Berserker Rage  
+**Shift +** Q Last Stand / Victory Rush · W Shield Block · R Shield Wall · T Intimidating Shout / Hamstring (Defensive Stance: Challenging Shout) · G Berserker Rage  
 **Ctrl +** Q — · W Battle Shout · R Demoralizing Shout · T Thunder Clap · G Hearthstone  
 **Modes** 1 Battle Stance · 2 Defensive Stance · 3 Berserker Stance · V/B racials
 
-## Racials (V combat · B utility)
+## Racials (X burst · V defensive / escape · B utility)
 
-| Race | V | B |
-|---|---|---|
-| Dwarf | Stoneform | Find Treasure |
-| Gnome | Eureka! | Escape Artist |
-| Human | Will to Survive | Perception |
-| NightElf | Elune's Light | Shadowmeld |
-| Orc | Blood Fury | Shatter Curse |
-| Skyborne | Walk on Air | Read Leyline / Skysight |
-| Tauren | War Stomp | — |
-| Troll | Berserking | Rapid Regeneration |
-| Undead | Will of the Forsaken | Cannibalize |
+The burst racial fires with your X cooldown in one press (a class that keeps X for something else gets it on B).
+
+| Race | with X | V | B |
+|---|---|---|---|
+| Dwarf | — | Stoneform | Find Treasure |
+| Gnome | Eureka! | Escape Artist | — |
+| Human | — | Will to Survive | Perception |
+| NightElf | Elune's Light | Shadowmeld | — |
+| Orc | Blood Fury | Shatter Curse | — |
+| Skyborne | — | Walk on Air | Read Leyline / Skysight |
+| Tauren | — | War Stomp | — |
+| Troll | Berserking | Rapid Regeneration | — |
+| Undead | — | Will of the Forsaken | Cannibalize |

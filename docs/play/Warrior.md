@@ -7,39 +7,39 @@ Before you go: **Ctrl W** Battle Shout.
 ## Arms (Battle Stance, levelling)
 
 1. **Before:** **1** Battle Stance, **Ctrl W** Battle Shout.
-2. **Open:** **C** Charge (gives rage and stuns briefly). Can't charge? **Z** Shoot.
+2. **Open:** **C** Charge (gives rage and stuns briefly); press **C** again in the fight for Bloodrage. Can't charge? **Z** Shoot.
 3. **Loop:**
    - **R** Rend once (bleed).
    - **T** Mortal Strike whenever it's ready.
    - **Q** Overpower when it lights up (the mob dodged).
    - **W** Heroic Strike when you have spare rage.
-4. **Mob below 20% health:** **G** Execute.
-5. **Need rage now:** **X** Bloodrage.
-6. **Mob casting:** **A** Shield Bash (needs a shield).
+4. **Finish:** **G** Execute below 20% health; any other time **G** is Victory Rush (after a kill: a hit that heals you).
+5. **Cooldown:** **X** Sweeping Strikes (Arms talent) or Death Wish (Fury talent), else Bloodrage. An Orc's Blood Fury or a Troll's Berserking fires with it.
+6. **Mob casting:** **A** Shield Bash with a shield; without one, **A** switches you to Berserker, **A** again Pummels.
 
 ## Protection (Defensive Stance, tank)
 
-1. **Pull:** **Z** Shoot, or **1** Battle → **C** Charge → **2** Defensive.
+1. **Pull:** **Z** Shoot, or **C** (switches you to Battle) → **C** Charge → **2** Defensive.
 2. **Grab them:** **Ctrl T** Thunder Clap and **Ctrl R** Demoralizing Shout on groups.
 3. **Loop:**
    - **T** Shield Slam when ready.
    - **R** Revenge when it lights up.
    - **W** Sunder Armor otherwise (holds the mob on you).
    - **Q** Heroic Strike with spare rage.
-4. **A mob leaves you:** **G** Taunt.
+4. **A mob leaves you:** **G** Taunt; several at once: **Shift T** Challenging Shout (in Defensive).
 5. **Mob casting:** **A** Shield Bash.
 
 ## Fury (Berserker Stance)
 
-**3** Berserker, **C** Intercept in, **T** Bloodthirst when ready, **R** Whirlwind, **W** Heroic Strike (or **Q** Cleave on groups), **G** Execute below 20%, **A** Pummel to interrupt, **X** Recklessness on hard fights.
+**3** Berserker, **C** Intercept in (with Bloodrage in the same press once you're fighting), **T** Bloodthirst when ready, **R** Whirlwind, **W** Heroic Strike (or **Q** Cleave on groups), **G** Execute below 20% (else Victory Rush), **A** Pummel to interrupt, **X** Recklessness or Death Wish on hard fights.
 
 ## In trouble
 
 - **Shift W** Shield Block, **Shift R** Shield Wall (big cooldown).
 - **Shift Q** Victory Rush right after a kill: a hit that heals you. With the Last Stand talent, this key is Last Stand (extra health for a while).
-- **Shift T** Intimidating Shout: mobs run in fear.
+- **Shift T** Intimidating Shout: mobs run in fear (mouse over an add to aim it).
 - **Shift G** Berserker Rage: breaks fear.
-- Racials on **V** / **B**.
+- **V** your racial: Orc Shatter Curse, Troll Rapid Regeneration, Human Will to Survive, Dwarf Stoneform, Undead Will of the Forsaken, Tauren War Stomp.
 
 ## After the fight
 

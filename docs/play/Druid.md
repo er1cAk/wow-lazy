@@ -2,7 +2,11 @@
 
 Forms on **1** Cat · **2** Bear · **3** Moonkin (or Travel). Press the form key and the Fight keys change; every key keeps its job.
 
-Buffs before you go: **Ctrl W** Mark of the Wild, **Ctrl R** Thorns, **Ctrl T** Nature's Grasp (the next mob that hits you is rooted; works in every form, in Bear Ctrl T is Demoralizing Roar). **Ctrl Q** Aquatic Form for water. Omen of Clarity is always on in Forever; nothing to press.
+Buffs before you go: **Ctrl W** Mark of the Wild, **Ctrl R** Thorns, **Ctrl T** Nature's Grasp (the next mob that hits you is rooted; works in every form, in Bear Ctrl T is Demoralizing Roar). Omen of Clarity is always on in Forever; nothing to press.
+
+**Ctrl Q** is your one travel key: Aquatic Form in water, Cat Form indoors, Travel Form outdoors; in Cat it's Dash.
+
+**Heals, buffs and the dispel leave Cat or Bear by themselves** and cast in the same press, on the friend under your mouse, else your friendly target, else you. No form key first.
 
 **Z** is Faerie Fire in every form: it pulls and lowers the target's armor.
 
@@ -19,8 +23,9 @@ Cat builds **combo points** (dots on the target) and spends them.
    - **G** Ferocious Bite to finish one that's low.
    - Behind the target? **Q** Shred hits harder than Claw.
 4. **Out of energy:** **X** Shifting Power (talent) turns mana into energy, or wait a second.
-5. **Running away mob:** **Z** Faerie Fire, **C** Dash to catch it.
-6. **Too much threat in a group:** **Shift Q** Cower (in Cat, Shift Q is Cower instead of Healing Touch). **Ctrl R** in Cat tracks humanoids.
+5. **Running away mob:** **Z** Faerie Fire, **C** Feral Charge (the Cat version, talent) or Dash to catch it. **Ctrl Q** is Dash in Cat.
+6. **Too much threat in a group:** **Shift W** Cower. **Ctrl R** in Cat tracks humanoids.
+7. **Taking a beating:** **Shift Q** Barkskin (works in Cat now), or **Shift R** Regrowth: leaves Cat and heals in one press, **1** back to Cat.
 
 Tiger's Fury is gone in Forever; its talent replacement Shifting Power sits on **X**.
 
@@ -37,7 +42,7 @@ Bear builds **rage** by hitting and being hit. The keys do what they do on a war
    - **Q** Maul with spare rage.
 4. **A mob runs off to someone else:** **G** Growl; several at once: **Shift T** Challenging Roar.
 5. **Mob casting:** **A** Bash.
-6. **Low health:** **Shift Q** Frenzied Regeneration (in Bear, Shift Q heals you without leaving the form).
+6. **Low health:** **Shift Q** Frenzied Regeneration (heals you without leaving Bear), **Shift W** Barkskin.
 
 ## Balance (caster damage)
 
@@ -46,7 +51,7 @@ Stay in caster form, or **3** Moonkin if you have it.
 1. **Pull:** **Q** Starfire (slow, big) or **Z** Faerie Fire.
 2. **Loop:** **R** Moonfire, **T** Insect Swarm, then **W** Wrath until it dies.
 3. **Many mobs:** **G** Hurricane.
-4. **Mob coming close:** **Shift T** Entangling Roots, step back, keep casting.
+4. **Mob coming close:** **Shift T** Entangling Roots (mouse over an add to root it without losing your target), step back, keep casting. **A** Hibernate puts a beast or dragonkin to sleep.
 5. **Low mana:** **X** Innervate. Getting hit: **C** Barkskin.
 
 ## Restoration (healer)
@@ -63,11 +68,11 @@ Heal with the **mouse on party frames** (no targeting needed):
 | Shift + Middle | Revive (after the fight) |
 | Ctrl + Middle | Rebirth (during the fight) |
 
-Solo or no frames? **Shift W** Rejuvenation, **Shift R** Regrowth, **Shift Q** Healing Touch on yourself or your target. **Shift 1** targets you, **Shift 2–5** your party.
+Solo or no frames? Keys work the same with the mouse over a party member's character or frame: **Shift W** Rejuvenation, **Shift R** Regrowth, **Shift Q** Nature's Swiftness + Healing Touch in one press (instant big heal; plain Healing Touch without the talent). No friend under the mouse or targeted: on you. **Shift 1** targets you, **Shift 2–5** your party.
 
 ## In trouble (any spec)
 
-Leave form and heal: **Shift W** Rejuvenation, **Shift R** Regrowth, then back with **1** or **2**. Racials on **V** / **B** (Tauren: V War Stomp stuns everyone around you).
+**Shift W** Rejuvenation or **Shift R** Regrowth leave the form and heal in one press; **1** or **2** to go back. **V** your racial (Tauren War Stomp stuns everyone around you, Night Elf Shadowmeld drops aggro). A Night Elf's Elune's Light fires with **X**.
 
 ## After the fight
 
