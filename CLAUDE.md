@@ -43,8 +43,11 @@ Erik's personal plug-and-play UI setup for WoW: Forever. Goal: install on any co
 | `README.md` | User-facing description, structure, usage, limitations, known issues, roadmap. |
 | `CHANGELOG.md` | Version history. |
 | `assets/logo.svg`, `Media/Logo.tga` | Logo (original design: stone keycap dozing by a campfire, gold frame). The SVG is the source and the README image (not packaged); the 64×64 TGA is the AddOns-list icon (`## IconTexture: Interface\AddOns\wow-lazy\Media\Logo`), rendered from the SVG with `rsvg-convert -w 64` then ImageMagick `convert ... -compress none Media/Logo.tga`. |
-| `tools/gen_spells.py` | Builds `Modules/ActionBars/Spells/` from wago.tools CSVs of one build (`BUILD` at the top; tables cached in `tools/.cache/<build>/`, gitignored; downloads missing ones when online). Data rules it relies on are under "Forever data" below. |
-| `tools/check.py` | What CI runs (`.github/workflows/check.yml`, every PR and push to main): class-file and click-casting names exist in `Spells/<Class>.lua`, no passive spell on a key, `docs/CLASSES.md` up to date, a Fight bar spell can be cast in that bar's form or stance (`-v` lists shared-bar spells blocked in some form), `.toc` lists every Lua file and nothing missing, `luac -p` on all Lua (CI installs lua5.1; locally `texlua` can stand in). Run it before pushing. |
+| `data/forever/<build>/*.csv` | **Forever's client tables** (wago.tools CSV exports of one build, `<Table>.<build>.csv`), stored in the repo, not packaged. The only spell source; see "Forever database" below. |
+| `data/forever/README.md` | Each stored table, its key columns and joins, how to look things up, how to add a table or a new build, tables still wanted. |
+| `tools/db.py` | Lookups in the stored tables: `spell <name\|ID> [--like] [--all]` (IDs, level, skill line, class, race mask, talent, forms it can't be cast in, in Lazy's `Spells/`?), `rows <Table> Col=val ...`, `tables`. Reuses `gen_spells.py`'s rules. |
+| `tools/gen_spells.py` | Builds `Modules/ActionBars/Spells/` from `data/forever/<build>/` (`BUILD` at the top; downloads a missing table only when online, which the Claude sandbox isn't). Data rules it relies on are under "Forever data" below. |
+| `tools/check.py` | What CI runs (`.github/workflows/check.yml`, every PR and push to main): class-file and click-casting names exist in `Spells/<Class>.lua`, no passive spell on a key, `docs/CLASSES.md` up to date, a Fight bar spell can be cast in that bar's form or stance (`-v` lists shared-bar spells blocked in some form), `.toc` lists every Lua file and nothing missing, `Spells/` matches what `gen_spells.py` makes from `data/forever/` (no hand edits, no drift), `luac -p` on all Lua (CI installs lua5.1; locally `texlua` can stand in). Run it before pushing. |
 | `tools/gen_classes_md.py` | Writes `docs/CLASSES.md`; exposes `parse_value`, `class_plans`, `render` for `check.py`. |
 | `.pkgmeta` | Packaging (what's left out of the zip). |
 | `.github/workflows/release.yml`, `release-please-config.json`, `.release-please-manifest.json` | release-please: on push to main keeps a release PR (next semver + CHANGELOG from Conventional Commits); merging it tags, creates the release, calls the build. |
@@ -78,6 +81,15 @@ Create `Modules/<Name>/` with a data file and a logic file calling `ns.RegisterM
 - Prefer one small file per variant (class, race, ...) over one big table, so each can be reviewed alone.
 - Every spell name in a class or click-casting file must exist in `Spells/<Class>.lua` and not be passive (`tools/check.py`, CI). Bear keys mirror the warrior's Defensive Stance (Q Maul, W Lacerate, R Swipe, T Primal Bite); Z is Faerie Fire in every druid form (Erik tested: it works in Cat/Bear and lowers armor). Resurrects are click casts: Shift+Middle out of combat, Ctrl+Middle combat res (druid Rebirth).
 
+## Forever database: the only source (Erik's rule)
+
+- Every spell fact (name, rank, level, talent, racial, class, forms, passive) comes from Forever's client tables in `data/forever/<build>/`. Look it up with `python3 tools/db.py` before writing a class, race or click-casting file, a play guide or an answer about Forever.
+- Never use Classic Era, Season of Discovery, TBC or retail sources (Wowhead classic/retail, wikis, pre-launch guides, memory) as a source: Forever differs (renamed, removed and new spells). Erik wants it right, not close.
+- Not in the tables = not in Forever for Lazy. Say so; don't fill the gap. A spell in the tables can still be unobtainable (AcquireMethod 3, hidden, a rune); flag it for an in-game check.
+- What Erik sees in game overrides the tables. Write it here (e.g. Faerie Fire works in Cat/Bear).
+- UI, CVars, bindings and Lua API: the Gethe/wow-ui-source `forever` branch, Forever's own UI code.
+- A table that isn't stored: ask Erik to attach it (the sandbox gets 403 from wago.tools); steps and the wanted list are in `data/forever/README.md`. Same build as the rest.
+
 ## Forever data (learned building gen_spells.py, build 1.60.1.71139)
 
 - Forever's client is Mainline-based (game type "camelot" in the UI source; Gethe/wow-ui-source branch `forever` has the exact UI for each build). Settings and bindings can be looked up there (e.g. class-coloured nameplates are `nameplateShowClassColor` / `nameplateShowFriendlyClassColor`; `ShowClassColorInNameplate` doesn't exist).
@@ -96,7 +108,7 @@ Create `Modules/<Name>/` with a data file and a logic file calling `ns.RegisterM
 
 ## Open work / ideas
 
-- **Spell data from Forever's client: done** (`tools/gen_spells.py`, `Spells/`, CI check, all 9 class files, click casting and play guides rebuilt; Rogue and Warlock guides added). Follow-ups: mount keys from the mount journal; new spells not on keys yet because their job needs an in-game look (e.g. Wild Growth, Swiftmend for druid; Penance, Prayer of Mending; Riptide, Call of the Elements; Ice Lance, Frostfire Bolt, Arcane Blast; Mutilate, Shank, Death Mark; Black Arrow, Sniper Shot; Hammer of the Righteous, Holy Wrath); racial names could be checked the same way (racial skill lines, e.g. 124 Tauren Racial, 2980 Skyborne Racial). A `Spell` table export (descriptions) would help place unknown spells.
+- **Spell data from Forever's client: done** (`tools/gen_spells.py`, `Spells/`, CI check, all 9 class files, click casting and play guides rebuilt; Rogue and Warlock guides added). Follow-ups: mount keys from the mount journal; new spells not on keys yet because their job needs an in-game look (e.g. Wild Growth, Swiftmend for druid; Penance, Prayer of Mending; Riptide, Call of the Elements; Ice Lance, Frostfire Bolt, Arcane Blast; Mutilate, Shank, Death Mark; Black Arrow, Sniper Shot; Hammer of the Righteous, Holy Wrath); racial names could be checked the same way (racial skill lines, e.g. 124 Tauren Racial, 2980 Skyborne Racial). Tables still wanted to place them (Spell descriptions, SpellCooldowns, SpellCategories, ChrRaces) are listed in `data/forever/README.md`.
 - After that: `docs/GEAR.md` (slots, armor, weapons per class); optional TBC Anniversary support (interface 20505, Edit Mode since 2.5.6, needs its own class data folder).
 - Fix spell names and slot numbers after first in-game test.
 - Verify in game: `C_EditMode` and `C_ClickBindings` exist in Forever; `combinedBags` CVar; preset offset in `SetActiveLayout`; Action Targeting CVar name.

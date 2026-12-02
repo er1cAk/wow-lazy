@@ -1,0 +1,2 @@
+# GitHub collapses the stored client tables in diffs
+data/forever/**/*.csv linguist-generated=true

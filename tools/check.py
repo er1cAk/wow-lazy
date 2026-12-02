@@ -10,7 +10,9 @@
 # 3. docs/CLASSES.md matches the class files (rerun tools/gen_classes_md.py if not).
 # 4. wow-lazy.toc lists every Lua file, and every file it lists exists.
 # 5. Every Lua file parses (needs luac5.1 or luac; skipped with a note if neither is installed).
-import glob, os, re, shutil, subprocess, sys
+# 6. Modules/ActionBars/Spells/ is what tools/gen_spells.py makes from the stored Forever tables
+#    (data/forever/<build>/), so the spell data can't drift from Forever's own.
+import contextlib, glob, io, os, re, shutil, subprocess, sys, tempfile
 
 TOOLS = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.normpath(os.path.join(TOOLS, ".."))
@@ -142,6 +144,24 @@ def check_toc():
                 errors.append(f"{rel(path)} isn't listed in wow-lazy.toc, so the game never loads it")
 
 
+def check_spells_generated():
+    import gen_spells
+    data = os.path.join(ROOT, "data", "forever", gen_spells.BUILD)
+    have = {os.path.basename(p).split(".")[0] for p in glob.glob(os.path.join(data, "*.csv"))}
+    missing = [t for t in gen_spells.TABLES + gen_spells.SHAPESHIFT_TABLES + gen_spells.TRAIT_TABLES if t not in have]
+    if missing:
+        errors.append(f"data/forever/{gen_spells.BUILD}/ lacks {', '.join(missing)} (see data/forever/README.md)")
+        return
+    ours = os.path.join(ROOT, "Modules", "ActionBars", "Spells")
+    with tempfile.TemporaryDirectory() as out:
+        with contextlib.redirect_stdout(io.StringIO()):
+            gen_spells.generate(gen_spells.BUILD, data, out)
+        for name in sorted(set(os.listdir(out)) | set(os.listdir(ours))):
+            a, b = os.path.join(out, name), os.path.join(ours, name)
+            if not os.path.exists(b) or not os.path.exists(a) or open(a, encoding="utf-8").read() != open(b, encoding="utf-8").read():
+                errors.append(f"Modules/ActionBars/Spells/{name} doesn't match Forever's tables: run python3 tools/gen_spells.py")
+
+
 def check_lua_syntax():
     luac = shutil.which("luac5.1") or shutil.which("luac")
     files = [p for d in ("Core", "Lib", "Modules") for p in glob.glob(os.path.join(ROOT, d, "**/*.lua"), recursive=True)]
@@ -157,6 +177,7 @@ def check_lua_syntax():
 if __name__ == "__main__":
     check_names(spell_data())
     check_classes_md()
+    check_spells_generated()
     check_toc()
     check_lua_syntax()
     for e in errors:

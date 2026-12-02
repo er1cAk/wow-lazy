@@ -2,6 +2,7 @@ package-as: wow-lazy
 
 ignore:
   - docs
+  - data
   - assets
   - tools
   - CLAUDE.md
