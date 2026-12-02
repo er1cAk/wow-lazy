@@ -2,7 +2,7 @@
 
 Forms on **1** Cat · **2** Bear · **3** Moonkin (or Travel). Press the form key and the Fight keys change; every key keeps its job.
 
-Buffs before you go: **Ctrl W** Mark of the Wild, **Ctrl R** Thorns. **Ctrl Q** Aquatic Form for water. Omen of Clarity is always on in Forever; nothing to press.
+Buffs before you go: **Ctrl W** Mark of the Wild, **Ctrl R** Thorns, **Ctrl T** Nature's Grasp (the next mob that hits you is rooted; works in every form, in Bear Ctrl T is Demoralizing Roar). **Ctrl Q** Aquatic Form for water. Omen of Clarity is always on in Forever; nothing to press.
 
 **Z** is Faerie Fire in every form: it pulls and lowers the target's armor.
 

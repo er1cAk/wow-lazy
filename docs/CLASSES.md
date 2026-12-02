@@ -28,7 +28,7 @@ The Fight bar changes with your form or stance. Shift and Ctrl stay the same, ex
 | **C** | mobility | Barkskin | Dash | Dash | Feral Charge |
 
 **Shift +** Q Healing Touch (Cat Form, prowling: Cower · Bear Form: Frenzied Regeneration) · W Rejuvenation · R Regrowth · T Entangling Roots (Bear Form: Challenging Roar) · G Remove Curse / Abolish Poison / Cure Poison  
-**Ctrl +** Q Aquatic Form · W Mark of the Wild · R Thorns (Cat Form, prowling: Track Humanoids) · T — (Bear Form: Demoralizing Roar) · G Hearthstone  
+**Ctrl +** Q Aquatic Form · W Mark of the Wild · R Thorns (Cat Form, prowling: Track Humanoids) · T Nature's Grasp (Bear Form: Demoralizing Roar) · G Hearthstone  
 **Modes** 1 Cat Form · 2 Dire Bear Form / Bear Form · 3 Moonkin Form / Travel Form · V/B racials
 
 ## Hunter
