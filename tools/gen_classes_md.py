@@ -1,4 +1,5 @@
-# Generates docs/CLASSES.md from Modules/ActionBars/Classes/*.lua and Races/*.lua.
+# Generates docs/CLASSES.md (layout v2) from Layouts/V2/Classes/*.lua and Modules/ActionBars/Races/*.lua.
+# Layout v1 is frozen; its list is docs/CLASSES.md as released in 1.6.
 # Class and race files are keyed by physical key (Q = "Shred"), so this reads them the same way.
 # tools/check.py imports parse_value, class_plans and render from here.
 import re, glob, os, sys
@@ -55,28 +56,28 @@ def show(x):
     return s
 
 # Keyboard order, with each key's job.
-FIGHT = [("Q","opener"),("W","builder"),("R","second attack"),("T","finisher"),
-         ("A","interrupt / stealth"),("G","execute / taunt"),
-         ("Z","pull"),("X","cooldown"),("C","mobility")]
-SHIFT = [("Q","emergency"),("W","heal / defend 1"),("R","heal / defend 2"),("T","crowd control"),("G","dispel")]
-CTRL  = [("Q","mount / travel"),("W","buff 1"),("R","buff 2"),("T","food / water / conjure"),("G","Hearthstone")]
-MODES = ["1","2","3"]
+FIGHT = [("1","pull"),("2","cooldown"),("3","mobility"),("5","one more"),
+         ("Q","opener"),("W","builder"),("R","second attack"),("T","finisher"),
+         ("A","interrupt / stealth"),("G","execute / taunt")]
+SHIFT = [("Q","emergency"),("W","heal / defend 1"),("R","heal / defend 2"),("T","crowd control"),
+         ("G","cleanse"),("A","second cleanse")]
+CTRL  = [("Q","mount / travel"),("W","buff 1"),("R","buff 2"),("T","food / water / conjure")]
 
 def jobs(row): return " · ".join(f"{k} {j}" for k, j in row)
 
 def render(root):
     out = ["# Every class, every key\n",
-    "Generated from `Modules/ActionBars/Classes/*.lua` by `tools/gen_classes_md.py`. Don't edit by hand.\n",
+    "Layout v2 (`/lazy v2`). Generated from `Layouts/V2/Classes/*.lua` by `tools/gen_classes_md.py`. Don't edit by hand. Layout v1 (`/lazy`, `/lazy v1`) is frozen as released in 1.6: [its list](https://github.com/er1cAk/wow-lazy/blob/v1.6.0/docs/CLASSES.md).\n",
     "Same key, same job, on every class and in every form. Every button sits at its key's spot (see KEYBINDS.md).\n",
     "| Bar | Keys |\n|---|---|",
-    "| **Modes** (top) | 1 2 3 forms / stances / auras / aspects / totems / pets · V B racials |",
-    "| **Ctrl** | " + jobs(CTRL) + " |",
-    "| **Shift** | " + jobs(SHIFT) + " |",
-    "| **Fight** (bottom) | " + jobs(FIGHT) + " |\n",
-    "The Fight bar changes with your form or stance. Shift and Ctrl stay the same, except a key a form gives its own spell (in brackets).\n",
-    "How to read a key: `A / B` the first one you know · `a + b` one press tries a, then b (b fires when a can't, or both when a is off the global cooldown) · `[...]` a macro condition (`[combat]` in combat, `[stance:3]` Berserker Stance, `[swimming]`...) · (leaves the form) drops Cat or Bear and casts in the same press · X also casts your race's burst racial. Friendly spells go to the friend under the mouse, else your friendly target, else you (the game's mouseover and self cast, set by `/lazy`).\n"]
+    "| **Fight** | " + jobs(FIGHT) + " · 4 combat racial |",
+    "| **Shift** | " + jobs(SHIFT) + " · 1-5 your fight items |",
+    "| **Ctrl** | " + jobs(CTRL) + " · 1-5 pet bar |",
+    "| **Clicks** | no keys: what you set once between fights (auras, aspects, armors, pets), then the utility racial |\n",
+    "The Fight keys change with your form or stance. Shift and Ctrl stay the same, except a key a form gives its own spell (in brackets). The keyboard is for fighting: forms and stances are clicks on the game's stance bar, and the bottom row (Z X C V B) is the game's own.\n",
+    "How to read a key: `A / B` the first one you know · `a + b` one press tries a, then b (b fires when a can't, or both when a is off the global cooldown) · `[...]` a macro condition (`[combat]` in combat, `[stance:3]` Berserker Stance, `[swimming]`...) · (leaves the form) drops Cat or Bear and casts in the same press · 2 also casts your race's burst racial. Friendly spells go to the friend under the mouse, else your friendly target, else you (the game's mouseover and self cast, set by `/lazy`).\n"]
 
-    for path in sorted(glob.glob(os.path.join(root, "Modules/ActionBars/Classes/*.lua"))):
+    for path in sorted(glob.glob(os.path.join(root, "Layouts/V2/Classes/*.lua"))):
         src = open(path).read()
         out.append(f"## {os.path.basename(path)[:-4]}\n")
         plans = class_plans(src)
@@ -93,7 +94,7 @@ def render(root):
             v = plans.get(slot, ("", {}))[1]
             cells = []
             for k, _ in row:
-                cell = f"{k} {'Hearthstone' if slot == 'CTRL' and k == 'G' else show(v.get(k))}"
+                cell = f"{k} {show(v.get(k))}"
                 own = {}  # spell -> forms that cast it on this key
                 for form in sorted(f for f in v if f.startswith("FORM")):
                     if k in v[form]:
@@ -102,17 +103,17 @@ def render(root):
                     cell += " (" + " · ".join(f"{', '.join(fs)}: {sp}" for sp, fs in own.items()) + ")"
                 cells.append(cell)
             out.append(f"**{title}** " + " · ".join(cells) + "  ")
-        m = plans.get("MODES", ("", {}))[1]
-        out.append("**Modes** " + " · ".join(f"{k} {show(m.get(k))}" for k in MODES) + " · V/B racials\n")
+        clicks = plans.get("CLICKS", ("", []))[1]
+        out.append("**Clicks** " + (" · ".join(show(c) for c in clicks) if clicks else "—") + "\n")
 
-    out.append("## Racials (X burst · V defensive / escape · B utility)\n\n"
-               "The burst racial fires with your X cooldown in one press (a class that keeps X for something else gets it on B).\n\n"
-               "| Race | with X | V | B |\n|---|---|---|---|")
+    out.append("## Racials (burst with 2 · combat on 4 · utility a click)\n\n"
+               "The burst racial fires with your cooldown on 2 in one press (a class that keeps 2 for something else gets it on 5).\n\n"
+               "| Race | with 2 | 4 | click |\n|---|---|---|---|")
     for path in sorted(glob.glob(os.path.join(root, "Modules/ActionBars/Races/*.lua"))):
         src = open(path).read()
         m = re.search(r"RACES\.\w+ = ", src)
         r = parse_value(src, m.end())[0]
-        out.append(f"| {os.path.basename(path)[:-4]} | {show(r.get('burst'))} | {show(r.get('V'))} | {show(r.get('B'))} |")
+        out.append(f"| {os.path.basename(path)[:-4]} | {show(r.get('burst'))} | {show(r.get('combat'))} | {show(r.get('utility'))} |")
     return "\n".join(out) + "\n"
 
 if __name__ == "__main__":

@@ -1,4 +1,4 @@
--- Modules/ActionBars/Classes/Shaman.lua: shaman action bars. Edit this.
+-- Layouts/V1/Classes/Hunter.lua: hunter action bars, layout v1 (frozen as released in 1.6; new work goes into v2).
 -- Written the way the keys sit on the keyboard. Every class gives each key the same job:
 --   Fight   Q opener   W builder   R second attack   T finisher
 --           A interrupt / stealth   G execute / taunt
@@ -10,25 +10,26 @@
 -- (a different spell while stealthed). Leave a key out to keep its button empty.
 -- The highest known rank is used; unlearned spells are skipped and listed in chat.
 local _, ns = ...
-local S = ns.ActionBars.SLOT
+local L = ns.Layouts.v1
+local S = L.SLOT
 
-ns.ActionBars.CLASSES.SHAMAN = {
+L.CLASSES.HUNTER = {
   -- Fight
   [S.MAIN] = {
-    Q = "Stormstrike",  W = "Lightning Bolt",  R = "Flame Shock",  T = "Chain Lightning",
-    A = "Earth Shock",  G = "Frost Shock",
-    Z = "Purge",  X = { "Nature's Swiftness", "Mana Tide Totem" },  C = "Ghost Wolf",
+    Q = "Hunter's Mark",  W = "Arcane Shot",  R = "Serpent Sting",  T = { "Aimed Shot", "Multi-Shot" },
+    A = { "Scatter Shot", "Intimidation" },  G = "Raptor Strike",
+    Z = "Concussive Shot",  X = "Rapid Fire",  C = "Disengage",
   },
-  -- Shift: heal, control
+  -- Shift: pet heal, defend, control
   [S.SHIFT] = {
-    Q = "Healing Wave",  W = { "Lesser Healing Wave", "Healing Wave" },  R = "Chain Heal",  T = "Earthbind Totem",  G = { "Cure Poison", "Cure Disease" },
+    Q = "Deterrence",  W = "Mend Pet",  R = "Feign Death",  T = "Freezing Trap",  G = "Tranquilizing Shot",
   },
-  -- Ctrl: shields, weapon, utility
+  -- Ctrl: buffs, pet
   [S.CTRL] = {
-    W = { "Water Shield", "Lightning Shield" },  R = { "Windfury Weapon", "Flametongue Weapon", "Rockbiter Weapon" },  T = "Water Walking",
+    W = "Trueshot Aura",  R = "Call Pet",  T = "Revive Pet",
   },
-  -- Modes: totems
+  -- Modes: aspects
   [S.MODES] = {
-    ["1"] = "Searing Totem",  ["2"] = { "Strength of Earth Totem", "Stoneskin Totem" },  ["3"] = { "Mana Spring Totem", "Healing Stream Totem" },
+    ["1"] = "Aspect of the Hawk",  ["2"] = "Aspect of the Monkey",  ["3"] = "Aspect of the Cheetah",
   },
 }

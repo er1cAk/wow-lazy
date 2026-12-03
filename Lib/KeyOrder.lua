@@ -1,38 +1,20 @@
 -- Lib/KeyOrder.lua: the one place that knows where each key's button sits on screen.
 --
 -- Strict layout: the bars are a picture of the left half of the keyboard, one picture per layer,
--- side by side, Shift | plain | Ctrl. Every key sits in its own column and row; movement keys (E S D F) and keys without a
+-- side by side. Every key sits in its own column and row; movement keys (E S D F) and keys without a
 -- button are empty spots (hidden). Columns are the keyboard's columns, so on a Moonlander or Voyager
 -- (straight columns) every button is exactly above the one below it, like the keys.
 --
---         Shift                plain                Ctrl
---                         [1] [2] [3] [4] [5]                         number row
---   [Q] [W]  .  [R] [T]   [Q] [W]  .  [R] [T]   [Q] [W]  .  [R] [T]   top row
---    .   .   .   .  [G]   [A]  .   .   .  [G]    .   .   .   .  [G]   home row
---   [Z] [X] [C] [V]  .    [Z] [X] [C] [V] [B]   [Z] [X] [C] [V]  .    bottom row
---
--- Each bar is 6 buttons wide (the 6th column stays empty and is the gap between layers):
---   numbers  plain number row        1 row  (bar 4)
---   fight    plain top + home rows   2 rows (main bar: the only one the game swaps for forms)
---   bottom   plain bottom row        1 row  (bar 7)
---   mod      Shift / Ctrl top + home 2 rows (bar 2 / bar 3)
---   items    Shift / Ctrl bottom row 1 row  (bar 6 / bar 5): your items, Lazy never fills them
--- Class and race files name keys directly (Q = "Shred"); Keybinds and ActionBars both read this, so the
--- key you press and the button that holds the spell always match.
+-- Each layout (Layouts/<V>/Layout.lua) has its own grids: { frame = "MainActionBar", rows = { "QW.RT",
+-- "A...G" } }, rows from top to bottom, one character per column ("." = no button there), 6 columns
+-- per bar (the 6th stays empty: the gap between layers). This file only turns a grid into buttons.
+-- Class and race files name keys directly (Q = "Shred"); Keybinds and ActionBars both read the same
+-- grid, so the key you press and the button that holds the spell always match.
 local _, ns = ...
 
 ns.KeyOrder = {}
 
 local COLS = 6
-
--- Rows from top to bottom, one character per column ("." = no button there).
-local GRIDS = {
-  numbers = { frame = "MultiBarRight", rows = { "12345" } },
-  fight   = { frame = "MainActionBar", rows = { "QW.RT", "A...G" } },
-  bottom  = { frame = "MultiBar6",     rows = { "ZXCVB" } },
-  mod     = { rows = { "QW.RT", "....G" } },  -- frame given by the caller (Shift or Ctrl bar)
-  items   = { rows = { "ZXCV" } },
-}
 
 -- Button number of the button shown at visual row `row` (1 = top) and column `col` (1 = left).
 -- Bars fill from the bottom up on some frames (addButtonsToTop) and can fill right to left, so read
@@ -47,8 +29,8 @@ local function gridButton(frameName, numRows, row, col)
 end
 
 -- { [button] = prefix .. key } for every key of a grid. `frame` overrides the grid's own frame.
-function ns.KeyOrder.Keys(kind, prefix, frame)
-  local grid, out = GRIDS[kind], {}
+function ns.KeyOrder.Keys(grid, prefix, frame)
+  local out = {}
   for row, keys in ipairs(grid.rows) do
     for col = 1, #keys do
       local key = keys:sub(col, col)
@@ -58,9 +40,9 @@ function ns.KeyOrder.Keys(kind, prefix, frame)
   return out
 end
 
--- Button number (1-based) of `key` on a bar of this kind, or nil if the key isn't on it.
-function ns.KeyOrder.Button(kind, key, frame)
-  for button, k in pairs(ns.KeyOrder.Keys(kind, nil, frame)) do
+-- Button number (1-based) of `key` on a bar with this grid, or nil if the key isn't on it.
+function ns.KeyOrder.Button(grid, key, frame)
+  for button, k in pairs(ns.KeyOrder.Keys(grid, nil, frame)) do
     if k == key then return button end
   end
 end

@@ -1,4 +1,4 @@
--- Modules/ActionBars/Classes/Mage.lua: mage action bars. Edit this.
+-- Layouts/V1/Classes/Shaman.lua: shaman action bars, layout v1 (frozen as released in 1.6; new work goes into v2).
 -- Written the way the keys sit on the keyboard. Every class gives each key the same job:
 --   Fight   Q opener   W builder   R second attack   T finisher
 --           A interrupt / stealth   G execute / taunt
@@ -10,25 +10,26 @@
 -- (a different spell while stealthed). Leave a key out to keep its button empty.
 -- The highest known rank is used; unlearned spells are skipped and listed in chat.
 local _, ns = ...
-local S = ns.ActionBars.SLOT
+local L = ns.Layouts.v1
+local S = L.SLOT
 
-ns.ActionBars.CLASSES.MAGE = {
+L.CLASSES.SHAMAN = {
   -- Fight
   [S.MAIN] = {
-    Q = "Fire Blast",  W = "Frostbolt",  R = "Fireball",  T = { "Pyroblast", "Arcane Missiles" },
-    A = "Counterspell",  G = "Cone of Cold",
-    Z = "Shoot",  X = { "Arcane Power", "Combustion", "Presence of Mind" },  C = "Blink",
+    Q = "Stormstrike",  W = "Lightning Bolt",  R = "Flame Shock",  T = "Chain Lightning",
+    A = "Earth Shock",  G = "Frost Shock",
+    Z = "Purge",  X = { "Nature's Swiftness", "Mana Tide Totem" },  C = "Ghost Wolf",
   },
-  -- Shift: defend, control
+  -- Shift: heal, control
   [S.SHIFT] = {
-    Q = { "Ice Block", "Evocation" },  W = { "Ice Barrier", "Mana Shield" },  R = "Frost Nova",  T = "Polymorph",  G = "Remove Lesser Curse",
+    Q = "Healing Wave",  W = { "Lesser Healing Wave", "Healing Wave" },  R = "Chain Heal",  T = "Earthbind Totem",  G = { "Cure Poison", "Cure Disease" },
   },
-  -- Ctrl: buffs, conjure
+  -- Ctrl: shields, weapon, utility
   [S.CTRL] = {
-    W = "Arcane Intellect",  R = { "Amplify Magic", "Dampen Magic" },  T = "Conjure Water",
+    W = { "Water Shield", "Lightning Shield" },  R = { "Windfury Weapon", "Flametongue Weapon", "Rockbiter Weapon" },  T = "Water Walking",
   },
-  -- Modes: armor, conjure
+  -- Modes: totems
   [S.MODES] = {
-    ["1"] = { "Ice Armor", "Frost Armor" },  ["2"] = "Mage Armor",  ["3"] = "Conjure Food",
+    ["1"] = "Searing Totem",  ["2"] = { "Strength of Earth Totem", "Stoneskin Totem" },  ["3"] = { "Mana Spring Totem", "Healing Stream Totem" },
   },
 }

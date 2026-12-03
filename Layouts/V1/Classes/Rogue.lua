@@ -1,4 +1,4 @@
--- Modules/ActionBars/Classes/Rogue.lua: rogue action bars. Edit this.
+-- Layouts/V1/Classes/Rogue.lua: rogue action bars, layout v1 (frozen as released in 1.6; new work goes into v2).
 -- Written the way the keys sit on the keyboard. Every class gives each key the same job:
 --   Fight   Q opener   W builder   R second attack   T finisher
 --           A interrupt / stealth   G execute / taunt
@@ -10,9 +10,10 @@
 -- (a different spell while stealthed). Leave a key out to keep its button empty.
 -- The highest known rank is used; unlearned spells are skipped and listed in chat.
 local _, ns = ...
-local S = ns.ActionBars.SLOT
+local L = ns.Layouts.v1
+local S = L.SLOT
 
-ns.ActionBars.CLASSES.ROGUE = {
+L.CLASSES.ROGUE = {
   -- Fight
   [S.MAIN] = {
     Q = "Backstab",  W = "Sinister Strike",  R = "Slice and Dice",  T = "Eviscerate",

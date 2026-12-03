@@ -2,6 +2,7 @@
 #   python3 tools/check.py
 # 1. Every spell named in a class file or click-casting file exists for that class in
 #    Modules/ActionBars/Spells/<Class>.lua (the game's own data, from tools/gen_spells.py).
+# 1b. Every key a class file names is on its bar, for that file's layout (Layouts/<V>/Classes/).
 # 2. No passive spell sits on a key or a click (it can't be cast, so the key would be dead).
 # 2b. A Fight bar spell can be cast in that bar's form or stance (Maul not on the Cat bar, Overpower not on
 #     the Defensive bar), from the spell data's notIn; so can a form's own Shift / Ctrl spell ([S.FORM3] in
@@ -28,6 +29,17 @@ FORM_BARS = {
     "DRUID": {"MAIN": ["no form"], "FORM1": ["Cat Form"], "FORM2": ["Cat Form"], "FORM3": ["Bear Form", "Dire Bear Form"]},
     "WARRIOR": {"FORM1": ["Battle Stance"], "FORM2": ["Defensive Stance"], "FORM3": ["Berserker Stance"]},
     "ROGUE": {"MAIN": ["no form"], "FORM1": ["Stealth"]},
+}
+
+
+# Keys each plan may name, per layout (Layouts/<V>/Layout.lua grids).
+# v1: Fight Q W R T A G on the main bar and Z X C on the bottom row (V B are the race's), Shift / Ctrl
+#     Q W R T G, modes 1 2 3.
+# v2: Fight Q W R T A G and the number row (4 is the race's), Shift Q W R T A G, Ctrl Q W R T G; the
+#     bottom row (Z X C V B) is the game's.
+KEYS = {
+    "V1": {"FIGHT": set("QWRTAGZXC"), "SHIFT": set("QWRTG"), "CTRL": set("QWRTG"), "MODES": {"1", "2", "3"}},
+    "V2": {"FIGHT": set("QWRTAG") | {"1", "2", "3", "5"}, "SHIFT": set("QWRTAG"), "CTRL": set("QWRTG")},
 }
 
 
@@ -77,18 +89,28 @@ def names_in(entry, cond=""):
 
 
 def check_names(spells):
-    for path in sorted(glob.glob(os.path.join(ROOT, "Modules/ActionBars/Classes/*.lua"))):
+    for path in sorted(glob.glob(os.path.join(ROOT, "Layouts/*/Classes/*.lua"))):
+        keys_for = KEYS[os.path.basename(os.path.dirname(os.path.dirname(path)))]
         src = open(path, encoding="utf-8").read()
         token = re.search(r"CLASSES\.(\w+) = \{", src).group(1)
         uses = []
         for bar, (_, keys) in class_plans(src).items():
+            if bar == "CLICKS":  # a list, no keys: cast out of a fight, in no form
+                uses += [(f"CLICKS {i + 1}", n, None, c, role) for i, e in enumerate(keys) for n, c, role in names_in(e)]
+                continue
             forms = FORM_BARS.get(token, {}).get(bar, ["no form"] if bar == "MAIN" else None)
+            allowed = keys_for.get("FIGHT" if bar == "MAIN" or bar.startswith("FORM") else bar, set())
             for key, entry in keys.items():
+                if not key.startswith("FORM") and key not in allowed:
+                    errors.append(f"{rel(path)}: {bar} {key}: no such key on this bar (keys: {' '.join(sorted(allowed))})")
+                    continue
                 if key.startswith("FORM"):  # a form's own Shift / Ctrl spells: must work in that form
                     if bar not in ("SHIFT", "CTRL") or key not in FORM_BARS.get(token, {}):
                         errors.append(f"{rel(path)}: {bar} {key}: form tables only go inside SHIFT or CTRL, for a form the class has")
                         continue
                     for k, e in entry.items():
+                        if k not in keys_for[bar]:
+                            errors.append(f"{rel(path)}: {bar} {key} {k}: no such key on this bar")
                         uses += [(f"{bar} {key} {k}", n, FORM_BARS[token][key], c, role) for n, c, role in names_in(e)]
                 else:
                     uses += [(f"{bar} {key}", n, forms, c, role) for n, c, role in names_in(entry)]

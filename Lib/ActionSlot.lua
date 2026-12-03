@@ -74,3 +74,28 @@ function ns.ActionSlot.PlaceItem(slot, itemID)
   ClearCursor()
   return placed
 end
+
+-- Item ID on a slot, or nil when it holds something else (or nothing).
+function ns.ActionSlot.ItemID(slot)
+  local kind, id = GetActionInfo(slot)
+  return kind == "item" and id or nil
+end
+
+-- An item's name, or "item <id>" while the game hasn't loaded it.
+function ns.ActionSlot.ItemName(itemID)
+  local name = (C_Item and C_Item.GetItemNameByID and C_Item.GetItemNameByID(itemID))
+    or (GetItemInfo and (GetItemInfo(itemID)))
+  return name or ("item " .. tostring(itemID))
+end
+
+function ns.ActionSlot.IsEmpty(slot)
+  return not HasAction(slot)
+end
+
+-- Moves what's on one slot to another, empty one.
+function ns.ActionSlot.Move(from, to)
+  ClearCursor()
+  PickupAction(from)
+  PlaceAction(to)
+  ClearCursor()
+end

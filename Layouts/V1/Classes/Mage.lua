@@ -1,4 +1,4 @@
--- Modules/ActionBars/Classes/Hunter.lua: hunter action bars. Edit this.
+-- Layouts/V1/Classes/Mage.lua: mage action bars, layout v1 (frozen as released in 1.6; new work goes into v2).
 -- Written the way the keys sit on the keyboard. Every class gives each key the same job:
 --   Fight   Q opener   W builder   R second attack   T finisher
 --           A interrupt / stealth   G execute / taunt
@@ -10,25 +10,26 @@
 -- (a different spell while stealthed). Leave a key out to keep its button empty.
 -- The highest known rank is used; unlearned spells are skipped and listed in chat.
 local _, ns = ...
-local S = ns.ActionBars.SLOT
+local L = ns.Layouts.v1
+local S = L.SLOT
 
-ns.ActionBars.CLASSES.HUNTER = {
+L.CLASSES.MAGE = {
   -- Fight
   [S.MAIN] = {
-    Q = "Hunter's Mark",  W = "Arcane Shot",  R = "Serpent Sting",  T = { "Aimed Shot", "Multi-Shot" },
-    A = { "Scatter Shot", "Intimidation" },  G = "Raptor Strike",
-    Z = "Concussive Shot",  X = "Rapid Fire",  C = "Disengage",
+    Q = "Fire Blast",  W = "Frostbolt",  R = "Fireball",  T = { "Pyroblast", "Arcane Missiles" },
+    A = "Counterspell",  G = "Cone of Cold",
+    Z = "Shoot",  X = { "Arcane Power", "Combustion", "Presence of Mind" },  C = "Blink",
   },
-  -- Shift: pet heal, defend, control
+  -- Shift: defend, control
   [S.SHIFT] = {
-    Q = "Deterrence",  W = "Mend Pet",  R = "Feign Death",  T = "Freezing Trap",  G = "Tranquilizing Shot",
+    Q = { "Ice Block", "Evocation" },  W = { "Ice Barrier", "Mana Shield" },  R = "Frost Nova",  T = "Polymorph",  G = "Remove Lesser Curse",
   },
-  -- Ctrl: buffs, pet
+  -- Ctrl: buffs, conjure
   [S.CTRL] = {
-    W = "Trueshot Aura",  R = "Call Pet",  T = "Revive Pet",
+    W = "Arcane Intellect",  R = { "Amplify Magic", "Dampen Magic" },  T = "Conjure Water",
   },
-  -- Modes: aspects
+  -- Modes: armor, conjure
   [S.MODES] = {
-    ["1"] = "Aspect of the Hawk",  ["2"] = "Aspect of the Monkey",  ["3"] = "Aspect of the Cheetah",
+    ["1"] = { "Ice Armor", "Frost Armor" },  ["2"] = "Mage Armor",  ["3"] = "Conjure Food",
   },
 }

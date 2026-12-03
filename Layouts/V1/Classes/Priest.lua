@@ -1,4 +1,4 @@
--- Modules/ActionBars/Classes/Paladin.lua: paladin action bars. Edit this.
+-- Layouts/V1/Classes/Priest.lua: priest action bars, layout v1 (frozen as released in 1.6; new work goes into v2).
 -- Written the way the keys sit on the keyboard. Every class gives each key the same job:
 --   Fight   Q opener   W builder   R second attack   T finisher
 --           A interrupt / stealth   G execute / taunt
@@ -10,25 +10,26 @@
 -- (a different spell while stealthed). Leave a key out to keep its button empty.
 -- The highest known rank is used; unlearned spells are skipped and listed in chat.
 local _, ns = ...
-local S = ns.ActionBars.SLOT
+local L = ns.Layouts.v1
+local S = L.SLOT
 
-ns.ActionBars.CLASSES.PALADIN = {
+L.CLASSES.PRIEST = {
   -- Fight
   [S.MAIN] = {
-    Q = { "Seal of Command", "Seal of the Crusader" },  W = { "Holy Strike", "Judgement" },  R = "Seal of Righteousness",  T = { "Holy Shock", "Consecration" },
-    A = "Hammer of Justice",  G = "Hammer of Wrath",
-    Z = { "Exorcism", "Judgement" },  X = "Consecration",  C = { "Divine Shield", "Divine Protection" },
+    Q = "Mind Blast",  W = { "Mind Flay", "Smite" },  R = "Shadow Word: Pain",  T = { "Devouring Plague", "Holy Fire" },
+    A = "Silence",  G = "Shadow Word: Death",
+    Z = "Shoot",  X = { "Power Infusion", "Inner Focus" },  C = "Fade",
   },
   -- Shift: heal, defend, control
   [S.SHIFT] = {
-    Q = "Lay on Hands",  W = "Flash of Light",  R = "Holy Light",  T = { "Repentance", "Turn Undead" },  G = { "Cleanse", "Purify" },
+    Q = { "Greater Heal", "Heal", "Lesser Heal" },  W = { "Flash Heal", "Lesser Heal" },  R = "Renew",  T = "Psychic Scream",  G = "Dispel Magic",
   },
-  -- Ctrl: blessings, mount
+  -- Ctrl: buffs
   [S.CTRL] = {
-    Q = { "Summon Charger", "Summon Warhorse" },  W = { "Blessing of Kings", "Blessing of Might" },  R = "Blessing of Wisdom",  T = "Blessing of Protection",
+    W = "Power Word: Fortitude",  R = { "Divine Spirit", "Shadow Protection" },  T = "Inner Fire",
   },
-  -- Modes: auras
+  -- Modes
   [S.MODES] = {
-    ["1"] = "Devotion Aura",  ["2"] = "Retribution Aura",  ["3"] = "Concentration Aura",
+    ["1"] = "Shadowform",  ["2"] = "Power Word: Shield",  ["3"] = { "Abolish Disease", "Cure Disease" },
   },
 }

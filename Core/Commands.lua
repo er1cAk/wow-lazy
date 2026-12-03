@@ -1,10 +1,25 @@
 -- Core/Commands.lua: /lazy applies every module; /lazy <name> applies one;
 -- /lazy export <name> captures the current UI for modules that support it; /lazy help lists them.
+-- /lazy v1 and /lazy v2 switch this character to that layout (Layouts/<V>/) and set everything up;
+-- plain /lazy keeps the layout the character last used (v1 if it never chose one).
 -- Each module reports its own status (Lib/Log.lua); /lazy log copies the full last report.
 -- Loaded last, after all modules have registered.
 local _, ns = ...
 
 local Print = ns.Log.Print
+
+-- The layout this character uses: the one it last chose, else the default.
+local function savedLayout()
+  local name = LazyCharDB and LazyCharDB.layout
+  return ns.Layouts[name or ""] and name or ns.DEFAULT_LAYOUT
+end
+
+local function layoutNames()
+  local names = {}
+  for name in pairs(ns.Layouts) do names[#names + 1] = name end
+  table.sort(names)
+  return names
+end
 
 -- Runs m[fn](report); a Lua error becomes a failure in the report.
 local function run(m, fn, ...)
@@ -15,6 +30,10 @@ local function run(m, fn, ...)
 end
 
 local function help()
+  Print("layout in use: " .. ns.Layout.name .. " (" .. ns.Layout.title .. ")")
+  for _, name in ipairs(layoutNames()) do
+    Print("/lazy " .. name .. " = switch to " .. name .. ": " .. ns.Layouts[name].title)
+  end
   Print("/lazy = set up everything")
   Print("/lazy log = copy the full report of the last run")
   for _, m in ipairs(ns.modules) do
@@ -28,6 +47,17 @@ end
 SLASH_LAZY1 = "/lazy"
 SlashCmdList.LAZY = function(arg)
   arg = strtrim((arg or ""):lower())
+  ns.UseLayout(savedLayout())
+  local first, rest = arg:match("^(%S+)%s*(.*)$")
+  local switched = first and ns.Layouts[first]
+  if switched then -- /lazy v2 [part]: switch this character to that layout
+    if InCombatLockdown() then Print("leave combat first.") return end
+    LazyCharDB = LazyCharDB or {}
+    LazyCharDB.layout = first
+    ns.UseLayout(first)
+    Print("layout " .. first .. ": " .. ns.Layout.title)
+    arg = rest
+  end
   if arg == "help" then return help() end
   if arg == "log" then return ns.Log.ShowLast() end
 
@@ -42,6 +72,11 @@ SlashCmdList.LAZY = function(arg)
   if InCombatLockdown() then Print("leave combat first.") return end
 
   if arg == "" then
+    if not switched then
+      local others = {}
+      for _, name in ipairs(layoutNames()) do if name ~= ns.Layout.name then others[#others + 1] = "/lazy " .. name end end
+      Print("layout " .. ns.Layout.name .. " (switch: " .. table.concat(others, ", ") .. ")")
+    end
     local reports = {}
     for _, m in ipairs(ns.modules) do reports[#reports + 1] = run(m, "apply") end
     ns.Log.Summary(reports)
@@ -57,6 +92,7 @@ end
 local loginFrame = CreateFrame("Frame")
 loginFrame:RegisterEvent("PLAYER_LOGIN")
 loginFrame:SetScript("OnEvent", function()
+  ns.UseLayout(savedLayout())
   -- The addon folder was renamed from "Lazy" to "wow-lazy" (v1.3.0). An old copy left in AddOns
   -- would load too and run every setup twice.
   local isLoaded = (C_AddOns and C_AddOns.IsAddOnLoaded) or IsAddOnLoaded
