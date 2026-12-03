@@ -1,5 +1,19 @@
 # Changelog
 
+## [2.0.0](https://github.com/er1cAk/wow-lazy/compare/v1.6.0...v2.0.0) (2026-12-03)
+
+
+### ⚠ BREAKING CHANGES
+
+* **bars:** Z X C and the racials move to 1-5, your items to Shift 1-5, party targeting leaves Shift 1-5; modes become clicks.
+
+### Features
+
+* **bars:** forms and stances on the stance bar, keys only for fighting ([1747b32](https://github.com/er1cAk/wow-lazy/commit/1747b3252babbaa17aa7449fb028015c60098cf2))
+* **bars:** three rows per layer, bottom row back to the game, modes are clicks ([d2804d7](https://github.com/er1cAk/wow-lazy/commit/d2804d72799dbcb3817807510af0cfaa4d7bf77b))
+* layout v2 (/lazy v2), the keyboard for fighting; /lazy keeps the 1.x layout as v1 ([edf2a9f](https://github.com/er1cAk/wow-lazy/commit/edf2a9f45aef6f22c48b71e32b7acc34701e0c42))
+* two layouts: /lazy keeps the 1.x layout as v1, /lazy v2 switches to the new one ([a775b26](https://github.com/er1cAk/wow-lazy/commit/a775b269a075e19dde33ff50193964a2c08d7aa5))
+
 ## [1.6.0](https://github.com/er1cAk/wow-lazy/compare/v1.5.0...v1.6.0) (2026-12-02)
 
 
