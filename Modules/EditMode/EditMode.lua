@@ -1,8 +1,7 @@
--- Modules/EditMode/EditMode.lua: applies the layout from Layout.lua, and exports the current one.
+-- Modules/EditMode/EditMode.lua: applies the Edit Mode layout of the layout in use (ns.Layout.editMode,
+-- in Layouts/<V>/Layout.lua), and exports the current one.
 -- Uses the modern C_EditMode API. If the client has no Edit Mode, the module does nothing.
 local _, ns = ...
-
-local EM = ns.EditMode
 
 local function available()
   return C_EditMode and C_EditMode.GetLayouts and C_EditMode.ConvertStringToLayoutInfo
@@ -22,6 +21,7 @@ ns.RegisterModule({
   description = "Edit Mode layout (bar and frame positions)",
 
   apply = function(report)
+    local EM = ns.Layout.editMode
     if not available() then report:Skip("Edit Mode isn't available in this client") return end
     if not EM.layout or EM.layout == "" then
       report:Skip("no layout saved yet; arrange your UI, then /lazy export editmode")
@@ -57,7 +57,7 @@ ns.RegisterModule({
       report:Warn("your active layout is a preset; copy it to a custom layout in Edit Mode first")
       return
     end
-    ns.Copy.Show("Edit Mode layout: paste into Modules/EditMode/Layout.lua",
+    ns.Copy.Show("Edit Mode layout: paste into editMode.layout in Layouts/" .. ns.Layout.name:upper() .. "/Layout.lua",
       C_EditMode.ConvertLayoutInfoToString(layout))
   end,
 })

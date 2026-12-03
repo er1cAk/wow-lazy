@@ -1,6 +1,6 @@
 # Why Lazy looks the way it does
 
-Lazy is for people who want to log in, type `/lazy`, and play. Every choice below exists so you never have to think about your UI again.
+Lazy is for people who want to log in, type `/lazy`, and play. Every choice below exists so you never have to think about your UI again. This page describes layout v2 (`/lazy v2`), the keyboard for fighting; layout v1 (`/lazy`, `/lazy v1`) is the 1.x layout, kept frozen so you can always go back.
 
 ## The rules we kept
 
@@ -61,6 +61,7 @@ Lazy never acts in combat and automates nothing in a fight. It only arranges thi
 
 ## Decisions along the way
 
+- **Two layouts, chosen per character.** v2 changed nearly every key, so v1 stays as it was released in 1.6, frozen: `/lazy` and `/lazy v1` keep it, `/lazy v2` switches, and Lazy remembers the choice per character. Each layout is one folder (`Layouts/V1`, `Layouts/V2`) with its key grid, keybinds, bar slots, Edit Mode string and class plans; the logic, the race files and the spell data are shared. Switching moves your items out of the way and gives keys the other layout used back to the game.
 - **Buttons follow the keyboard, not a job list.** An early version listed spells by job (W R Q T…), so the bar read W R Q while the keyboard reads Q W E R T. Confusing. Then the bars were one row per layer (the Fight bar held Q W R T A G Z X C in one line), so a button's row didn't match its key's row. Now every button sits at its key's spot.
 - **Number-row Fight keys use a small macro.** The game swaps only the main bar for forms, and the main bar holds the top and home rows. 1 2 3 sit on their own bar, so where their spell differs by form, Lazy writes one character macro per key that picks the spell by form.
 - **The bottom row is the game's.** Pull, cooldown, mobility and the racials used to sit on Z X C V B, and the game's keys there (sheathe, sit, character, nameplates, bags) moved to Ctrl + a right-hand letter. Habit kept winning: C still opened the character window in your head. Now each layer uses the number, top and home rows; the bottom row, with or without Shift or Ctrl, does what the game does. Reply, target last hostile and sound still move to Ctrl + right hand, and Lazy reports every move.

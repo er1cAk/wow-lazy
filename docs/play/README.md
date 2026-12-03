@@ -1,6 +1,6 @@
 # Play guides
 
-Short "press this, then this" guides for the Lazy layout. One page per class.
+Short "press this, then this" guides for layout v2 (`/lazy v2`). One page per class. Layout v1 (`/lazy`, `/lazy v1`) is frozen as released in 1.6: [its guides](https://github.com/er1cAk/wow-lazy/tree/v1.6.0/docs/play).
 
 - [Druid](Druid.md): Feral (cat and bear), Balance, Restoration
 - [Warrior](Warrior.md): Arms, Protection, Fury

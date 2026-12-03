@@ -1,4 +1,4 @@
--- Modules/ActionBars/Classes/Warlock.lua: warlock action bars. Edit this.
+-- Layouts/V2/Classes/Shaman.lua: shaman action bars, layout v2. Edit this.
 -- Written the way the keys sit on the keyboard. Every class gives each key the same job:
 --   Fight   1 pull   2 cooldown   3 mobility   (4 racial: see Races/)   5 one more fight spell
 --           Q opener   W builder   R second attack   T finisher   A interrupt / stealth   G execute / taunt
@@ -12,24 +12,24 @@
 -- (a different spell while stealthed). Leave a key out to keep its button empty.
 -- The highest known rank is used; unlearned spells are skipped and listed in chat.
 local _, ns = ...
-local S = ns.ActionBars.SLOT
+local L = ns.Layouts.v2
+local S = L.SLOT
 
-ns.ActionBars.CLASSES.WARLOCK = {
-  BURST = false, -- 2 is Life Tap, pressed all the time: the race's burst racial goes on 5 instead
+L.CLASSES.SHAMAN = {
   -- Fight
   [S.MAIN] = {
-    Q = "Immolate",  W = "Shadow Bolt",  R = "Corruption",  T = "Bane of Agony",
-    A = "Drain Life",  G = "Drain Soul",
-    ["1"] = "Shoot",  ["2"] = "Life Tap",  ["3"] = "Howl of Terror",
+    Q = "Stormstrike",  W = "Lightning Bolt",  R = "Flame Shock",  T = "Chain Lightning",
+    A = "Earth Shock",  G = "Frost Shock",
+    ["1"] = "Purge",  ["2"] = { "Nature's Swiftness", "Mana Tide Totem" },  ["3"] = "Ghost Wolf",  ["5"] = "Searing Totem",
   },
-  -- Shift: heal, defend, control
+  -- Shift: heal, control
   [S.SHIFT] = {
-    Q = "Death Coil",  W = "Health Funnel",  R = "Shadow Ward",  T = "Fear",  G = "Banish",
+    Q = "Healing Wave",  W = { "Lesser Healing Wave", "Healing Wave" },  R = "Chain Heal",  T = "Earthbind Totem",  G = "Cure Poison",  A = "Cure Disease",
   },
-  -- Ctrl: buffs, healthstone (Q empty: Felsteed and Dreadsteed are mount-journal mounts in Forever, not spells)
+  -- Ctrl: shields, weapon, utility
   [S.CTRL] = {
-    W = { "Demon Armor", "Demon Skin" },  R = "Unending Breath",  T = "Create Healthstone",
+    W = { "Water Shield", "Lightning Shield" },  R = { "Windfury Weapon", "Flametongue Weapon", "Rockbiter Weapon" },  T = "Water Walking",
   },
-  -- Clicks: demons, summoned between fights.
-  [S.CLICKS] = { "Summon Imp", "Summon Voidwalker", { "Summon Felhunter", "Summon Succubus", "Summon Incubus" } },
+  -- Clicks: the totems you drop before a pull (Searing Totem, for the fight, is on 5).
+  [S.CLICKS] = { { "Strength of Earth Totem", "Stoneskin Totem" }, { "Mana Spring Totem", "Healing Stream Totem" } },
 }

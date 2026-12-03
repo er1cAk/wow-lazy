@@ -26,7 +26,7 @@ Every key has the **same job on every class**: W is always your main button, T y
 
 > **The addon folder is now `wow-lazy`** (from v1.3.0; it was `Lazy`, and `LazyBars` before that). After updating, delete the old `Interface/AddOns/Lazy` (and `LazyBars`) folder, otherwise both copies load. Lazy warns in chat while an old copy is still there. The `/lazy` command, your layout and macros stay the same.
 
-> **2.0: the keyboard is for fighting.** Each layer now uses the number, top and home rows; the bottom row (Z X C V B) is the game's again (sheathe, sit, character, nameplates, bags). Pull, cooldown, mobility and the racial moved up to **1 2 3 4**, your fight items to **Shift 1–5**. Forms and stances are clicks on the game's stance bar; auras, aspects, armors and pet summons on Lazy's click bar. After updating, run `/lazy` once: it moves your potions from 4 5 to Shift 1–5 (or a click-only room), the Hearthstone off Ctrl G, and gives the bottom-row keys back to the game. Party targeting left Shift 1–5: use the game's F1–F5, mouseover or a frame click.
+> **Two layouts.** `/lazy` (and `/lazy v1`) keeps the 1.x layout you know, frozen as released in 1.6 ([its docs](https://github.com/er1cAk/wow-lazy/tree/v1.6.0/docs)). **`/lazy v2`** switches this character to the new one, **the keyboard for fighting**: each layer uses the number, top and home rows, the bottom row (Z X C V B) is the game's again (sheathe, sit, character, nameplates, bags), pull, cooldown, mobility and the racial move up to **1 2 3 4**, your fight items to **Shift 1–5**, and forms, stances, auras, aspects and pet summons become clicks. Lazy remembers the choice per character; `/lazy v1` goes back. The first `/lazy v2` moves your potions from 4 5 to Shift 1–5 (or a click-only room), the Hearthstone off Ctrl G, and gives the bottom-row keys back to the game. Party targeting leaves Shift 1–5 in v2: use the game's F1–F5, mouseover or a frame click. This page and the docs describe v2.
 
 **With WowUp (recommended, updates automatically on every computer)**
 1. In WowUp choose **Get Addons → Install from URL**.
@@ -49,7 +49,8 @@ Run `/lazy` once on each character. Run it again whenever you learn new spells.
 
 | Command | What it does |
 |---|---|
-| `/lazy` | Sets up everything (runs every module) |
+| `/lazy` | Sets up everything (runs every module) with this character's layout (v1 until you choose) |
+| `/lazy v1` / `/lazy v2` | Switches this character to that layout and sets up everything; `/lazy v2 bars` runs one part |
 | `/lazy settings` | Game options (CVars) |
 | `/lazy editmode` | Edit Mode layout |
 | `/lazy raidframes` | Native party/raid frames + click casting |
@@ -77,7 +78,7 @@ Lazy: raidframes ok - frame options set; 8 click bindings
 Lazy: done: 3 ok, 1 warning, 0 failed, 1 skipped.
 ```
 
-## The layout
+## The layout (v2)
 
 The bars are a picture of your keyboard: every button sits at its key's spot, one small keyboard per layer side by side at the bottom of the screen: Shift on the left, plain in the middle, Ctrl on the right, three rows each (number, top, home). Rows are the keyboard's rows, columns its columns; movement keys and keys without a button are empty spots. Every key has the **same job on every class and in every form**, so a new character or a new form needs no learning. **The keyboard is for fighting**: the bottom row (Z X C V B, with or without Shift or Ctrl) keeps the game's own keys, and what you set once between fights is a click.
 
@@ -107,7 +108,7 @@ The bars are a picture of your keyboard: every button sits at its key's spot, on
 
 ## How it works
 
-- `/lazy bars` reads your class, looks up that class's plan in `Modules/ActionBars/Classes/<Class>.lua`, and scans your spellbook.
+- `/lazy bars` reads your class, looks up that class's plan in your layout (`Layouts/V2/Classes/<Class>.lua` for v2, `Layouts/V1/...` for v1), and scans your spellbook.
 - Each key lists one or more spells in order of preference. The first one the character knows is placed, so the bars follow your talents (for example the warrior strike slot tries Mortal Strike, then Bloodthirst, then Shield Slam).
 - Spells always go in at their **highest known rank**.
 - Classes with forms or stances get each bar filled at once: druid Cat, Prowl and Bear bars; warrior Battle, Defensive and Berserker bars; rogue Stealth bar. Hybrid specs (feral cat/bear, fury/protection) are covered this way.
@@ -119,13 +120,13 @@ The bars are a picture of your keyboard: every button sits at its key's spot, on
 
 ## Project structure
 
-Grouped by feature: each module owns its logic and its data. Delete a module folder and the feature is gone.
+Grouped by feature: each module owns its logic and its data. Delete a module folder and the feature is gone. Each layout owns what it decides (keys, bars, Edit Mode, class plans): delete `Layouts/V1/` and v1 is gone.
 
 ```
-wow-lazy.toc             load order (Core -> Lib -> Modules -> Commands)
+wow-lazy.toc             load order (Core -> Lib -> Layouts -> Modules -> Commands)
 Core/
-  Init.lua                   namespace + module registry (no WoW logic)
-  Commands.lua               the /lazy command
+  Init.lua                   namespace, module and layout registry (no WoW logic)
+  Commands.lua               the /lazy command (and /lazy v1, /lazy v2)
 Lib/                         shared, stateless helpers
   Log.lua                    chat output
   KeyOrder.lua               which button each key sits on (its spot on the keyboard)
@@ -134,22 +135,26 @@ Lib/                         shared, stateless helpers
   ActionSlot.lua             puts spells and items on action slots
   Copy.lua                   copy-text popup used by exports
   CVar.lua                   read/write game options
+Layouts/
+  V1/                        /lazy, /lazy v1: the 1.x layout, frozen as released in 1.6
+    Layout.lua               key grid, keybinds, bar slots, Edit Mode string
+    Classes/Druid.lua …      spells per key, one file per class
+  V2/                        /lazy v2: the keyboard for fighting
+    Layout.lua               key grid, keybinds, bar slots, Edit Mode string  <- edit
+    Classes/Druid.lua …      spells per key, one file per class  <- edit
 Modules/
   Keybinds/                  /lazy binds
-    Layout.lua               the keyboard layout  <- edit
-    Keybinds.lua             applies it
+    Keybinds.lua             applies the layout's keybinds
   ActionBars/                /lazy bars
-    Slots.lua                bar slot numbers, where your items go, what older versions left on keys
-    Classes/Druid.lua …      spells per key, one file per class  <- edit
+    Init.lua                 shared data: races, spells
     Races/Tauren.lua …       racial actives, one file per race (burst, combat, utility)  <- edit
     Spells/Druid.lua …       every spell each class can learn, from the game's data (generated)
-    ActionBars.lua           applies the plan for your class
+    ActionBars.lua           applies your layout's plan for your class
   Settings/                  /lazy settings
     CVars.lua                game options to set  <- edit
     Settings.lua             applies them
   EditMode/                  /lazy editmode
-    Layout.lua               your exported Edit Mode string  <- edit
-    EditMode.lua             imports and activates it
+    EditMode.lua             imports and activates your layout's Edit Mode string
   RaidFrames/                /lazy raidframes
     Options.lua              native raid frame options  <- edit
     ClickCasting/Druid.lua … click-cast spells per class  <- edit
@@ -166,16 +171,16 @@ tools/db.py                  looks up a spell or table rows in them
 tools/check.py               the pull-request check: spell names, passives, forms, CLASSES.md, .toc, Lua syntax
 ```
 
-Dependencies only point one way: Modules use Lib and Core; Lib uses Core; Core uses nothing.
+Dependencies only point one way: Modules use Layouts, Lib and Core; Layouts are data; Lib uses Core; Core uses nothing.
 
 ## Customising
 
-- **Change a key:** edit `Modules/Keybinds/Layout.lua`.
+- **Change a key:** edit `binds` and `grids` in `Layouts/V2/Layout.lua` (v1 is frozen).
 - **Change a race's racials:** edit `Modules/ActionBars/Races/<Race>.lua`.
-- **Change a class's spells:** edit `Modules/ActionBars/Classes/<Class>.lua`. Spells are written by the key you press, in keyboard rows (`Q = "Shred",  W = "Claw"`). Leave a key out to keep it empty. Use `{"Spell A", "Spell B"}` for fallbacks. Names must match `Modules/ActionBars/Spells/<Class>.lua`. Run `python3 tools/gen_classes_md.py` afterwards to refresh `docs/CLASSES.md`, then `python3 tools/check.py` (the same check runs on every pull request).
+- **Change a class's spells:** edit `Layouts/V2/Classes/<Class>.lua`. Spells are written by the key you press, in keyboard rows (`Q = "Shred",  W = "Claw"`). Leave a key out to keep it empty. Use `{"Spell A", "Spell B"}` for fallbacks. Names must match `Modules/ActionBars/Spells/<Class>.lua`. Run `python3 tools/gen_classes_md.py` afterwards to refresh `docs/CLASSES.md`, then `python3 tools/check.py` (the same check runs on every pull request).
 - **After a Forever patch:** put the new build's tables in `data/forever/<new build>/` (see its README), run `python3 tools/gen_spells.py --build <new build>`, then `python3 tools/check.py` lists every key whose spell changed.
 - **Change game options:** edit `Modules/Settings/CVars.lua`. To start from your own setup, type `/lazy export settings` and paste the result in; or send the `SET` lines from `WTF/Config.wtf`.
-- **Save your bar positions:** arrange the UI in Edit Mode and save it as a custom layout, type `/lazy export editmode`, copy the string into `Modules/EditMode/Layout.lua`, commit and release. Every computer gets the same layout on the next `/lazy`.
+- **Save your bar positions:** arrange the UI in Edit Mode and save it as a custom layout, type `/lazy export editmode`, copy the string into `editMode.layout` in `Layouts/V2/Layout.lua`, commit and release. Every computer gets the same layout on the next `/lazy`.
 - **Click casting:** edit `Modules/RaidFrames/ClickCasting/<Class>.lua`, or set it up in the game's Click Casting window and copy it with `/lazy export raidframes`. There's a file for every class.
 - **Add a new part of the UI:** create `Modules/<Name>/` with a data file and a logic file that calls
 
@@ -204,7 +209,7 @@ Gap: native frames show fewer of your own buffs than VuhDo, so a missing Mark of
 ## Limitations
 
 - Must be run **out of combat** (WoW blocks bar and binding changes in combat).
-- `/lazy bars` **empties only what it fills**: the keys your class plan names (in every form), the racial keys and the click bar, so nothing from an older setup stays behind. An item on one of those keys (a potion on 4 from an older layout) moves to a free Shift 1–5 key or a click-only room first, and once per character the Hearthstone moves off Ctrl G the same way. Everything you put on any other key stays, so add your own spells and items wherever Lazy has nothing. Spots without a key stay empty, and a spell Lazy places that also sits on one of your keys is taken off; the report lists it. The click-only rooms (bars 5 and 8) are never emptied. Set `CLEAR_FIRST = false` in `Modules/ActionBars/Slots.lua` to empty nothing.
+- `/lazy bars` **empties only what it fills**: the keys your class plan names (in every form), the racial keys and the click bar, so nothing from an older setup stays behind. An item on one of those keys (a potion on 4 from an older layout) moves to a free Shift 1–5 key or a click-only room first, and once per character the Hearthstone moves off Ctrl G the same way. Everything you put on any other key stays, so add your own spells and items wherever Lazy has nothing. Spots without a key stay empty, and a spell Lazy places that also sits on one of your keys is taken off; the report lists it. The click-only rooms (bars 5 and 8) are never emptied. Set `CLEAR_FIRST = false` in your layout's `Layout.lua` to empty nothing.
 - `/lazy bars` turns on Action Bars 2 to 8; the Edit Mode layout decides where they sit.
 - Prowl: Classic clients don't switch to a separate bar while prowling, so Cat Form W and R are small character macros (`Lazy Claw`, `Lazy Rake`) that cast Ravage / Pounce while stealthed. Smart keys and form keys are character macros too: a level-60 druid uses 13 of its 30 character macro slots, other classes fewer.
 - Action bars and keybinds are saved **per character**, so run `/lazy` on each one (keybinds turn on the game's Character Specific Keybindings). A character that hasn't run it yet uses the binds an older Lazy saved for the whole account.
@@ -213,7 +218,7 @@ Gap: native frames show fewer of your own buffs than VuhDo, so a missing Mark of
 
 ## Known issues
 
-- Untested in WoW Forever. Spell names come from Forever's data, but the interface number in the `.toc` and the action slot numbers for forms (73 / 85 / 97, in `Modules/ActionBars/Slots.lua`) are taken from Classic.
+- Untested in WoW Forever. Spell names come from Forever's data, but the interface number in the `.toc` and the action slot numbers for forms (73 / 85 / 97, in `Layouts/<V>/Layout.lua`) are taken from Classic.
 - Click casting uses the modern `C_ClickBindings` API; if Forever doesn't have it, only the frame options are set.
 - Edit Mode uses the modern `C_EditMode` API. If Forever's client doesn't have it, `/lazy editmode` says so and skips.
 - Some option names (CVars) may differ in Forever; unknown ones are skipped and listed in chat. Action Targeting is left commented out until its CVar name is confirmed.

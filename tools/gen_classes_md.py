@@ -1,4 +1,5 @@
-# Generates docs/CLASSES.md from Modules/ActionBars/Classes/*.lua and Races/*.lua.
+# Generates docs/CLASSES.md (layout v2) from Layouts/V2/Classes/*.lua and Modules/ActionBars/Races/*.lua.
+# Layout v1 is frozen; its list is docs/CLASSES.md as released in 1.6.
 # Class and race files are keyed by physical key (Q = "Shred"), so this reads them the same way.
 # tools/check.py imports parse_value, class_plans and render from here.
 import re, glob, os, sys
@@ -66,7 +67,7 @@ def jobs(row): return " · ".join(f"{k} {j}" for k, j in row)
 
 def render(root):
     out = ["# Every class, every key\n",
-    "Generated from `Modules/ActionBars/Classes/*.lua` by `tools/gen_classes_md.py`. Don't edit by hand.\n",
+    "Layout v2 (`/lazy v2`). Generated from `Layouts/V2/Classes/*.lua` by `tools/gen_classes_md.py`. Don't edit by hand. Layout v1 (`/lazy`, `/lazy v1`) is frozen as released in 1.6: [its list](https://github.com/er1cAk/wow-lazy/blob/v1.6.0/docs/CLASSES.md).\n",
     "Same key, same job, on every class and in every form. Every button sits at its key's spot (see KEYBINDS.md).\n",
     "| Bar | Keys |\n|---|---|",
     "| **Fight** | " + jobs(FIGHT) + " · 4 combat racial |",
@@ -76,7 +77,7 @@ def render(root):
     "The Fight keys change with your form or stance. Shift and Ctrl stay the same, except a key a form gives its own spell (in brackets). The keyboard is for fighting: forms and stances are clicks on the game's stance bar, and the bottom row (Z X C V B) is the game's own.\n",
     "How to read a key: `A / B` the first one you know · `a + b` one press tries a, then b (b fires when a can't, or both when a is off the global cooldown) · `[...]` a macro condition (`[combat]` in combat, `[stance:3]` Berserker Stance, `[swimming]`...) · (leaves the form) drops Cat or Bear and casts in the same press · 2 also casts your race's burst racial. Friendly spells go to the friend under the mouse, else your friendly target, else you (the game's mouseover and self cast, set by `/lazy`).\n"]
 
-    for path in sorted(glob.glob(os.path.join(root, "Modules/ActionBars/Classes/*.lua"))):
+    for path in sorted(glob.glob(os.path.join(root, "Layouts/V2/Classes/*.lua"))):
         src = open(path).read()
         out.append(f"## {os.path.basename(path)[:-4]}\n")
         plans = class_plans(src)

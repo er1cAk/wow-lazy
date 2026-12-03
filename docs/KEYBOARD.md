@@ -9,6 +9,8 @@ There are two separate layouts:
 
 Switching keyboards means redoing only layer 1. The WoW layer stays the same.
 
+The diagram below shows layout v2 (`/lazy v2`); layout v1 (`/lazy`, `/lazy v1`) uses the same keyboard layer with other jobs on the keys ([v1's page](https://github.com/er1cAk/wow-lazy/blob/v1.6.0/docs/KEYBOARD.md)).
+
 
 Lazy only binds keys that **every keyboard has**: the number row 1–5, the top and home letter rows (Q–T, A–G), Shift, Ctrl and Space; the bottom row (Z–B) keeps the game's own keys. No Alt key is needed. So the same in-game binds work on:
 
@@ -73,4 +75,4 @@ Oryx layouts live in your ZSA account, so every computer flashes the same one. S
 - **Normal keyboard:** nothing to do. Shift and Ctrl are already where the layout expects them.
 - **Other split keyboards (QMK, ZMK, Vial…):** make a layer that matches the diagram, with plain keys and no tap-hold.
 
-If you change this layer, keep `Modules/Keybinds/Layout.lua` and the diagram here in sync.
+If you change this layer, keep the layout's keybinds (`binds` in `Layouts/V2/Layout.lua`) and the diagram here in sync.

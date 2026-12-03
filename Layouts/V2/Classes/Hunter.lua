@@ -1,4 +1,4 @@
--- Modules/ActionBars/Classes/Hunter.lua: hunter action bars. Edit this.
+-- Layouts/V2/Classes/Hunter.lua: hunter action bars, layout v2. Edit this.
 -- Written the way the keys sit on the keyboard. Every class gives each key the same job:
 --   Fight   1 pull   2 cooldown   3 mobility   (4 racial: see Races/)   5 one more fight spell
 --           Q opener   W builder   R second attack   T finisher   A interrupt / stealth   G execute / taunt
@@ -12,9 +12,10 @@
 -- (a different spell while stealthed). Leave a key out to keep its button empty.
 -- The highest known rank is used; unlearned spells are skipped and listed in chat.
 local _, ns = ...
-local S = ns.ActionBars.SLOT
+local L = ns.Layouts.v2
+local S = L.SLOT
 
-ns.ActionBars.CLASSES.HUNTER = {
+L.CLASSES.HUNTER = {
   -- Fight
   [S.MAIN] = {
     Q = "Hunter's Mark",  W = "Arcane Shot",  R = "Serpent Sting",  T = { "Aimed Shot", "Multi-Shot" },

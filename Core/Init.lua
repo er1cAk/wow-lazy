@@ -11,11 +11,23 @@
 --   report:Done / Warn / Skip / Fail(text), see Lib/Log.lua. A Lua error counts as Fail.
 --   })
 --
--- Dependency direction: Modules -> Lib -> Core. Never the other way.
+-- Layouts: Layouts/<V>/ holds everything one layout version decides (key grid, keybinds, bar slots,
+-- Edit Mode string, class plans) as ns.Layouts.<name>. Modules read the one in use, ns.Layout.
+--
+-- Dependency direction: Modules -> Layouts -> Lib -> Core. Never the other way.
 local ADDON, ns = ...
 
 ns.ADDON = ADDON
 ns.modules = {}
+ns.Layouts = {}
+ns.DEFAULT_LAYOUT = "v1" -- plain /lazy on a character that never chose one
+
+-- Makes a layout the one in use; nil if there's no such layout.
+function ns.UseLayout(name)
+  local layout = ns.Layouts[name]
+  if layout then ns.Layout = layout end
+  return layout
+end
 
 function ns.RegisterModule(def)
   assert(type(def.name) == "string", "module needs a name")

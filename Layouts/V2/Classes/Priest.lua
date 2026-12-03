@@ -1,4 +1,4 @@
--- Modules/ActionBars/Classes/Mage.lua: mage action bars. Edit this.
+-- Layouts/V2/Classes/Priest.lua: priest action bars, layout v2. Edit this.
 -- Written the way the keys sit on the keyboard. Every class gives each key the same job:
 --   Fight   1 pull   2 cooldown   3 mobility   (4 racial: see Races/)   5 one more fight spell
 --           Q opener   W builder   R second attack   T finisher   A interrupt / stealth   G execute / taunt
@@ -12,23 +12,24 @@
 -- (a different spell while stealthed). Leave a key out to keep its button empty.
 -- The highest known rank is used; unlearned spells are skipped and listed in chat.
 local _, ns = ...
-local S = ns.ActionBars.SLOT
+local L = ns.Layouts.v2
+local S = L.SLOT
 
-ns.ActionBars.CLASSES.MAGE = {
+L.CLASSES.PRIEST = {
   -- Fight
   [S.MAIN] = {
-    Q = "Fire Blast",  W = "Frostbolt",  R = "Fireball",  T = { "Pyroblast", "Arcane Missiles" },
-    A = "Counterspell",  G = "Cone of Cold",
-    ["1"] = "Shoot",  ["2"] = { "Arcane Power", "Combustion", "Presence of Mind" },  ["3"] = "Blink",
+    Q = "Mind Blast",  W = { "Mind Flay", "Smite" },  R = "Shadow Word: Pain",  T = { "Devouring Plague", "Holy Fire" },
+    A = "Silence",  G = "Shadow Word: Death",
+    ["1"] = "Shoot",  ["2"] = { "Power Infusion", "Inner Focus" },  ["3"] = "Fade",  ["5"] = "Power Word: Shield",
   },
-  -- Shift: defend, control
+  -- Shift: heal, defend, control
   [S.SHIFT] = {
-    Q = { "Ice Block", "Evocation" },  W = { "Ice Barrier", "Mana Shield" },  R = "Frost Nova",  T = "Polymorph",  G = "Remove Lesser Curse",
+    Q = { "Greater Heal", "Heal", "Lesser Heal" },  W = { "Flash Heal", "Lesser Heal" },  R = "Renew",  T = "Psychic Scream",  G = "Dispel Magic",  A = { "Abolish Disease", "Cure Disease" },
   },
-  -- Ctrl: buffs, conjure
+  -- Ctrl: buffs
   [S.CTRL] = {
-    W = "Arcane Intellect",  R = { "Amplify Magic", "Dampen Magic" },  T = "Conjure Water",
+    W = "Power Word: Fortitude",  R = { "Divine Spirit", "Shadow Protection" },  T = "Inner Fire",
   },
-  -- Clicks: armors and food you make between fights.
-  [S.CLICKS] = { { "Ice Armor", "Frost Armor" }, "Mage Armor", "Conjure Food" },
+  -- Clicks: Shadowform, set once.
+  [S.CLICKS] = { "Shadowform" },
 }

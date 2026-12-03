@@ -1,4 +1,5 @@
--- Modules/Keybinds/Keybinds.lua: applies Layout.lua for this character.
+-- Modules/Keybinds/Keybinds.lua: applies the keybinds of the layout in use (ns.Layout.binds, in
+-- Layouts/<V>/Layout.lua) for this character.
 -- Runs after the bars are filled. A key whose button is empty in every form gets the game's own action
 -- back, so Lazy only takes the keys it uses on this character; if you
 -- bound something of your own to such a key, it stays. That makes keybinds per character: they're
@@ -53,7 +54,15 @@ ns.RegisterModule({
   order = 25, -- after the bars: an empty button decides what its key does
   description = "keybinds (this character)",
   apply = function(report)
-    local L = ns.Keybinds
+    local layout = ns.Layout
+    local L = {}
+    for k, v in pairs(layout.binds) do L[k] = v end
+    -- Each bar's { [button] = key }, from its grid: the key's spot on screen.
+    L.bars = {}
+    for i, bar in ipairs(layout.binds.bars) do
+      L.bars[i] = { binding = bar.binding, yours = bar.yours,
+                    keys = ns.KeyOrder.Keys(layout.grids[bar.kind], bar.prefix, bar.frame) }
+    end
 
     -- Everything Lazy is about to bind: key -> action.
     local plan = {}

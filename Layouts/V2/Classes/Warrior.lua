@@ -1,4 +1,4 @@
--- Modules/ActionBars/Classes/Warrior.lua: warrior action bars. Edit this.
+-- Layouts/V2/Classes/Warrior.lua: warrior action bars, layout v2. Edit this.
 -- Written the way the keys sit on the keyboard. Every class gives each key the same job:
 --   Fight   1 pull   2 cooldown   3 mobility   (4 racial: see Races/)   5 one more fight spell
 --           Q opener   W builder   R second attack   T finisher   A interrupt / stealth   G execute / taunt
@@ -16,7 +16,8 @@
 -- press it again to cast. Leave a key out to keep it empty.
 -- The highest known rank is used; unlearned spells are skipped and listed in chat.
 local _, ns = ...
-local S = ns.ActionBars.SLOT
+local L = ns.Layouts.v2
+local S = L.SLOT
 
 -- A interrupts in every stance: Shield Bash with a shield in Battle or Defensive, Pummel in Berserker;
 -- without a shield it switches you to Berserker first (press A again: Pummel).
@@ -25,7 +26,7 @@ local S = ns.ActionBars.SLOT
 -- in Defensive it switches you to Battle first (press 3 again: Charge).
 -- Shift W / R (Shield Block, Shield Wall, with a shield) switch you to Defensive first; Shift G (Berserker
 -- Rage, breaks fear) to Berserker.
-ns.ActionBars.CLASSES.WARRIOR = {
+L.CLASSES.WARRIOR = {
   -- Fight, Battle Stance
   [S.FORM1] = {
     Q = "Overpower",  W = "Heroic Strike",  R = "Rend",  T = { "Mortal Strike", "Bloodthirst", "Shield Slam" },

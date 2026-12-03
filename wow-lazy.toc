@@ -7,7 +7,7 @@
 ## SavedVariables: LazyDB
 ## SavedVariablesPerCharacter: LazyCharDB
 
-# Load order follows the dependency direction: Core -> Lib -> Modules -> Commands.
+# Load order follows the dependency direction: Core -> Lib -> Layouts -> Modules -> Commands.
 
 # Core: namespace and module registry
 Core\Init.lua
@@ -22,22 +22,35 @@ Lib\ActionSlot.lua
 Lib\Copy.lua
 Lib\CVar.lua
 
+# Layouts: everything one layout version decides (key grid, keybinds, bar slots, Edit Mode, class plans).
+# /lazy and /lazy v1: the 1.x layout (frozen). /lazy v2: the keyboard for fighting.
+Layouts\V1\Layout.lua
+Layouts\V1\Classes\Druid.lua
+Layouts\V1\Classes\Warrior.lua
+Layouts\V1\Classes\Paladin.lua
+Layouts\V1\Classes\Hunter.lua
+Layouts\V1\Classes\Rogue.lua
+Layouts\V1\Classes\Priest.lua
+Layouts\V1\Classes\Mage.lua
+Layouts\V1\Classes\Warlock.lua
+Layouts\V1\Classes\Shaman.lua
+Layouts\V2\Layout.lua
+Layouts\V2\Classes\Druid.lua
+Layouts\V2\Classes\Warrior.lua
+Layouts\V2\Classes\Paladin.lua
+Layouts\V2\Classes\Hunter.lua
+Layouts\V2\Classes\Rogue.lua
+Layouts\V2\Classes\Priest.lua
+Layouts\V2\Classes\Mage.lua
+Layouts\V2\Classes\Warlock.lua
+Layouts\V2\Classes\Shaman.lua
+
 # Module: keybinds
-Modules\Keybinds\Layout.lua
 Modules\Keybinds\Keybinds.lua
 
-# Module: action bars (Slots first, then class and race plans, the game's spell data, then logic)
-Modules\ActionBars\Slots.lua
+# Module: action bars (shared data first: macro engine, race plans, the game's spell data; then logic)
+Modules\ActionBars\Init.lua
 Modules\ActionBars\Macros.lua
-Modules\ActionBars\Classes\Druid.lua
-Modules\ActionBars\Classes\Warrior.lua
-Modules\ActionBars\Classes\Paladin.lua
-Modules\ActionBars\Classes\Hunter.lua
-Modules\ActionBars\Classes\Rogue.lua
-Modules\ActionBars\Classes\Priest.lua
-Modules\ActionBars\Classes\Mage.lua
-Modules\ActionBars\Classes\Warlock.lua
-Modules\ActionBars\Classes\Shaman.lua
 Modules\ActionBars\Races\Tauren.lua
 Modules\ActionBars\Races\Orc.lua
 Modules\ActionBars\Races\Troll.lua
@@ -63,7 +76,6 @@ Modules\Settings\CVars.lua
 Modules\Settings\Settings.lua
 
 # Module: Edit Mode layout
-Modules\EditMode\Layout.lua
 Modules\EditMode\EditMode.lua
 
 # Module: native party/raid frames and click casting

@@ -1,4 +1,4 @@
--- Modules/ActionBars/Classes/Priest.lua: priest action bars. Edit this.
+-- Layouts/V2/Classes/Rogue.lua: rogue action bars, layout v2. Edit this.
 -- Written the way the keys sit on the keyboard. Every class gives each key the same job:
 --   Fight   1 pull   2 cooldown   3 mobility   (4 racial: see Races/)   5 one more fight spell
 --           Q opener   W builder   R second attack   T finisher   A interrupt / stealth   G execute / taunt
@@ -12,23 +12,24 @@
 -- (a different spell while stealthed). Leave a key out to keep its button empty.
 -- The highest known rank is used; unlearned spells are skipped and listed in chat.
 local _, ns = ...
-local S = ns.ActionBars.SLOT
+local L = ns.Layouts.v2
+local S = L.SLOT
 
-ns.ActionBars.CLASSES.PRIEST = {
+L.CLASSES.ROGUE = {
   -- Fight
   [S.MAIN] = {
-    Q = "Mind Blast",  W = { "Mind Flay", "Smite" },  R = "Shadow Word: Pain",  T = { "Devouring Plague", "Holy Fire" },
-    A = "Silence",  G = "Shadow Word: Death",
-    ["1"] = "Shoot",  ["2"] = { "Power Infusion", "Inner Focus" },  ["3"] = "Fade",  ["5"] = "Power Word: Shield",
+    Q = "Backstab",  W = "Sinister Strike",  R = "Slice and Dice",  T = "Eviscerate",
+    A = "Kick",  G = "Rupture",
+    ["1"] = { "Shoot Bow", "Shoot Gun", "Shoot Crossbow", "Throw" },  ["2"] = { "Adrenaline Rush", "Blade Flurry", "Cold Blood" },  ["3"] = "Sprint",  ["5"] = "Gouge",
   },
-  -- Shift: heal, defend, control
+  -- Fight, stealthed (openers)
+  [S.FORM1] = {
+    Q = "Ambush",  W = "Cheap Shot",  R = "Garrote",  T = "Sap",
+    A = "Stealth",  G = "Pick Pocket",
+    ["1"] = "Distract",  ["2"] = { "Cold Blood", "Adrenaline Rush" },  ["3"] = "Sprint",  ["5"] = "Gouge",
+  },
+  -- Shift: defend, control (G empty: no Cloak of Shadows in Forever, rogues have no dispel)
   [S.SHIFT] = {
-    Q = { "Greater Heal", "Heal", "Lesser Heal" },  W = { "Flash Heal", "Lesser Heal" },  R = "Renew",  T = "Psychic Scream",  G = "Dispel Magic",  A = { "Abolish Disease", "Cure Disease" },
+    Q = "Vanish",  W = "Evasion",  R = "Feint",  T = "Kidney Shot",  A = "Blind",
   },
-  -- Ctrl: buffs
-  [S.CTRL] = {
-    W = "Power Word: Fortitude",  R = { "Divine Spirit", "Shadow Protection" },  T = "Inner Fire",
-  },
-  -- Clicks: Shadowform, set once.
-  [S.CLICKS] = { "Shadowform" },
 }

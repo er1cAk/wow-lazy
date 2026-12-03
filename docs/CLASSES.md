@@ -1,6 +1,6 @@
 # Every class, every key
 
-Generated from `Modules/ActionBars/Classes/*.lua` by `tools/gen_classes_md.py`. Don't edit by hand.
+Layout v2 (`/lazy v2`). Generated from `Layouts/V2/Classes/*.lua` by `tools/gen_classes_md.py`. Don't edit by hand. Layout v1 (`/lazy`, `/lazy v1`) is frozen as released in 1.6: [its list](https://github.com/er1cAk/wow-lazy/blob/v1.6.0/docs/CLASSES.md).
 
 Same key, same job, on every class and in every form. Every button sits at its key's spot (see KEYBINDS.md).
 

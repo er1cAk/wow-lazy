@@ -1,5 +1,7 @@
 # Layer 2 — WoW (the addon)
 
+This page describes **layout v2** (`/lazy v2`). Layout v1 (`/lazy`, `/lazy v1`) is frozen as released in 1.6: [its page](https://github.com/er1cAk/wow-lazy/blob/v1.6.0/docs/KEYBINDS.md).
+
 What each keystroke or click does in the game. `/lazy` sets all of it; nothing here depends on which keyboard you have. For where the keys physically sit, see [KEYBOARD.md](KEYBOARD.md) (layer 1).
 
 ## The screen is your keyboard
@@ -112,7 +114,7 @@ No Alt anywhere, so it works on a 4-row board like the Voyager.
 
 1. Flash layer 1 (see [KEYBOARD.md](KEYBOARD.md)).
 2. Nothing to set in the game options: `/lazy` turns the bars on and saves keybinds for each character (Character Specific Keybindings turns on by itself).
-3. Type `/lazy` on each character.
+3. Type `/lazy v2` on each character (`/lazy` alone keeps the layout it last used; v1 until you choose).
 
 ## Manual fallback (no addon)
 

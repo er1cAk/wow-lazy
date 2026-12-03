@@ -1,4 +1,4 @@
--- Modules/ActionBars/Classes/Shaman.lua: shaman action bars. Edit this.
+-- Layouts/V2/Classes/Mage.lua: mage action bars, layout v2. Edit this.
 -- Written the way the keys sit on the keyboard. Every class gives each key the same job:
 --   Fight   1 pull   2 cooldown   3 mobility   (4 racial: see Races/)   5 one more fight spell
 --           Q opener   W builder   R second attack   T finisher   A interrupt / stealth   G execute / taunt
@@ -12,23 +12,24 @@
 -- (a different spell while stealthed). Leave a key out to keep its button empty.
 -- The highest known rank is used; unlearned spells are skipped and listed in chat.
 local _, ns = ...
-local S = ns.ActionBars.SLOT
+local L = ns.Layouts.v2
+local S = L.SLOT
 
-ns.ActionBars.CLASSES.SHAMAN = {
+L.CLASSES.MAGE = {
   -- Fight
   [S.MAIN] = {
-    Q = "Stormstrike",  W = "Lightning Bolt",  R = "Flame Shock",  T = "Chain Lightning",
-    A = "Earth Shock",  G = "Frost Shock",
-    ["1"] = "Purge",  ["2"] = { "Nature's Swiftness", "Mana Tide Totem" },  ["3"] = "Ghost Wolf",  ["5"] = "Searing Totem",
+    Q = "Fire Blast",  W = "Frostbolt",  R = "Fireball",  T = { "Pyroblast", "Arcane Missiles" },
+    A = "Counterspell",  G = "Cone of Cold",
+    ["1"] = "Shoot",  ["2"] = { "Arcane Power", "Combustion", "Presence of Mind" },  ["3"] = "Blink",
   },
-  -- Shift: heal, control
+  -- Shift: defend, control
   [S.SHIFT] = {
-    Q = "Healing Wave",  W = { "Lesser Healing Wave", "Healing Wave" },  R = "Chain Heal",  T = "Earthbind Totem",  G = "Cure Poison",  A = "Cure Disease",
+    Q = { "Ice Block", "Evocation" },  W = { "Ice Barrier", "Mana Shield" },  R = "Frost Nova",  T = "Polymorph",  G = "Remove Lesser Curse",
   },
-  -- Ctrl: shields, weapon, utility
+  -- Ctrl: buffs, conjure
   [S.CTRL] = {
-    W = { "Water Shield", "Lightning Shield" },  R = { "Windfury Weapon", "Flametongue Weapon", "Rockbiter Weapon" },  T = "Water Walking",
+    W = "Arcane Intellect",  R = { "Amplify Magic", "Dampen Magic" },  T = "Conjure Water",
   },
-  -- Clicks: the totems you drop before a pull (Searing Totem, for the fight, is on 5).
-  [S.CLICKS] = { { "Strength of Earth Totem", "Stoneskin Totem" }, { "Mana Spring Totem", "Healing Stream Totem" } },
+  -- Clicks: armors and food you make between fights.
+  [S.CLICKS] = { { "Ice Armor", "Frost Armor" }, "Mage Armor", "Conjure Food" },
 }

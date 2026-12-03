@@ -1,4 +1,4 @@
--- Modules/ActionBars/Classes/Rogue.lua: rogue action bars. Edit this.
+-- Layouts/V2/Classes/Warlock.lua: warlock action bars, layout v2. Edit this.
 -- Written the way the keys sit on the keyboard. Every class gives each key the same job:
 --   Fight   1 pull   2 cooldown   3 mobility   (4 racial: see Races/)   5 one more fight spell
 --           Q opener   W builder   R second attack   T finisher   A interrupt / stealth   G execute / taunt
@@ -12,23 +12,25 @@
 -- (a different spell while stealthed). Leave a key out to keep its button empty.
 -- The highest known rank is used; unlearned spells are skipped and listed in chat.
 local _, ns = ...
-local S = ns.ActionBars.SLOT
+local L = ns.Layouts.v2
+local S = L.SLOT
 
-ns.ActionBars.CLASSES.ROGUE = {
+L.CLASSES.WARLOCK = {
+  BURST = false, -- 2 is Life Tap, pressed all the time: the race's burst racial goes on 5 instead
   -- Fight
   [S.MAIN] = {
-    Q = "Backstab",  W = "Sinister Strike",  R = "Slice and Dice",  T = "Eviscerate",
-    A = "Kick",  G = "Rupture",
-    ["1"] = { "Shoot Bow", "Shoot Gun", "Shoot Crossbow", "Throw" },  ["2"] = { "Adrenaline Rush", "Blade Flurry", "Cold Blood" },  ["3"] = "Sprint",  ["5"] = "Gouge",
+    Q = "Immolate",  W = "Shadow Bolt",  R = "Corruption",  T = "Bane of Agony",
+    A = "Drain Life",  G = "Drain Soul",
+    ["1"] = "Shoot",  ["2"] = "Life Tap",  ["3"] = "Howl of Terror",
   },
-  -- Fight, stealthed (openers)
-  [S.FORM1] = {
-    Q = "Ambush",  W = "Cheap Shot",  R = "Garrote",  T = "Sap",
-    A = "Stealth",  G = "Pick Pocket",
-    ["1"] = "Distract",  ["2"] = { "Cold Blood", "Adrenaline Rush" },  ["3"] = "Sprint",  ["5"] = "Gouge",
-  },
-  -- Shift: defend, control (G empty: no Cloak of Shadows in Forever, rogues have no dispel)
+  -- Shift: heal, defend, control
   [S.SHIFT] = {
-    Q = "Vanish",  W = "Evasion",  R = "Feint",  T = "Kidney Shot",  A = "Blind",
+    Q = "Death Coil",  W = "Health Funnel",  R = "Shadow Ward",  T = "Fear",  G = "Banish",
   },
+  -- Ctrl: buffs, healthstone (Q empty: Felsteed and Dreadsteed are mount-journal mounts in Forever, not spells)
+  [S.CTRL] = {
+    W = { "Demon Armor", "Demon Skin" },  R = "Unending Breath",  T = "Create Healthstone",
+  },
+  -- Clicks: demons, summoned between fights.
+  [S.CLICKS] = { "Summon Imp", "Summon Voidwalker", { "Summon Felhunter", "Summon Succubus", "Summon Incubus" } },
 }
