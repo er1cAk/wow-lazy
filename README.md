@@ -19,7 +19,7 @@ Every key has the **same job on every class**: W is always your main button, T y
 ## Lazy start
 
 1. Install with WowUp (below).
-2. Out of combat, type `/lazy`. Do it once per character, and again when you learn new spells.
+2. Out of combat, type `/lazy`, then press **Reload** when it asks. Do it once per character, and again when you learn new spells.
 3. Open your class's [play guide](docs/play/README.md) and go.
 
 ## Install
@@ -41,7 +41,7 @@ If the addon list shows Lazy as out of date, tick **Load out of date AddOns** on
 ## First-time setup
 
 1. **Keyboard:** set up a gaming layer on your split keyboard (recommended). Two layers: [docs/KEYBOARD.md](docs/KEYBOARD.md) is the keyboard (Oryx) layer, which key sends what; [docs/KEYBINDS.md](docs/KEYBINDS.md) is the WoW layer, what each key and click does.
-2. **In game, out of combat:** type `/lazy`. It turns on the bars it uses and saves keybinds for this character (the game's Character Specific Keybindings turns on by itself).
+2. **In game, out of combat:** type `/lazy`. It turns on the bars it uses and saves keybinds for this character (the game's Character Specific Keybindings turns on by itself). When it's done it asks you to reload: press **Reload** (or type `/reload`).
 
 Run `/lazy` once on each character. Run it again whenever you learn new spells.
 
@@ -76,7 +76,10 @@ Lazy: binds ok - 52 keys bound; changes:
 Lazy: editmode skipped - Edit Mode isn't available in this client
 Lazy: raidframes ok - frame options set; 8 click bindings
 Lazy: done: 3 ok, 1 warning, 0 failed, 1 skipped.
+Lazy: /reload to finish: until then your action bars can throw errors in combat.
 ```
+
+Then a popup asks to reload. Reload: while `/lazy` runs, the game's own bar, settings and Edit Mode code runs inside Lazy's addon code, and until a reload Forever treats those frames as touched by an addon: in combat each ability press throws *"Secret values are only allowed during untainted execution"* on the action buttons. Everything Lazy set stays after the reload. Copy the report with `/lazy log` first if you need it; a reload clears it.
 
 ## The layout (v2)
 

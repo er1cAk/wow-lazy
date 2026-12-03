@@ -3,6 +3,7 @@
 -- /lazy v1 and /lazy v2 switch this character to that layout (Layouts/<V>/) and set everything up;
 -- plain /lazy keeps the layout the character last used (v1 if it never chose one).
 -- Each module reports its own status (Lib/Log.lua); /lazy log copies the full last report.
+-- Every setup run ends by asking for a reload (Lib/Reload.lua: the game's frames run clean again).
 -- Loaded last, after all modules have registered.
 local _, ns = ...
 
@@ -80,12 +81,14 @@ SlashCmdList.LAZY = function(arg)
     local reports = {}
     for _, m in ipairs(ns.modules) do reports[#reports + 1] = run(m, "apply") end
     ns.Log.Summary(reports)
+    ns.Reload.Ask()
     return
   end
 
   local m = ns.GetModule(arg)
   if not m then Print("unknown part '" .. arg .. "'.") return help() end
   ns.Log.Summary({ run(m, "apply") })
+  ns.Reload.Ask()
 end
 
 -- Run each module's onLogin (things the game forgets on reload, e.g. a hidden frame).
