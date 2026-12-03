@@ -1,51 +1,39 @@
 -- Modules/Keybinds/Layout.lua: the keyboard layout. Same for every class. Edit this.
--- Portable: only keys every keyboard has (1-5, Q-T, A-G, Z-B, Shift, Ctrl). No Alt.
+-- Portable: only keys every keyboard has (1-5, Q-T, A-G, Shift, Ctrl). No Alt.
 -- Don't add keys a Voyager or a normal keyboard lacks. See docs/KEYBOARD.md and docs/KEYBINDS.md.
 --
--- Strict layout: every button sits at its key's spot, one small keyboard per layer (Lib/KeyOrder.lua).
--- Every class uses the same key for the same job:
---   W builder   R second attack   Q opener   T finisher   G execute / taunt
---   X cooldown  C mobility        A interrupt / stealth    Z pull
--- Shift + the same keys = heal, defend, control. Ctrl + the same keys = buffs, utility.
--- Yours, never filled by Lazy: 4 5 potions, Shift Z X C V combat items, Ctrl Z X C V everyday items.
+-- Strict layout: every button sits at its key's spot, one small keyboard per layer (Lib/KeyOrder.lua),
+-- three rows each: number, top, home. The keyboard is for fighting. Every class uses the same key for
+-- the same job:
+--   1 pull   2 cooldown   3 mobility   4 racial   5 one more fight spell
+--   Q opener   W builder   R second attack   T finisher   A interrupt / stealth   G execute / taunt
+-- Shift + Q-G = heal, defend, control, cleanse. Ctrl + Q-G = buffs, utility.
+-- Yours, never filled by Lazy: Shift 1-5, your fight items (potions, bandage, trinkets).
+-- The bottom row (Z X C V B, with or without Shift / Ctrl) is the game's: sit, character, bags...
 local _, ns = ...
 
 ns.Keybinds = {
   -- Each bar: the binding prefix for its buttons and { [button] = key }, from the key's spot on screen.
   bars = {
-    { name = "numbers", binding = "MULTIACTIONBAR3BUTTON", keys = ns.KeyOrder.Keys("numbers") },               -- bar 4: 1-5
-    { name = "fight",   binding = "ACTIONBUTTON",          keys = ns.KeyOrder.Keys("fight") },                 -- main bar
-    { name = "bottom",  binding = "MULTIACTIONBAR6BUTTON", keys = ns.KeyOrder.Keys("bottom") },                -- bar 7: Z-B
-    { name = "shift",   binding = "MULTIACTIONBAR1BUTTON", keys = ns.KeyOrder.Keys("mod", "SHIFT-", "MultiBarBottomLeft") },
-    { name = "ctrl",    binding = "MULTIACTIONBAR2BUTTON", keys = ns.KeyOrder.Keys("mod", "CTRL-", "MultiBarBottomRight") },
-    -- Your item rows: Lazy binds these keys but never fills or clears the buttons.
-    { name = "items-shift", binding = "MULTIACTIONBAR5BUTTON", keys = ns.KeyOrder.Keys("items", "SHIFT-", "MultiBar5"), yours = true },
-    { name = "items-ctrl",  binding = "MULTIACTIONBAR4BUTTON", keys = ns.KeyOrder.Keys("items", "CTRL-", "MultiBarLeft"), yours = true },
+    { name = "numbers", binding = "MULTIACTIONBAR3BUTTON", keys = ns.KeyOrder.Keys("numbers") },        -- bar 4: 1-5
+    { name = "fight",   binding = "ACTIONBUTTON",          keys = ns.KeyOrder.Keys("fight") },          -- main bar
+    { name = "shift",   binding = "MULTIACTIONBAR1BUTTON", keys = ns.KeyOrder.Keys("shift", "SHIFT-") }, -- bar 2
+    { name = "ctrl",    binding = "MULTIACTIONBAR2BUTTON", keys = ns.KeyOrder.Keys("ctrl", "CTRL-") },   -- bar 3
+    -- Your fight items, Shift 1-5 (bar 6): Lazy binds these keys but never fills or clears the buttons.
+    { name = "items-shift", binding = "MULTIACTIONBAR5BUTTON", keys = ns.KeyOrder.Keys("items", "SHIFT-"), yours = true },
   },
 
-  -- A key whose button is empty in every form on this character gets the game's own action back
-  -- (a Tauren has no B racial, so B opens the bags). Your item keys (4 5 and the bars marked yours)
-  -- stay bound even while empty, since you drag items on whenever you have them.
-  yours = { ["4"] = true, ["5"] = true },
+  -- A key whose button is empty in every form on this character gets the game's own action back.
+  -- Your item keys (bars marked yours) stay bound even while empty, since you drag items on whenever
+  -- you have them.
+  yours = {},
 
   -- ESDF movement. WASD keys are reused for abilities. Also bound with Shift and Ctrl held, so you
   -- keep moving while holding a layer key (the game's own Ctrl+S would otherwise mute the sound).
   movement = { E = "MOVEFORWARD", D = "MOVEBACKWARD", S = "STRAFELEFT", F = "STRAFERIGHT" },
 
-  -- Anything else: key = binding action.
-  -- Party targeting is on Shift+1-5 so it works without an Alt key (Voyager has only 2 thumb keys).
+  -- Anything else: key = binding action. Party members: the game's F1-F5, mouseover and frame clicks.
   extra = {
-    ["SHIFT-1"] = "TARGETSELF",
-    ["SHIFT-2"] = "TARGETPARTYMEMBER1",
-    ["SHIFT-3"] = "TARGETPARTYMEMBER2",
-    ["SHIFT-4"] = "TARGETPARTYMEMBER3",
-    ["SHIFT-5"] = "TARGETPARTYMEMBER4",
-
-    -- Panels the layout took the default key from (B bags, C character).
-    -- Spellbook P, talents N, quest log L and map M keep their default keys.
-    ["CTRL-B"]  = "OPENALLBAGS",
-    ["SHIFT-B"] = "TOGGLECHARACTER0",
-
     -- Interact key: loot, talk to NPCs, pick up quest objects (SoftTargetInteract in Settings/CVars.lua).
     ["CTRL-A"] = "INTERACTTARGET",
 
@@ -61,16 +49,26 @@ ns.Keybinds = {
   -- one: Ctrl + a right-hand letter, for things used out of combat. Read from the game, so it moves
   -- what your account really had there; /lazy lists every key it moved or freed.
   moved = {
-    Z = "CTRL-H",           -- sheathe / unsheathe weapon (H: holster)
-    X = "CTRL-K",           -- sit / move down (K: kneel)
     G = "CTRL-L",           -- target last hostile (L: last)
-    V = "CTRL-N",           -- enemy nameplates (N: nameplates)
-    ["SHIFT-V"] = "CTRL-J", -- friendly nameplates
-    ["CTRL-V"] = "CTRL-U",  -- all nameplates
     R = "CTRL-Y",           -- chat reply
     ["SHIFT-R"] = "CTRL-I", -- re-whisper
     ["CTRL-S"] = "CTRL-O",  -- toggle sound (O: off); Ctrl+S strafes left now
-    ["SHIFT-C"] = "CTRL-P", -- item comparison cycling (P: peek); Shift+C is a combat item key now
+  },
+
+  -- Keys older versions bound that are the game's again: the bottom row, with and without Shift / Ctrl.
+  -- Each gets the game's own action back, unless you bound something of your own there.
+  -- Value: what an older Lazy bound there besides a bar button.
+  released = {
+    Z = true, X = true, C = true, V = true, B = true,
+    ["SHIFT-Z"] = true, ["SHIFT-X"] = true, ["SHIFT-C"] = true, ["SHIFT-V"] = true, ["SHIFT-B"] = "TOGGLECHARACTER0",
+    ["CTRL-Z"] = true, ["CTRL-X"] = true, ["CTRL-C"] = true, ["CTRL-V"] = true, ["CTRL-B"] = "OPENALLBAGS",
+  },
+
+  -- Where older versions moved a game action off a released key: emptied again once the action is
+  -- back on its own key. New key = old key.
+  unmoved = {
+    ["CTRL-H"] = "Z", ["CTRL-K"] = "X", ["CTRL-N"] = "V", ["CTRL-J"] = "SHIFT-V", ["CTRL-U"] = "CTRL-V",
+    ["CTRL-P"] = "SHIFT-C",
   },
 
   -- Keys to unbind first: the game's defaults that would still fire Lazy's buttons

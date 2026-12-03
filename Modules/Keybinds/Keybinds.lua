@@ -1,6 +1,6 @@
 -- Modules/Keybinds/Keybinds.lua: applies Layout.lua for this character.
 -- Runs after the bars are filled. A key whose button is empty in every form gets the game's own action
--- back (no B racial: B opens the bags), so Lazy only takes the keys it uses on this character; if you
+-- back, so Lazy only takes the keys it uses on this character; if you
 -- bound something of your own to such a key, it stays. That makes keybinds per character: they're
 -- saved as this character's set ("Character Specific Keybindings").
 -- Before changing anything it reads what the game had on each key, so actions Lazy displaces are
@@ -79,7 +79,12 @@ ns.RegisterModule({
         end
       end
     end
-    local defaults = gameDefaults(emptyKeys)
+    -- Keys older versions bound that are the game's again (Layout.released, Layout.unmoved).
+    local lookup = {}
+    for _, key in ipairs(emptyKeys) do lookup[#lookup + 1] = key end
+    for key in pairs(L.released or {}) do lookup[#lookup + 1] = key end
+    for newKey in pairs(L.unmoved or {}) do lookup[#lookup + 1] = newKey end
+    local defaults = gameDefaults(lookup)
 
     -- What the game has on the keys Lazy will change, before changing them.
     local before = {}
@@ -135,13 +140,34 @@ ns.RegisterModule({
         lines[#lines + 1] = string.format("%s %s -> unbound", keyText(key), actionText(action))
       end
     end
+
+    -- Keys Lazy no longer uses get the game's own action back, if they still press what an older Lazy
+    -- put there (a bar button or its own extra). Something you bound there yourself stays.
+    local back = {}
+    for key, old in pairs(L.released or {}) do
+      local now, default = GetBindingAction(key) or "", defaults[key] or ""
+      if now ~= default and (now == "" or isBarButton(now) or now == old) then
+        if default ~= "" then bind(key, default) else SetBinding(key) end
+        back[#back + 1] = keyText(key) .. (default ~= "" and (" " .. actionText(default)) or "")
+      end
+    end
+    -- The key an older Lazy moved such an action to is emptied once the action is home again.
+    for newKey, oldKey in pairs(L.unmoved or {}) do
+      local now, moved = GetBindingAction(newKey) or "", defaults[oldKey] or ""
+      if now ~= "" and now == moved and now ~= (defaults[newKey] or "") and GetBindingAction(oldKey) == moved then
+        if (defaults[newKey] or "") ~= "" then bind(newKey, defaults[newKey]) else SetBinding(newKey) end
+        back[#back + 1] = keyText(newKey) .. " freed"
+      end
+    end
     table.sort(lines)
     table.sort(given)
     table.sort(unbound)
     table.sort(kept)
+    table.sort(back)
     if #kept > 0 then lines[#lines + 1] = "nothing on them here, your own bind kept: " .. table.concat(kept, ", ") end
     if #given > 0 then lines[#lines + 1] = "nothing on them here, game's own key again: " .. table.concat(given, ", ") end
     if #unbound > 0 then lines[#lines + 1] = "nothing on them here, unbound: " .. table.concat(unbound, ", ") end
+    if #back > 0 then lines[#lines + 1] = "the game's again: " .. table.concat(back, ", ") end
 
     SaveBindings(Enum and Enum.BindingSet and Enum.BindingSet.Character or 2) -- this character's set
     report:Done(bound .. " keys bound" .. (#lines > 0 and "; changes:" or ""), lines)

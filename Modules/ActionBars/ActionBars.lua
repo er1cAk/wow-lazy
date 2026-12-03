@@ -51,11 +51,14 @@ end
 -- Which kind of bar a plan list belongs to (for the button positions in Lib/KeyOrder.lua).
 local function kindOf(start)
   local S = AB.SLOT
-  if start == S.SHIFT or start == S.CTRL then return "mod" end
-  if start == S.MODES then return "numbers" end
-  if start == S.BOTTOM then return "bottom" end
+  if start == S.SHIFT then return "shift" end
+  if start == S.CTRL then return "ctrl" end
+  if start == S.NUMBERS then return "numbers" end
+  if start == S.ITEMS then return "items" end
   return "fight"
 end
+
+local function isLayer(kind) return kind == "shift" or kind == "ctrl" end
 
 -- Slot of `key` on the bar starting at `start`, or nil if the key has no button there.
 local function slotFor(start, kind, key)
@@ -63,7 +66,7 @@ local function slotFor(start, kind, key)
   return button and (start + button - 1)
 end
 
--- Keys on bars the game doesn't swap for forms (the bottom row Z X C, and Shift / Ctrl keys a class gives
+-- Keys on bars the game doesn't swap for forms (the number row 1-5, and Shift / Ctrl keys a class gives
 -- a form's own spell) can still change with the form. Where a key does the same in every form it's
 -- placed once; where it differs, one character macro picks by form: [bonusbar:N] is the form's own bar.
 local BONUS = { [AB.SLOT.FORM1] = 1, [AB.SLOT.FORM2] = 2, [AB.SLOT.FORM3] = 3 }
@@ -76,7 +79,7 @@ local function macroName(start, key)
 end
 
 -- `extra` is an optional spell cast after the key's own spells in the same press: the race's burst
--- racial on X ({ name, entry }).
+-- racial on 2 ({ name, entry }).
 local function placeResolved(slot, name, what, list, extra)
   if #list == 0 then
     if extra then ns.ActionSlot.PlaceSpell(slot, extra.entry); placed = placed + 1 end
@@ -131,15 +134,15 @@ local function placeByForm(slot, name, what, branches, extra)
   placeResolved(slot, name, what, list, extra)
 end
 
--- Bottom row: the key's entry in each Fight plan (no form and every form bar).
-local function placeBottomKey(book, plan, key, missing, extra)
+-- Number row: the key's entry in each Fight plan (no form and every form bar).
+local function placeNumberKey(book, plan, key, missing, extra)
   local branches = {}
   for start, keys in pairs(plan) do
     if start == AB.SLOT.MAIN or BONUS[start] then
       branches[#branches + 1] = { bonus = BONUS[start], r = Macros.Resolve(book, keys[key], missing) }
     end
   end
-  placeByForm(slotFor(AB.SLOT.BOTTOM, "bottom", key), "Key " .. key, key, branches, extra)
+  placeByForm(slotFor(AB.SLOT.NUMBERS, "numbers", key), "Key " .. key, key, branches, extra)
 end
 
 -- Shift / Ctrl key with a form's own entry ([S.FORM3] = { Q = "Frenzied Regeneration" } in the Shift
@@ -157,22 +160,22 @@ local function placeModKey(book, plan, start, key, missing)
     branches[#branches + 1] = { bonus = BONUS[s], r = r }
   end
   branches[#branches + 1] = { r = Macros.Resolve(book, shared[key], missing) }
-  placeByForm(slotFor(start, "mod", key), macroName(start, key), LAYER[start] .. key, branches)
+  placeByForm(slotFor(start, kindOf(start), key), macroName(start, key), LAYER[start] .. key, branches)
 end
 
 local function placeClass(book, missing, burst)
   local class = ns.Player.Class()
   local plan = AB.CLASSES[class]
   if not plan then report:Warn("no action bar plan for class " .. tostring(class) .. " yet") return end
-  local bottomKeys, modKeys = {}, {}
+  local numberKeys, modKeys = {}, {}
   for start, keys in pairs(plan) do
-    if type(start) == "number" then
+    if type(start) == "number" and start ~= AB.SLOT.CLICKS then
       local kind = kindOf(start)
       -- Shift / Ctrl keys that name a form's own entry ([S.FORM1] = { ... } inside the plan).
       local formKeys = {}
       for form, own in pairs(keys) do
         if type(form) == "number" then
-          if kind == "mod" and BONUS[form] then
+          if isLayer(kind) and BONUS[form] then
             for key in pairs(own) do formKeys[key] = true end
           else
             errors[#errors + 1] = ("%s: a form table only works inside the Shift or Ctrl plan, as S.FORM1-3"):format(class)
@@ -189,8 +192,8 @@ local function placeClass(book, missing, burst)
           if slot then
             local ok, err = pcall(placeEntry, book, slot, entry, missing, macroName(start, key), (LAYER[start] or "") .. key)
             if not ok then errors[#errors + 1] = "key " .. key .. ": " .. tostring(err) end
-          elseif kind == "fight" and ns.KeyOrder.Button("bottom", key) then
-            bottomKeys[key] = true
+          elseif kind == "fight" and ns.KeyOrder.Button("numbers", key) then
+            numberKeys[key] = true
           else
             missing[#missing + 1] = ("%s: key %s isn't on the %s bar"):format(class, tostring(key), kind)
           end
@@ -198,9 +201,9 @@ local function placeClass(book, missing, burst)
       end
     end
   end
-  if burst then bottomKeys.X = true end
-  for key in pairs(bottomKeys) do
-    local ok, err = pcall(placeBottomKey, book, plan, key, missing, key == "X" and burst or nil)
+  if burst then numberKeys["2"] = true end
+  for key in pairs(numberKeys) do
+    local ok, err = pcall(placeNumberKey, book, plan, key, missing, key == "2" and burst or nil)
     if not ok then errors[#errors + 1] = "key " .. key .. ": " .. tostring(err) end
   end
   for _, mk in ipairs(modKeys) do
@@ -209,9 +212,9 @@ local function placeClass(book, missing, burst)
   end
 end
 
--- Slot of a racial key (V or B) on the plain bottom row.
-local function raceSlot(key)
-  return slotFor(AB.SLOT.BOTTOM, "bottom", key)
+-- Slot of a plain number key (4: the racial, 5: a warlock's burst racial).
+local function numberSlot(key)
+  return slotFor(AB.SLOT.NUMBERS, "numbers", key)
 end
 
 -- The race file(s) to use: Races/<Race>.lua, or every race's if the token has no file (e.g. Skyborne's
@@ -232,44 +235,101 @@ local function burstRacial(book)
   end
 end
 
--- V and B. A class that keeps X for something else (BURST = false in its file) gets the burst
--- racial on B instead, which is free for every race that has one.
-local function placeRace(book, missing, burstOnB)
+-- The combat racial on 4. A class that keeps 2 for something else (BURST = false in its file) gets the
+-- burst racial on 5 instead. The utility racial (Perception, Find Treasure...) goes on the click bar.
+local function placeRace(book, missing, burstOnFive)
   local plans, found = racePlans()
-  local taken = {}
+  local four, five = numberSlot("4"), numberSlot("5")
+  local done = false
   for _, plan in ipairs(plans) do
-    for key, entry in pairs(plan) do
-      local slot = raceSlot(key)
-      local r = slot and not taken[slot] and Macros.Resolve(book, entry, found and missing or nil)
-      if r then placeResolved(slot, "Key " .. key, key, { { r = r } }); taken[slot] = true end
-    end
+    local r = not done and Macros.Resolve(book, plan.combat, found and missing or nil)
+    if r then placeResolved(four, "Key 4", "4", { { r = r } }); done = true end
   end
-  local b = raceSlot("B")
-  if burstOnB and not taken[b] then ns.ActionSlot.PlaceSpell(b, burstOnB.entry); placed = placed + 1 end
+  if burstOnFive then ns.ActionSlot.PlaceSpell(five, burstOnFive.entry); placed = placed + 1 end
   if not found then report:Warn("no race file for '" .. tostring(ns.Player.Race()) .. "'; add one in Modules/ActionBars/Races/") end
 end
 
+-- The click bar: the class's CLICKS list in order, then the race's utility racial. No keys.
+local function placeClicks(book, missing)
+  local plan = AB.CLASSES[ns.Player.Class()] or {}
+  local entries = {}
+  for _, entry in ipairs(plan[AB.SLOT.CLICKS] or {}) do entries[#entries + 1] = { entry = entry, missing = missing } end
+  local plans, found = racePlans()
+  for _, race in ipairs(plans) do
+    if race.utility then entries[#entries + 1] = { entry = race.utility, missing = found and missing or nil } end
+  end
+  local button = 0
+  for _, e in ipairs(entries) do
+    local r = button < AB.BAR_SIZE and Macros.Resolve(book, e.entry, e.missing)
+    if r then
+      local slot = AB.SLOT.CLICKS + button
+      button = button + 1
+      placeResolved(slot, "Click " .. button, "click " .. button, { { r = r } })
+    end
+  end
+end
+
 -- Every slot Lazy fills on this character: each key the class plan names, in every form (form tables
--- on Shift / Ctrl included) and the racial keys. Every other key is yours.
+-- on Shift / Ctrl included), the racial keys and the whole click bar. Every other key is yours.
 local function ownedSlots()
   local owned = {}
   local function own(slot) if slot then owned[slot] = true end end
   local classPlan = AB.CLASSES[ns.Player.Class()] or {}
   for start, keys in pairs(classPlan) do
-    local kind = type(start) == "number" and kindOf(start)
+    local kind = type(start) == "number" and start ~= AB.SLOT.CLICKS and kindOf(start)
     for key, v in pairs(kind and keys or {}) do
       if type(key) == "string" then
-        own(slotFor(start, kind, key) or (kind == "fight" and slotFor(AB.SLOT.BOTTOM, "bottom", key)))
-      elseif kind == "mod" and type(v) == "table" then
+        own(slotFor(start, kind, key) or (kind == "fight" and numberSlot(key)))
+      elseif isLayer(kind) and type(v) == "table" then
         for formKey in pairs(v) do own(slotFor(start, kind, formKey)) end
       end
     end
   end
   for _, plan in ipairs((racePlans())) do
-    for key in pairs(plan) do own(raceSlot(key)) end
-    if plan.burst then own(raceSlot(classPlan.BURST == false and "B" or "X")) end -- where the burst racial goes
+    if plan.combat then own(numberSlot("4")) end
+    if plan.burst then own(numberSlot(classPlan.BURST == false and "5" or "2")) end -- where the burst racial goes
   end
+  for button = 0, AB.BAR_SIZE - 1 do own(AB.SLOT.CLICKS + button) end
   return owned
+end
+
+-- The first empty button in the given rooms (AB.ITEM_ROOMS entries), or nil.
+local function freeButton(rooms)
+  for _, room in ipairs(rooms) do
+    if room.kind then
+      local keys = ns.KeyOrder.Keys(room.kind, "", AB.FRAME[room.start])
+      local order = {}
+      for button, key in pairs(keys) do order[#order + 1] = { button = button, key = key } end
+      table.sort(order, function(a, b) return a.key < b.key end)
+      for _, o in ipairs(order) do
+        local slot = room.start + o.button - 1
+        if ns.ActionSlot.IsEmpty(slot) then return slot, "Shift+" .. o.key end
+      end
+    else
+      for slot = room.start, room.start + room.size - 1 do
+        if ns.ActionSlot.IsEmpty(slot) then return slot, "click-only room" end
+      end
+    end
+  end
+end
+
+-- Your items never get lost: an item on a slot Lazy is about to empty (a potion on 4 from an older
+-- layout) moves to a free item key or click-only room first. Returns "Potion -> Shift+5" lines.
+local function rescueItems(slots, rooms)
+  local lines, order = {}, {}
+  for slot in pairs(slots) do order[#order + 1] = slot end
+  table.sort(order) -- 4 before 5: they keep their order on the new keys
+  for _, slot in ipairs(order) do
+    local item = ns.ActionSlot.ItemID(slot)
+    if item then
+      local to, where = freeButton(rooms)
+      if to then
+        ns.ActionSlot.Move(slot, to)
+        lines[#lines + 1] = ns.ActionSlot.ItemName(item) .. " -> " .. where
+      end
+    end
+  end
+  return lines
 end
 
 -- Spots on the grid bars with no key (E S D F, the 6th column, buttons past the row's end).
@@ -315,8 +375,8 @@ local function removeDuplicates(owned)
   return removed
 end
 
--- Takes off what an older Lazy put on a key it no longer fills (AB.RETIRED: the Hearthstone on Ctrl G,
--- forms and stances on 1 2 3), if it's still there. Once per character (LazyCharDB.retired), so
+-- Takes off what an older Lazy put on a key it no longer fills (AB.RETIRED: the Hearthstone on Ctrl G
+-- moves to a click-only room), if it's still there. Once per character (LazyCharDB.retired), so
 -- whatever you put on those keys later stays. Returns the names, for the report.
 local function removeRetired(owned)
   local removed = {}
@@ -330,7 +390,11 @@ local function removeRetired(owned)
       if slot and not owned[slot] then
         local item, spell = ns.ActionSlot.ItemID(slot), ns.ActionSlot.SpellName(slot)
         local name = (item and r.items and r.items[item]) or (spell and spells[spell] and spell)
-        if name then
+        if name and item then
+          local to, where = freeButton({ AB.ITEM_ROOMS[2], AB.ITEM_ROOMS[3] }) -- items: a click-only room
+          if to then ns.ActionSlot.Move(slot, to) else ns.ActionSlot.Clear(slot) end
+          removed[#removed + 1] = name .. (to and (" -> " .. where) or "")
+        elseif name then
           ns.ActionSlot.Clear(slot)
           removed[#removed + 1] = name
         end
@@ -385,14 +449,22 @@ ns.RegisterModule({
     local missing = {}
     showBars()
     local owned = ownedSlots()
+    local emptied = {}
+    if AB.CLEAR_FIRST then
+      for slot in pairs(owned) do emptied[slot] = true end
+      for slot in pairs(spotsWithoutKey()) do emptied[slot] = true end
+    end
+    local rescued = rescueItems(emptied, AB.ITEM_ROOMS)
     clearOwned(owned)
     local burst = burstRacial(book)
     local burstOnX = (AB.CLASSES[ns.Player.Class()] or {}).BURST ~= false
     placeClass(book, missing, burstOnX and burst or nil)
     placeRace(book, missing, not burstOnX and burst or nil)
+    placeClicks(book, missing)
     local removed = removeDuplicates(owned)
     for _, name in ipairs(removeRetired(owned)) do removed[#removed + 1] = name end
     report:Done(placed .. " spells placed" .. (#removed > 0 and "; taken off keys Lazy no longer fills:" or ""), removed)
+    if #rescued > 0 then report:Warn("your items moved off keys Lazy fills now:", rescued) end
     local lines = notLearned(missing)
     if #lines > 0 then report:Warn(#lines .. " not learned yet (run /lazy again when you learn them)", lines) end
     if #errors > 0 then report:Fail(#errors .. " slot(s) failed: " .. table.concat(errors, "; ")) end

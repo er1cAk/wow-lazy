@@ -1,13 +1,13 @@
 -- Modules/ActionBars/Classes/Warrior.lua: warrior action bars. Edit this.
 -- Written the way the keys sit on the keyboard. Every class gives each key the same job:
---   Fight   Q opener   W builder   R second attack   T finisher
---           A interrupt / stealth   G execute / taunt
---           Z pull     X cooldown  C mobility
---   Shift + Q emergency   W heal/defend 1   R heal/defend 2   T crowd control   G dispel
+--   Fight   1 pull   2 cooldown   3 mobility   (4 racial: see Races/)   5 one more fight spell
+--           Q opener   W builder   R second attack   T finisher   A interrupt / stealth   G execute / taunt
+--   Shift + Q emergency   W heal/defend 1   R heal/defend 2   T crowd control   G cleanse   A second cleanse
 --   Ctrl  + Q mount/travel   W buff 1   R buff 2   T food/water/conjure
---   Modes   1 2 3 auras / aspects / totems / pets   (V B racials: see Races/)
--- The keyboard is for fighting. Switching form or stance on purpose is a click on the game's stance bar;
--- a form key here only takes you back into a form from caster form ([noform]), never out of one.
+--   Clicks  [S.CLICKS] = { ... }: what you set once between fights (auras, aspects, armors, pets), in
+--           order on a bar without keys.
+-- The keyboard is for fighting: forms and stances are clicks on the game's stance bar. The bottom row
+-- (Z X C V B) is the game's own (sit, character, bags...).
 -- A key holds a spell, { "First choice", "Fallback" }, or a smart entry (see Modules/ActionBars/Macros.lua):
 --   { lines = { "Execute", "Victory Rush" } }    one press tries each line in turn
 --   { clauses = { "[stance:3] Pummel", "Berserker Stance" } }   one /cast with conditions
@@ -21,8 +21,8 @@ local S = ns.ActionBars.SLOT
 -- A interrupts in every stance: Shield Bash with a shield in Battle or Defensive, Pummel in Berserker;
 -- without a shield it switches you to Berserker first (press A again: Pummel).
 -- G: Execute, or Victory Rush when Execute can't be used (target above 20%, after a kill).
--- C: Charge (Battle) / Intercept (Berserker) with Bloodrage in the same press once you're in combat;
--- in Defensive it switches you to Battle first (press C again: Charge).
+-- 3: Charge (Battle) / Intercept (Berserker) with Bloodrage in the same press once you're in combat;
+-- in Defensive it switches you to Battle first (press 3 again: Charge).
 -- Shift W / R (Shield Block, Shield Wall, with a shield) switch you to Defensive first; Shift G (Berserker
 -- Rage, breaks fear) to Berserker.
 ns.ActionBars.CLASSES.WARRIOR = {
@@ -31,23 +31,23 @@ ns.ActionBars.CLASSES.WARRIOR = {
     Q = "Overpower",  W = "Heroic Strike",  R = "Rend",  T = { "Mortal Strike", "Bloodthirst", "Shield Slam" },
     A = { clauses = { "[equipped:Shields,nostance:3] Shield Bash", "[stance:3] Pummel", "Berserker Stance" } },
     G = { lines = { "Execute", "Victory Rush" } },
-    Z = { "Shoot Bow", "Shoot Gun", "Shoot Crossbow", "Throw" },  X = { "Sweeping Strikes", "Death Wish", "Bloodrage" },
-    C = { lines = { "Charge", "[combat] Bloodrage" } },
+    ["1"] = { "Shoot Bow", "Shoot Gun", "Shoot Crossbow", "Throw" },  ["2"] = { "Sweeping Strikes", "Death Wish", "Bloodrage" },
+    ["3"] = { lines = { "Charge", "[combat] Bloodrage" } },
   },
   -- Fight, Defensive Stance (tank)
   [S.FORM2] = {
     Q = "Heroic Strike",  W = "Sunder Armor",  R = "Revenge",  T = { "Shield Slam", "Bloodthirst", "Mortal Strike" },
     A = { clauses = { "[equipped:Shields,nostance:3] Shield Bash", "[stance:3] Pummel", "Berserker Stance" } },
     G = "Taunt",
-    Z = { "Shoot Bow", "Shoot Gun", "Shoot Crossbow", "Throw" },  X = "Bloodrage",  C = "Battle Stance",
+    ["1"] = { "Shoot Bow", "Shoot Gun", "Shoot Crossbow", "Throw" },  ["2"] = "Bloodrage",  ["3"] = "Battle Stance",
   },
   -- Fight, Berserker Stance
   [S.FORM3] = {
     Q = "Cleave",  W = "Heroic Strike",  R = "Whirlwind",  T = { "Bloodthirst", "Mortal Strike" },
     A = { clauses = { "[equipped:Shields,nostance:3] Shield Bash", "[stance:3] Pummel", "Berserker Stance" } },
     G = { lines = { "Execute", "Victory Rush" } },
-    Z = { "Shoot Bow", "Shoot Gun", "Shoot Crossbow", "Throw" },  X = { "Recklessness", "Death Wish", "Bloodrage" },
-    C = { lines = { "[combat] Bloodrage", "Intercept" } },
+    ["1"] = { "Shoot Bow", "Shoot Gun", "Shoot Crossbow", "Throw" },  ["2"] = { "Recklessness", "Death Wish", "Bloodrage" },
+    ["3"] = { lines = { "[combat] Bloodrage", "Intercept" } },
   },
   -- Shift T in Defensive: Challenging Shout (taunt all), like the Bear's Challenging Roar.
   -- Shift: defend, control

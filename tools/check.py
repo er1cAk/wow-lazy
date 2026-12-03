@@ -31,6 +31,11 @@ FORM_BARS = {
 }
 
 
+# Keys each plan may name (Lib/KeyOrder.lua): the plain Fight keys incl. the number row (4 is the
+# racial), Shift and Ctrl top + home rows. The bottom row (Z X C V B) is the game's.
+KEYS = {"FIGHT": set("QWRTAG") | {"1", "2", "3", "5"}, "SHIFT": set("QWRTAG"), "CTRL": set("QWRTG")}
+
+
 def rel(path):
     return os.path.relpath(path, ROOT)
 
@@ -82,13 +87,22 @@ def check_names(spells):
         token = re.search(r"CLASSES\.(\w+) = \{", src).group(1)
         uses = []
         for bar, (_, keys) in class_plans(src).items():
+            if bar == "CLICKS":  # a list, no keys: cast out of a fight, in no form
+                uses += [(f"CLICKS {i + 1}", n, None, c, role) for i, e in enumerate(keys) for n, c, role in names_in(e)]
+                continue
             forms = FORM_BARS.get(token, {}).get(bar, ["no form"] if bar == "MAIN" else None)
+            allowed = KEYS.get("FIGHT" if bar == "MAIN" or bar.startswith("FORM") else bar, set())
             for key, entry in keys.items():
+                if not key.startswith("FORM") and key not in allowed:
+                    errors.append(f"{rel(path)}: {bar} {key}: no such key on this bar (keys: {' '.join(sorted(allowed))})")
+                    continue
                 if key.startswith("FORM"):  # a form's own Shift / Ctrl spells: must work in that form
                     if bar not in ("SHIFT", "CTRL") or key not in FORM_BARS.get(token, {}):
                         errors.append(f"{rel(path)}: {bar} {key}: form tables only go inside SHIFT or CTRL, for a form the class has")
                         continue
                     for k, e in entry.items():
+                        if k not in KEYS[bar]:
+                            errors.append(f"{rel(path)}: {bar} {key} {k}: no such key on this bar")
                         uses += [(f"{bar} {key} {k}", n, FORM_BARS[token][key], c, role) for n, c, role in names_in(e)]
                 else:
                     uses += [(f"{bar} {key}", n, forms, c, role) for n, c, role in names_in(entry)]

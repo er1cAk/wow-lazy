@@ -55,12 +55,12 @@ def show(x):
     return s
 
 # Keyboard order, with each key's job.
-FIGHT = [("Q","opener"),("W","builder"),("R","second attack"),("T","finisher"),
-         ("A","interrupt / stealth"),("G","execute / taunt"),
-         ("Z","pull"),("X","cooldown"),("C","mobility")]
-SHIFT = [("Q","emergency"),("W","heal / defend 1"),("R","heal / defend 2"),("T","crowd control"),("G","dispel")]
+FIGHT = [("1","pull"),("2","cooldown"),("3","mobility"),("5","one more"),
+         ("Q","opener"),("W","builder"),("R","second attack"),("T","finisher"),
+         ("A","interrupt / stealth"),("G","execute / taunt")]
+SHIFT = [("Q","emergency"),("W","heal / defend 1"),("R","heal / defend 2"),("T","crowd control"),
+         ("G","cleanse"),("A","second cleanse")]
 CTRL  = [("Q","mount / travel"),("W","buff 1"),("R","buff 2"),("T","food / water / conjure")]
-MODES = ["1","2","3"]
 
 def jobs(row): return " · ".join(f"{k} {j}" for k, j in row)
 
@@ -69,12 +69,12 @@ def render(root):
     "Generated from `Modules/ActionBars/Classes/*.lua` by `tools/gen_classes_md.py`. Don't edit by hand.\n",
     "Same key, same job, on every class and in every form. Every button sits at its key's spot (see KEYBINDS.md).\n",
     "| Bar | Keys |\n|---|---|",
-    "| **Modes** (top) | 1 2 3 auras / aspects / totems / pets · V B racials |",
-    "| **Ctrl** | " + jobs(CTRL) + " |",
-    "| **Shift** | " + jobs(SHIFT) + " |",
-    "| **Fight** (bottom) | " + jobs(FIGHT) + " |\n",
-    "The Fight bar changes with your form or stance. Shift and Ctrl stay the same, except a key a form gives its own spell (in brackets). The keyboard is for fighting: switch form or stance on purpose by clicking the game's stance bar; `[noform]` on a number key means it only takes you back into that form from caster form, never out of one.\n",
-    "How to read a key: `A / B` the first one you know · `a + b` one press tries a, then b (b fires when a can't, or both when a is off the global cooldown) · `[...]` a macro condition (`[combat]` in combat, `[stance:3]` Berserker Stance, `[swimming]`...) · (leaves the form) drops Cat or Bear and casts in the same press · X also casts your race's burst racial. Friendly spells go to the friend under the mouse, else your friendly target, else you (the game's mouseover and self cast, set by `/lazy`).\n"]
+    "| **Fight** | " + jobs(FIGHT) + " · 4 combat racial |",
+    "| **Shift** | " + jobs(SHIFT) + " · 1-5 your fight items |",
+    "| **Ctrl** | " + jobs(CTRL) + " · 1-5 pet bar |",
+    "| **Clicks** | no keys: what you set once between fights (auras, aspects, armors, pets), then the utility racial |\n",
+    "The Fight keys change with your form or stance. Shift and Ctrl stay the same, except a key a form gives its own spell (in brackets). The keyboard is for fighting: forms and stances are clicks on the game's stance bar, and the bottom row (Z X C V B) is the game's own.\n",
+    "How to read a key: `A / B` the first one you know · `a + b` one press tries a, then b (b fires when a can't, or both when a is off the global cooldown) · `[...]` a macro condition (`[combat]` in combat, `[stance:3]` Berserker Stance, `[swimming]`...) · (leaves the form) drops Cat or Bear and casts in the same press · 2 also casts your race's burst racial. Friendly spells go to the friend under the mouse, else your friendly target, else you (the game's mouseover and self cast, set by `/lazy`).\n"]
 
     for path in sorted(glob.glob(os.path.join(root, "Modules/ActionBars/Classes/*.lua"))):
         src = open(path).read()
@@ -102,17 +102,17 @@ def render(root):
                     cell += " (" + " · ".join(f"{', '.join(fs)}: {sp}" for sp, fs in own.items()) + ")"
                 cells.append(cell)
             out.append(f"**{title}** " + " · ".join(cells) + "  ")
-        m = plans.get("MODES", ("", {}))[1]
-        out.append("**Modes** " + " · ".join(f"{k} {show(m.get(k))}" for k in MODES) + " · V/B racials\n")
+        clicks = plans.get("CLICKS", ("", []))[1]
+        out.append("**Clicks** " + (" · ".join(show(c) for c in clicks) if clicks else "—") + "\n")
 
-    out.append("## Racials (X burst · V defensive / escape · B utility)\n\n"
-               "The burst racial fires with your X cooldown in one press (a class that keeps X for something else gets it on B).\n\n"
-               "| Race | with X | V | B |\n|---|---|---|---|")
+    out.append("## Racials (burst with 2 · combat on 4 · utility a click)\n\n"
+               "The burst racial fires with your cooldown on 2 in one press (a class that keeps 2 for something else gets it on 5).\n\n"
+               "| Race | with 2 | 4 | click |\n|---|---|---|---|")
     for path in sorted(glob.glob(os.path.join(root, "Modules/ActionBars/Races/*.lua"))):
         src = open(path).read()
         m = re.search(r"RACES\.\w+ = ", src)
         r = parse_value(src, m.end())[0]
-        out.append(f"| {os.path.basename(path)[:-4]} | {show(r.get('burst'))} | {show(r.get('V'))} | {show(r.get('B'))} |")
+        out.append(f"| {os.path.basename(path)[:-4]} | {show(r.get('burst'))} | {show(r.get('combat'))} | {show(r.get('utility'))} |")
     return "\n".join(out) + "\n"
 
 if __name__ == "__main__":

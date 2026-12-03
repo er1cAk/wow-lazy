@@ -1,22 +1,23 @@
 -- Lib/KeyOrder.lua: the one place that knows where each key's button sits on screen.
 --
 -- Strict layout: the bars are a picture of the left half of the keyboard, one picture per layer,
--- side by side, Shift | plain | Ctrl. Every key sits in its own column and row; movement keys (E S D F) and keys without a
--- button are empty spots (hidden). Columns are the keyboard's columns, so on a Moonlander or Voyager
--- (straight columns) every button is exactly above the one below it, like the keys.
+-- side by side, Shift | plain | Ctrl, three rows each: number, top and home row. Every key sits in its own
+-- column and row; movement keys (E S D F) and keys without a button are empty spots (hidden). Columns
+-- are the keyboard's columns, so on a Moonlander or Voyager (straight columns) every button is exactly
+-- above the one below it, like the keys. The bottom row (Z X C V B, also with Shift or Ctrl) is the
+-- game's own: sit, character, bags, nameplates. Lazy doesn't bind it.
 --
 --         Shift                plain                Ctrl
---                         [1] [2] [3] [4] [5]                         number row
---   [Q] [W]  .  [R] [T]   [Q] [W]  .  [R] [T]   [Q] [W]  .  [R] [T]   top row
---    .   .   .   .  [G]   [A]  .   .   .  [G]    .   .   .   .  [G]   home row
---   [Z] [X] [C] [V]  .    [Z] [X] [C] [V] [B]   [Z] [X] [C] [V]  .    bottom row
+--   [1] [2] [3] [4] [5]   [1] [2] [3] [4] [5]    pet bar (hunter, warlock)   number row
+--   [Q] [W]  .  [R] [T]   [Q] [W]  .  [R] [T]   [Q] [W]  .  [R] [T]         top row
+--   [A]  .   .   .  [G]   [A]  .   .   .  [G]    .   .   .   .  [G]         home row
 --
 -- Each bar is 6 buttons wide (the 6th column stays empty and is the gap between layers):
 --   numbers  plain number row        1 row  (bar 4)
 --   fight    plain top + home rows   2 rows (main bar: the only one the game swaps for forms)
---   bottom   plain bottom row        1 row  (bar 7)
---   mod      Shift / Ctrl top + home 2 rows (bar 2 / bar 3)
---   items    Shift / Ctrl bottom row 1 row  (bar 6 / bar 5): your items, Lazy never fills them
+--   shift    Shift top + home rows   2 rows (bar 2)
+--   ctrl     Ctrl top + home rows    2 rows (bar 3)
+--   items    Shift number row        1 row  (bar 6): your fight items, Lazy never fills them
 -- Class and race files name keys directly (Q = "Shred"); Keybinds and ActionBars both read this, so the
 -- key you press and the button that holds the spell always match.
 local _, ns = ...
@@ -27,11 +28,11 @@ local COLS = 6
 
 -- Rows from top to bottom, one character per column ("." = no button there).
 local GRIDS = {
-  numbers = { frame = "MultiBarRight", rows = { "12345" } },
-  fight   = { frame = "MainActionBar", rows = { "QW.RT", "A...G" } },
-  bottom  = { frame = "MultiBar6",     rows = { "ZXCVB" } },
-  mod     = { rows = { "QW.RT", "....G" } },  -- frame given by the caller (Shift or Ctrl bar)
-  items   = { rows = { "ZXCV" } },
+  numbers = { frame = "MultiBarRight",       rows = { "12345" } },
+  fight   = { frame = "MainActionBar",       rows = { "QW.RT", "A...G" } },
+  shift   = { frame = "MultiBarBottomLeft",  rows = { "QW.RT", "A...G" } },
+  ctrl    = { frame = "MultiBarBottomRight", rows = { "QW.RT", "....G" } },  -- Ctrl+A is the interact key
+  items   = { frame = "MultiBar5",           rows = { "12345" } },
 }
 
 -- Button number of the button shown at visual row `row` (1 = top) and column `col` (1 = left).

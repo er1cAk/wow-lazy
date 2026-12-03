@@ -1,10 +1,10 @@
 # Hunter
 
-Aspects on **1** Hawk (damage) · **2** Monkey (dodge). **Ctrl Q** Cheetah to travel (out of combat only: you're dazed when hit).
+Aspects are clicks on Lazy's click bar: Hawk (damage), Monkey (dodge). **Ctrl Q** Cheetah to travel (out of combat only: you're dazed when hit).
 
 Your pet: **Ctrl R** Call Pet, **Ctrl T** Revive Pet, **Shift W** Mend Pet. Pet bar: **Ctrl 1** attack, **Ctrl 2** follow, **Ctrl 3** stay.
 
-Before you go: **1** Aspect of the Hawk, **Ctrl W** Trueshot Aura if you have it.
+Before you go: click Aspect of the Hawk, **Ctrl W** Trueshot Aura if you have it.
 
 ## The fight (every spec)
 
@@ -16,9 +16,9 @@ You shoot, the pet tanks.
    - **T** Aimed Shot (or Multi-Shot on groups).
    - **W** Arcane Shot.
    - Auto Shot fires on its own between buttons.
-3. **Mob running off:** **Z** Concussive Shot slows it.
-4. **Hard fight:** **X** Rapid Fire.
-5. **Mob in your face:** **G** Raptor Strike, then **C** Disengage and step back.
+3. **Mob running off:** **1** Concussive Shot slows it.
+4. **Hard fight:** **2** Rapid Fire.
+5. **Mob in your face:** **G** Raptor Strike, then **3** Disengage and step back.
 6. **Mob casting:** **A** Scatter Shot (or Intimidation).
 
 ## In trouble
@@ -27,7 +27,7 @@ You shoot, the pet tanks.
 - **Shift R** Feign Death: mobs forget you. Pet keeps going or dies, revive later.
 - **Shift Q** Deterrence: dodge everything for a few seconds.
 - **Shift G** Tranquilizing Shot: removes an enrage.
-- **2** Aspect of the Monkey when you can't get away.
+- Click Aspect of the Monkey when you can't get away.
 
 ## After the fight
 

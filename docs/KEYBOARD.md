@@ -10,7 +10,7 @@ There are two separate layouts:
 Switching keyboards means redoing only layer 1. The WoW layer stays the same.
 
 
-Lazy only binds keys that **every keyboard has**: the number row 1–5, the three letter rows (Q–T, A–G, Z–B), Shift, Ctrl and Space. No Alt key is needed. So the same in-game binds work on:
+Lazy only binds keys that **every keyboard has**: the number row 1–5, the top and home letter rows (Q–T, A–G), Shift, Ctrl and Space; the bottom row (Z–B) keeps the game's own keys. No Alt key is needed. So the same in-game binds work on:
 
 - a **ZSA Moonlander** or **ZSA Voyager** (configured in Oryx),
 - any other split keyboard with at least 6 columns per side and 2 thumb keys,
@@ -25,16 +25,16 @@ Designed for the smallest common board, the Voyager: 6 columns, 4 rows, 2 thumb 
 ```
  ┌───────┬───────┬───────┬───────┬───────┬───────┐
  │  Esc  │   1   │   2   │   3   │   4   │   5   │
- │       │ mode1 │ mode2 │ mode3 │potion │potion │   Shift+1–5 = target self / party
+ │       │ pull  │  cd   │escape │racial │ more  │   Shift+1–5 = your fight items
  ├───────┼───────┼───────┼───────┼───────┼───────┤
  │  Tab  │   Q   │   W   │   E   │   R   │   T   │
- │ next  │ abil3 │filler │  fwd  │ abil2 │finish │
+ │ next  │opener │filler │  fwd  │ abil2 │finish │
  ├───────┼───────┼───────┼───────┼───────┼───────┤
  │ Bksp  │   A   │   S   │   D   │   F   │   G   │
- │       │stealth│ left  │ back  │ right │execute│
+ │       │interr.│ left  │ back  │ right │execute│
  ├───────┼───────┼───────┼───────┼───────┼───────┤
  │ Shift │   Z   │   X   │   C   │   V   │   B   │
- │ heals │ pull  │  cd   │escape │racial │racial2│
+ │ heals │sheathe│  sit  │ char. │ names │ bags  │   the game's own keys
  └───────┴───────┴───────┴───────┴───────┴───────┘
    Moonlander only, extra row under Z (like a normal keyboard's bottom row):
    ┌───────┬───────┐
@@ -48,7 +48,8 @@ Designed for the smallest common board, the Voyager: 6 columns, 4 rows, 2 thumb 
 ```
 
 - **ESDF** is movement. Abilities sit around it, so the fingers never leave home.
-- **Shift** on the outer pinky column, bottom row: hold it with the pinky for heals/defensives/CC, and **Shift+1–5** to target yourself and your party.
+- **Shift** on the outer pinky column, bottom row: hold it with the pinky for heals/defensives/CC/cleanses, and **Shift+1–5** for your fight items (potions, bandage, trinkets).
+- **Bottom row** Z X C V B is the game's own (sheathe, sit, character, nameplates, bags), with or without Shift or Ctrl.
 - **Thumbs:** Space (jump) on the key closest to the keyboard, **Ctrl** next to it for buffs/utility. Every split board has at least these two.
 - **Moonlander:** the first two keys of the extra row under Z are **Ctrl** and **Alt**, where a normal keyboard has them. Move any layer-switch or hold keys from there to the arrow keys. Lazy doesn't use Alt at all, so it's only there for typing habits.
 - **Voyager:** no extra row, so Ctrl lives on the thumb next to Space.
