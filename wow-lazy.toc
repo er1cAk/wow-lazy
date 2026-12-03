@@ -20,6 +20,7 @@ Lib\Spellbook.lua
 Lib\Macro.lua
 Lib\ActionSlot.lua
 Lib\Copy.lua
+Lib\Reload.lua
 Lib\CVar.lua
 
 # Layouts: everything one layout version decides (key grid, keybinds, bar slots, Edit Mode, class plans).
