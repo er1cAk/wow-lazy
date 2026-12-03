@@ -49,4 +49,4 @@ No frames? **Shift W** Flash of Light, **Shift R** Holy Light, with **Shift 1–
 
 ## After the fight
 
-Eat or drink. **Ctrl G** Hearthstone home.
+Eat or drink. Hearthstone home (a click: drag it into your click-only room).

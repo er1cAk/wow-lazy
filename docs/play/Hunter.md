@@ -1,6 +1,6 @@
 # Hunter
 
-Aspects on **1** Hawk (damage) · **2** Monkey (dodge) · **3** Cheetah (run fast, out of combat only).
+Aspects on **1** Hawk (damage) · **2** Monkey (dodge). **Ctrl Q** Cheetah to travel (out of combat only: you're dazed when hit).
 
 Your pet: **Ctrl R** Call Pet, **Ctrl T** Revive Pet, **Shift W** Mend Pet. Pet bar: **Ctrl 1** attack, **Ctrl 2** follow, **Ctrl 3** stay.
 
@@ -31,4 +31,4 @@ You shoot, the pet tanks.
 
 ## After the fight
 
-**Shift W** Mend Pet, feed it when it's unhappy. **3** Cheetah to travel. **Ctrl G** Hearthstone home.
+**Shift W** Mend Pet, feed it when it's unhappy. **Ctrl Q** Cheetah to travel. Hearthstone home (a click: drag it into your click-only room).

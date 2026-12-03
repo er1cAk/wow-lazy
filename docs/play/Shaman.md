@@ -44,4 +44,4 @@ No frames? **Shift W** Lesser Healing Wave, **Shift R** Chain Heal, **Shift Q** 
 
 ## After the fight
 
-Drink. **Ctrl G** Hearthstone home.
+Drink. Hearthstone home (a click: drag it into your click-only room).

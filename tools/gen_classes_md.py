@@ -59,7 +59,7 @@ FIGHT = [("Q","opener"),("W","builder"),("R","second attack"),("T","finisher"),
          ("A","interrupt / stealth"),("G","execute / taunt"),
          ("Z","pull"),("X","cooldown"),("C","mobility")]
 SHIFT = [("Q","emergency"),("W","heal / defend 1"),("R","heal / defend 2"),("T","crowd control"),("G","dispel")]
-CTRL  = [("Q","mount / travel"),("W","buff 1"),("R","buff 2"),("T","food / water / conjure"),("G","Hearthstone")]
+CTRL  = [("Q","mount / travel"),("W","buff 1"),("R","buff 2"),("T","food / water / conjure")]
 MODES = ["1","2","3"]
 
 def jobs(row): return " · ".join(f"{k} {j}" for k, j in row)
@@ -69,11 +69,11 @@ def render(root):
     "Generated from `Modules/ActionBars/Classes/*.lua` by `tools/gen_classes_md.py`. Don't edit by hand.\n",
     "Same key, same job, on every class and in every form. Every button sits at its key's spot (see KEYBINDS.md).\n",
     "| Bar | Keys |\n|---|---|",
-    "| **Modes** (top) | 1 2 3 forms / stances / auras / aspects / totems / pets · V B racials |",
+    "| **Modes** (top) | 1 2 3 auras / aspects / totems / pets · V B racials |",
     "| **Ctrl** | " + jobs(CTRL) + " |",
     "| **Shift** | " + jobs(SHIFT) + " |",
     "| **Fight** (bottom) | " + jobs(FIGHT) + " |\n",
-    "The Fight bar changes with your form or stance. Shift and Ctrl stay the same, except a key a form gives its own spell (in brackets).\n",
+    "The Fight bar changes with your form or stance. Shift and Ctrl stay the same, except a key a form gives its own spell (in brackets). The keyboard is for fighting: switch form or stance on purpose by clicking the game's stance bar; `[noform]` on a number key means it only takes you back into that form from caster form, never out of one.\n",
     "How to read a key: `A / B` the first one you know · `a + b` one press tries a, then b (b fires when a can't, or both when a is off the global cooldown) · `[...]` a macro condition (`[combat]` in combat, `[stance:3]` Berserker Stance, `[swimming]`...) · (leaves the form) drops Cat or Bear and casts in the same press · X also casts your race's burst racial. Friendly spells go to the friend under the mouse, else your friendly target, else you (the game's mouseover and self cast, set by `/lazy`).\n"]
 
     for path in sorted(glob.glob(os.path.join(root, "Modules/ActionBars/Classes/*.lua"))):
@@ -93,7 +93,7 @@ def render(root):
             v = plans.get(slot, ("", {}))[1]
             cells = []
             for k, _ in row:
-                cell = f"{k} {'Hearthstone' if slot == 'CTRL' and k == 'G' else show(v.get(k))}"
+                cell = f"{k} {show(v.get(k))}"
                 own = {}  # spell -> forms that cast it on this key
                 for form in sorted(f for f in v if f.startswith("FORM")):
                     if k in v[form]:

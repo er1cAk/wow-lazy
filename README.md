@@ -97,14 +97,14 @@ The bars are a picture of your keyboard: every button sits at its key's spot, on
 | W | builder | heal / defend 1 | buff 1 |
 | R | second attack | heal / defend 2 | buff 2 |
 | T | finisher | crowd control | food / water / conjure |
-| A · G | interrupt / stealth · execute / taunt | · dispel | · Hearthstone |
+| A · G | interrupt / stealth · execute / taunt | · dispel | |
 | Z · X · C | pull · cooldown (+ burst racial) · mobility | | |
-| 1 2 3 · V B | forms / stances / auras / aspects / totems / pets · racials | target self, party 1–2 | pet attack, follow, stay |
+| 1 2 3 · V B | auras / aspects / totems / pets (a form only from caster form) · racials | target self, party 1–2 | pet attack, follow, stay |
 | 4 5 | your potions | target party 3–4 | pet ability 1–2 |
 | Z X C V | | your combat items | your food, elixirs, everyday items |
 | A · B | | · character | interact · bags |
 
-**Your items:** 4 5, Shift Z X C V and Ctrl Z X C V are yours: Lazy binds them but never fills or clears them. Potions on 4 5, combat items (bandage, trinkets) on Shift, everyday items (food, elixirs, quest items) on Ctrl; empty buttons stay hidden. Game keys Lazy took (sit, sheathe, nameplates, reply, item comparison...) move to Ctrl + a right-hand letter; see [docs/KEYBINDS.md](docs/KEYBINDS.md). A key with nothing on it on this character keeps the game's own action (a Tauren has no B racial, so B opens the bags). Movement is **ESDF**, also with Shift or Ctrl held. The Fight keys change with form or stance (W is Claw in Cat, Lacerate in Bear): the main bar swaps by itself, and Z X C, which sit on their own bar, get a small macro per key where the spell differs by form. Shift and Ctrl keys stay the same in every form, except where a form can't cast the caster spell and gets its own instead (druid: Shift Q is Frenzied Regeneration in Bear, Barkskin in Cat); those get the same kind of macro. A caster heal or buff that has no form version leaves the form and casts in one press. Spells cast on the unit under your mouse (game setting, see below), else your target, else you. The game's stance bar is hidden, since forms are on 1 2 3. Full per-class list: [docs/CLASSES.md](docs/CLASSES.md).
+**Your items:** 4 5, Shift Z X C V and Ctrl Z X C V are yours: Lazy binds them but never fills or clears them. Potions on 4 5, combat items (bandage, trinkets) on Shift, everyday items (food, elixirs, quest items) on Ctrl; empty buttons stay hidden. Game keys Lazy took (sit, sheathe, nameplates, reply, item comparison...) move to Ctrl + a right-hand letter; see [docs/KEYBINDS.md](docs/KEYBINDS.md). A key with nothing on it on this character keeps the game's own action (a Tauren has no B racial, so B opens the bags). Movement is **ESDF**, also with Shift or Ctrl held. The Fight keys change with form or stance (W is Claw in Cat, Lacerate in Bear): the main bar swaps by itself, and Z X C, which sit on their own bar, get a small macro per key where the spell differs by form. Shift and Ctrl keys stay the same in every form, except where a form can't cast the caster spell and gets its own instead (druid: Shift Q is Frenzied Regeneration in Bear, Barkskin in Cat); those get the same kind of macro. A caster heal or buff that has no form version leaves the form and casts in one press. Spells cast on the unit under your mouse (game setting, see below), else your target, else you. **The keyboard is for fighting.** Switching form or stance on purpose, the Hearthstone and other things you do between fights are clicks: forms and stances on the game's stance bar on top of the number row, your own things in the click-only room. In a fight the keys switch for you: a druid heal or dispel leaves Cat or Bear in the same press and **1** (Cat) or **2** (Bear) takes you back, but only from caster form, so a slip never knocks you out of a form; a warrior key whose spell needs another stance switches first, press again to cast. Full per-class list: [docs/CLASSES.md](docs/CLASSES.md).
 
 ## How it works
 
@@ -140,7 +140,7 @@ Modules/
     Layout.lua               the keyboard layout  <- edit
     Keybinds.lua             applies it
   ActionBars/                /lazy bars
-    Slots.lua                bar slot numbers, fixed items (Hearthstone)
+    Slots.lua                bar slot numbers, what older versions left on keys (taken off once)
     Classes/Druid.lua …      spells per key, one file per class  <- edit
     Races/Tauren.lua …       racial actives, one file per race (V, B)  <- edit
     Spells/Druid.lua …       every spell each class can learn, from the game's data (generated)
@@ -205,11 +205,11 @@ Gap: native frames show fewer of your own buffs than VuhDo, so a missing Mark of
 ## Limitations
 
 - Must be run **out of combat** (WoW blocks bar and binding changes in combat).
-- `/lazy bars` **empties only what it fills**: the keys your class plan names (in every form), V B and Ctrl G, so nothing from an older setup stays behind. Everything you put on any other key stays, so add your own spells and items wherever Lazy has nothing. Spots without a key stay empty, and a spell Lazy places that also sits on one of your keys (an old racial on 4) is taken off; the report lists it. Bar 8's click-only buttons are never touched. Set `CLEAR_FIRST = false` in `Modules/ActionBars/Slots.lua` to empty nothing.
+- `/lazy bars` **empties only what it fills**: the keys your class plan names (in every form) and V B, so nothing from an older setup stays behind. Once per character it also takes off what older versions put on keys Lazy no longer fills (the Hearthstone on Ctrl G, forms and stances on 1 2 3), if still there. Everything you put on any other key stays, so add your own spells and items wherever Lazy has nothing. Spots without a key stay empty, and a spell Lazy places that also sits on one of your keys (an old racial on 4) is taken off; the report lists it. Bar 8's click-only buttons are never touched. Set `CLEAR_FIRST = false` in `Modules/ActionBars/Slots.lua` to empty nothing.
 - `/lazy bars` turns on the bars it uses (Action Bar 2, 3 and the right bar).
 - Prowl: Classic clients don't switch to a separate bar while prowling, so Cat Form W and R are small character macros (`Lazy Claw`, `Lazy Rake`) that cast Ravage / Pounce while stealthed. Smart keys and form keys are character macros too: a level-60 druid uses 13 of its 30 character macro slots, other classes fewer.
 - Action bars and keybinds are saved **per character**, so run `/lazy` on each one (keybinds turn on the game's Character Specific Keybindings). A character that hasn't run it yet uses the binds an older Lazy saved for the whole account.
-- It does not set up mounts or food that are items (except the Hearthstone), and does not move or resize bars.
+- It does not set up items (Hearthstone, mounts, food): drag them where you want them, the click-only room is made for it. It does not move or resize bars.
 - It does not automate anything in combat; it only sets things up.
 
 ## Known issues

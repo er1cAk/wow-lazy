@@ -25,7 +25,7 @@ Designed for the smallest common board, the Voyager: 6 columns, 4 rows, 2 thumb 
 ```
  ┌───────┬───────┬───────┬───────┬───────┬───────┐
  │  Esc  │   1   │   2   │   3   │   4   │   5   │
- │       │ form1 │ form2 │ form3 │       │       │   Shift+1–5 = target self / party
+ │       │ mode1 │ mode2 │ mode3 │potion │potion │   Shift+1–5 = target self / party
  ├───────┼───────┼───────┼───────┼───────┼───────┤
  │  Tab  │   Q   │   W   │   E   │   R   │   T   │
  │ next  │ abil3 │filler │  fwd  │ abil2 │finish │

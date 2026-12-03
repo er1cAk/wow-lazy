@@ -4,8 +4,10 @@
 --           A interrupt / stealth   G execute / taunt
 --           Z pull     X cooldown  C mobility
 --   Shift + Q emergency   W heal/defend 1   R heal/defend 2   T crowd control   G dispel
---   Ctrl  + Q mount/travel   W buff 1   R buff 2   T food/water/conjure   G Hearthstone (automatic)
---   Modes   1 2 3 forms / stances / auras / aspects / totems / pets   (V B racials: see Races/)
+--   Ctrl  + Q mount/travel   W buff 1   R buff 2   T food/water/conjure
+--   Modes   1 2 3 auras / aspects / totems / pets   (V B racials: see Races/)
+-- The keyboard is for fighting. Switching form or stance on purpose is a click on the game's stance bar;
+-- a form key here only takes you back into a form from caster form ([noform]), never out of one.
 -- A key holds a spell, { "First choice", "Fallback" }, or a smart entry (see Modules/ActionBars/Macros.lua):
 --   { normal = "Claw", stealth = "Ravage" }   another spell while prowling
 --   { "Rejuvenation", dropForm = true }        leaves Cat / Bear / Moonkin and casts, one press
@@ -72,8 +74,10 @@ ns.ActionBars.CLASSES.DRUID = {
     [S.FORM2] = { Q = "Dash",  R = "Track Humanoids" },  -- prowling
     [S.FORM3] = { T = "Demoralizing Roar" },             -- Bear
   },
-  -- Modes: forms
+  -- Back into a form after a heal or a dispel (they leave the form): only from caster form, so a slip
+  -- in Cat or Bear does nothing. Cat to Bear and the rest: click the stance bar. Travel: Ctrl Q.
   [S.MODES] = {
-    ["1"] = "Cat Form",  ["2"] = { "Dire Bear Form", "Bear Form" },  ["3"] = { "Moonkin Form", "Travel Form" },
+    ["1"] = "[noform] Cat Form",  ["2"] = { cond = "[noform]", spell = { "Dire Bear Form", "Bear Form" } },
+    ["3"] = "[noform] Moonkin Form",
   },
 }

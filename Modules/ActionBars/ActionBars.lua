@@ -249,18 +249,8 @@ local function placeRace(book, missing, burstOnB)
   if not found then report:Warn("no race file for '" .. tostring(ns.Player.Race()) .. "'; add one in Modules/ActionBars/Races/") end
 end
 
--- Hides the game's stance bar (forms are on the number row, 1 2 3). A state driver keeps it hidden
--- even when you change form; it has to be set again after every reload, hence onLogin.
-local function hideStanceBar()
-  if not AB.HIDE_STANCE_BAR or InCombatLockdown() then return end
-  for _, name in ipairs({ "StanceBar", "StanceBarFrame" }) do
-    local bar = _G[name]
-    if bar then RegisterStateDriver(bar, "visibility", "hide") end
-  end
-end
-
 -- Every slot Lazy fills on this character: each key the class plan names, in every form (form tables
--- on Shift / Ctrl included), the racial keys and the fixed items. Every other key is yours.
+-- on Shift / Ctrl included) and the racial keys. Every other key is yours.
 local function ownedSlots()
   local owned = {}
   local function own(slot) if slot then owned[slot] = true end end
@@ -279,7 +269,6 @@ local function ownedSlots()
     for key in pairs(plan) do own(raceSlot(key)) end
     if plan.burst then own(raceSlot(classPlan.BURST == false and "B" or "X")) end -- where the burst racial goes
   end
-  for _, it in ipairs(AB.ITEMS) do own(slotFor(it.bar, it.kind, it.key)) end
   return owned
 end
 
@@ -326,12 +315,31 @@ local function removeDuplicates(owned)
   return removed
 end
 
-local function placeItems()
-  for _, it in ipairs(AB.ITEMS) do
-    local slot = slotFor(it.bar, it.kind, it.key)
-    local ok, err = pcall(ns.ActionSlot.PlaceItem, slot, it.item)
-    if not ok then errors[#errors + 1] = "item " .. it.item .. ": " .. tostring(err) end
+-- Takes off what an older Lazy put on a key it no longer fills (AB.RETIRED: the Hearthstone on Ctrl G,
+-- forms and stances on 1 2 3), if it's still there. Once per character (LazyCharDB.retired), so
+-- whatever you put on those keys later stays. Returns the names, for the report.
+local function removeRetired(owned)
+  local removed = {}
+  LazyCharDB = LazyCharDB or {}
+  if (LazyCharDB.retired or 0) >= AB.RETIRED_VERSION then return removed end
+  for _, r in ipairs(AB.RETIRED) do
+    local spells = {}
+    for _, name in ipairs(r.spells or {}) do spells[name] = true end
+    for _, key in ipairs(r.keys) do
+      local slot = slotFor(r.bar, r.kind, key)
+      if slot and not owned[slot] then
+        local item, spell = ns.ActionSlot.ItemID(slot), ns.ActionSlot.SpellName(slot)
+        local name = (item and r.items and r.items[item]) or (spell and spells[spell] and spell)
+        if name then
+          ns.ActionSlot.Clear(slot)
+          removed[#removed + 1] = name
+        end
+      end
+    end
   end
+  LazyCharDB.retired = AB.RETIRED_VERSION
+  table.sort(removed)
+  return removed
 end
 
 -- Whether this character's race can ever learn a spell (some are race-only, e.g. priest racials).
@@ -371,22 +379,20 @@ ns.RegisterModule({
   name = "bars",
   order = 20,
   description = "action bars (this character)",
-  onLogin = hideStanceBar,
   apply = function(r)
     report, placed, errors, made = r, 0, {}, {}
     local book = ns.Spellbook.Scan()
     local missing = {}
     showBars()
-    hideStanceBar()
     local owned = ownedSlots()
     clearOwned(owned)
     local burst = burstRacial(book)
     local burstOnX = (AB.CLASSES[ns.Player.Class()] or {}).BURST ~= false
     placeClass(book, missing, burstOnX and burst or nil)
     placeRace(book, missing, not burstOnX and burst or nil)
-    placeItems()
     local removed = removeDuplicates(owned)
-    report:Done(placed .. " spells placed" .. (#removed > 0 and "; duplicates taken off other keys:" or ""), removed)
+    for _, name in ipairs(removeRetired(owned)) do removed[#removed + 1] = name end
+    report:Done(placed .. " spells placed" .. (#removed > 0 and "; taken off keys Lazy no longer fills:" or ""), removed)
     local lines = notLearned(missing)
     if #lines > 0 then report:Warn(#lines .. " not learned yet (run /lazy again when you learn them)", lines) end
     if #errors > 0 then report:Fail(#errors .. " slot(s) failed: " .. table.concat(errors, "; ")) end

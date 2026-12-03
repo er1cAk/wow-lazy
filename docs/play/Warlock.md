@@ -25,4 +25,4 @@ Damage over time ticks while your demon holds the mob.
 
 ## After the fight
 
-**X** Life Tap, then drink. **Ctrl T** a new Healthstone. **Ctrl G** Hearthstone home.
+**X** Life Tap, then drink. **Ctrl T** a new Healthstone. Hearthstone home (a click: drag it into your click-only room).

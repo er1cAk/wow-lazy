@@ -1,6 +1,6 @@
 # Druid
 
-Forms on **1** Cat · **2** Bear · **3** Moonkin (or Travel). Press the form key and the Fight keys change; every key keeps its job.
+Change form by clicking the **stance bar** on top of the number row; the Fight keys change and every key keeps its job. **1** Cat · **2** Bear · **3** Moonkin only take you back into that form from caster form (after a heal or a dispel), so a slip in Cat or Bear does nothing.
 
 Buffs before you go: **Ctrl W** Mark of the Wild, **Ctrl R** Thorns, **Ctrl T** Nature's Grasp (the next mob that hits you is rooted; works in every form, in Bear Ctrl T is Demoralizing Roar). Omen of Clarity is always on in Forever; nothing to press.
 
@@ -14,7 +14,7 @@ Buffs before you go: **Ctrl W** Mark of the Wild, **Ctrl R** Thorns, **Ctrl T** 
 
 Cat builds **combo points** (dots on the target) and spends them.
 
-1. **Before:** **1** Cat Form, **A** Prowl to sneak up.
+1. **Before:** **1** Cat Form (or click it), **A** Prowl to sneak up.
 2. **Open:** from Prowl:
    - **R** = Pounce (stuns), or
    - **W** = Ravage (big hit, from behind).
@@ -31,6 +31,8 @@ Tiger's Fury is gone in Forever; its talent replacement Shifting Power sits on *
 
 ## Feral, Bear (tank, or when it gets rough)
 
+Click Bear on the stance bar (from Cat too); from caster form **2** works.
+
 Bear builds **rage** by hitting and being hit. The keys do what they do on a warrior tank.
 
 1. **Pull:** **Z** Faerie Fire, or **C** Feral Charge.
@@ -46,7 +48,7 @@ Bear builds **rage** by hitting and being hit. The keys do what they do on a war
 
 ## Balance (caster damage)
 
-Stay in caster form, or **3** Moonkin if you have it.
+Stay in caster form, or **3** Moonkin if you have it (from caster form).
 
 1. **Pull:** **Q** Starfire (slow, big) or **Z** Faerie Fire.
 2. **Loop:** **R** Moonfire, **T** Insect Swarm, then **W** Wrath until it dies.
@@ -72,8 +74,8 @@ Solo or no frames? Keys work the same with the mouse over a party member's chara
 
 ## In trouble (any spec)
 
-**Shift W** Rejuvenation or **Shift R** Regrowth leave the form and heal in one press; **1** or **2** to go back. **V** your racial (Tauren War Stomp stuns everyone around you, Night Elf Shadowmeld drops aggro). A Night Elf's Elune's Light fires with **X**.
+**Shift W** Rejuvenation, **Shift R** Regrowth or **Shift G** the poison cure leave the form and cast in one press; **1** or **2** to go back. **V** your racial (Tauren War Stomp stuns everyone around you, Night Elf Shadowmeld drops aggro). A Night Elf's Elune's Light fires with **X**.
 
 ## After the fight
 
-Someone died? **Shift + Middle** click their frame: Revive. Eat or drink, recast **Ctrl W** if it fell off. **Ctrl G** Hearthstone home.
+Someone died? **Shift + Middle** click their frame: Revive. Eat or drink, recast **Ctrl W** if it fell off. Hearthstone home (a click: drag it into your click-only room).

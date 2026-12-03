@@ -25,11 +25,11 @@ Each key has a meaning, not a spell. Learn the meaning once and every character 
 | **R** | second attack (DoT, debuff) | heal / defend 2 | buff 2 |
 | **T** | finisher (big hit) | crowd control | food / water / conjure |
 | **A** | interrupt / stealth | | |
-| **G** | execute / taunt | dispel | Hearthstone |
+| **G** | execute / taunt | dispel | |
 | **Z** | pull (ranged) | | |
 | **X** | cooldown (+ burst racial) | | |
 | **C** | mobility (charge, blink, sprint) | | |
-| **1 2 3** | forms, stances, auras, aspects, totems, pets | target self, party 1–2 | |
+| **1 2 3** | auras, aspects, totems, pets; a form only from caster form | target self, party 1–2 | |
 | **V B** | racials (combat, utility) | | |
 
 Shift+3, Shift+4 and Shift+5 are not shown but target party 2–4. Ctrl+1–5 drive your pet (attack, follow, stay, two abilities).
@@ -66,7 +66,8 @@ Lazy never acts in combat and automates nothing in a fight. It only arranges thi
 - **Shift and Ctrl follow the form where they'd be dead.** Caster heals and buffs can't be cast in Cat or Bear, so those keys did nothing there, while Cower, Frenzied Regeneration, Challenging Roar and Track Humanoids had no key at all. A Shift or Ctrl plan can name a form's own spell for a key; Lazy writes one macro for that key, like Z X C.
 - **Movement works with any layer key held.** E S D F are bound with Shift and Ctrl too; otherwise the game's Ctrl+S (mute) would fire while you strafe with the Ctrl bar.
 - **Old number binds are cleared.** The game's 4–0 keys still pressed buttons (Rip showed up on 4). `/lazy` unbinds them. Only when they'd press a bar button: something you bound there yourself stays.
-- **Forms live on 1 2 3, the stance bar is hidden.** The stance bar orders forms by when you learned them, and classes without forms would get dead keys. 1 2 3 is the same for everyone.
+- **The keyboard is for fighting; the rest is clicks.** Keys hold what a fight needs: attacks, heals, crowd control, dispels. Things you do on purpose between fights are clicks: changing form or stance on the game's stance bar (on top of the number row), the Hearthstone and anything else in the click-only room. Forms used to sit on 1 2 3, and a slip during a fight knocked you out of Cat or into the wrong stance, losing your energy or rage.
+- **In a fight, the key switches for you.** A druid heal or dispel leaves Cat or Bear in the same press; **1** (Cat) and **2** (Bear) take you back, but only from caster form (`[noform]`), so they can never knock you out of a form. A warrior key whose spell needs another stance switches first, press again to cast (Forever locks five abilities to each stance). A deliberate stance change mid-fight is rare and is a click.
 - **Prowl swaps W and R by macro.** Forever doesn't switch to a separate bar while prowling, so Cat W/R cast Ravage/Pounce while stealthed.
 - **Click-only room for items, outside the grid.** The strict grid left only the 10 keyed item buttons, where the older layout had 24 (14 of them click-only). Bar 8 brings 12 back: 3 rows of 4 right of the Ctrl grid, no keys, so the keyboard picture stays strict.
 - **Only Lazy's own keys are emptied before filling.** No duplicate Prowl or Mark of the Wild from older setups, and what you put on the other keys survives every `/lazy` (it used to empty whole bars). A spell Lazy places that also sits on one of your keys is taken off as a duplicate.

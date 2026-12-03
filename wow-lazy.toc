@@ -5,6 +5,7 @@
 ## Version: @project-version@
 ## IconTexture: Interface\AddOns\wow-lazy\Media\Logo
 ## SavedVariables: LazyDB
+## SavedVariablesPerCharacter: LazyCharDB
 
 # Load order follows the dependency direction: Core -> Lib -> Modules -> Commands.
 

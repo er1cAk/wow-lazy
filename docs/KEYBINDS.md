@@ -13,7 +13,7 @@ Every button sits at its key's spot. One small keyboard per layer, side by side:
  ├─ · ─┼─ · ─┼─ · ─┼─ · ─┼─⇧G──┤  ├──A──┼─ · ─┼─ · ─┼─ · ─┼──G──┤  ├─ · ─┼─ · ─┼─ · ─┼─ · ─┼─^G──┤   home row
  ├─⇧Z──┼─⇧X──┼─⇧C──┼─⇧V──┼─ · ─┤  ├──Z──┼──X──┼──C──┼──V──┼──B──┤  ├─^Z──┼─^X──┼─^C──┼─^V──┼─ · ─┤   bottom row
  └─────┴─────┴─────┴─────┴─────┘  └─────┴─────┴─────┴─────┴─────┘  └─────┴─────┴─────┴─────┴─────┘
- heals · defend · CC · dispel     1 2 3 forms · 4 5 your potions   buffs · food · Hearthstone
+ heals · defend · CC · dispel     1 2 3 modes · 4 5 your potions   mount · buffs · food        
  Z X C V your combat items        Q-G Z X C fight · V B racials    Z X C V your everyday items
 ```
 
@@ -26,9 +26,10 @@ Behind it, the game's 8 bars. The grid bars are 6 buttons wide (the empty 6th co
 | Action Bar 7 | plain bottom row | Z X C, V B racials |
 | Action Bar 2, 2 rows | Shift top + home rows | Shift + Q W R T, G |
 | Action Bar 6 | Shift bottom row | Shift + Z X C V: yours |
-| Action Bar 3, 2 rows | Ctrl top + home rows | Ctrl + Q W R T, G (Hearthstone) |
+| Action Bar 3, 2 rows | Ctrl top + home rows | Ctrl + Q W R T, G |
 | Action Bar 5 | Ctrl bottom row | Ctrl + Z X C V: yours |
 | Action Bar 8, 3 rows of 4 | right of the Ctrl grid, outside it | no keys: yours, click only |
+| Stance bar | on top of the number row | no keys: click to change form or stance |
 
 Z X C sit on the bottom-row bar, which the game doesn't swap for forms. Where a class's Z, X or C spell differs by form, Lazy makes one character macro for that key that picks the spell by form (`Lazy Key X`: `/cast [bonusbar:1] Shifting Power; [bonusbar:3] Enrage; Innervate`). Where it's the same in every form, the spell goes on the button. Shift and Ctrl keys a class gives a form's own spell work the same way (`Lazy Key Shift Q`). In a form where such a key has nothing, its button shows the key's spell from another form, greyed out, instead of a question mark.
 
@@ -41,11 +42,11 @@ Z X C sit on the bottom-row bar, which the game doesn't swap for forms. Where a 
 | **R** | second attack | heal / defend 2 | buff 2 |
 | **T** | finisher | crowd control | food / water / conjure |
 | **A** | interrupt / stealth | | |
-| **G** | execute / taunt | dispel / cleanse | Hearthstone |
+| **G** | execute / taunt | dispel / cleanse | |
 | **Z** | pull | | |
 | **X** | cooldown (+ burst racial in the same press) | | |
 | **C** | mobility (gap closer / escape) | | |
-| **1 2 3** | forms / stances / auras / aspects / totems / pets | target self, party 1–2 | pet attack, follow, stay |
+| **1 2 3** | auras / aspects / totems / pets; a form only from caster form | target self, party 1–2 | pet attack, follow, stay |
 | **V B** | racials (combat, utility; warlock: burst racial on B) | | |
 | **4 5** | items: potions | target party 3–4 | pet ability 1–2 |
 | **Z X C V** (items) | | combat items | food, elixirs, everyday items |
@@ -54,6 +55,8 @@ Z X C sit on the bottom-row bar, which the game doesn't swap for forms. Where a 
 | **E S D F** | move forward, left, back, right | | |
 
 When you change form or stance (Cat, Bear, Battle, Defensive, Berserker, rogue Stealth), the Fight keys change, and each key keeps its job: W is Claw in Cat Form and Lacerate in Bear Form. Shift and Ctrl stay the same, except a few keys where the form can't cast the caster spell and gets its own: a druid's Shift Q is Nature's Swiftness + Healing Touch, Barkskin in Cat and Frenzied Regeneration in Bear. A caster heal or buff with no form version leaves the form and casts in the same press.
+
+**The keyboard is for fighting.** To change form or stance on purpose, click the game's stance bar on top of the number row; the Hearthstone and other things between fights are clicks too (drag them into the click-only room). In a fight the keys switch for you: after a druid heal or dispel, **1** takes you back to Cat and **2** to Bear, but only from caster form, so a slip never knocks you out of a form. A warrior key whose spell needs another stance switches you there first (A Pummel, C Charge from Defensive, Shift W / R Shield Block / Shield Wall, Shift G Berserker Rage); press it again to cast.
 
 With the game's mouseover cast on (`/lazy settings` turns it on), every key casts on the unit under your mouse, on the world or on a party frame, else on your target, else on you for a helpful spell. Prowl doesn't get its own bar in Forever, so Cat W and R are small macros that cast Ravage and Pounce while you're prowling.
 

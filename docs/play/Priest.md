@@ -2,7 +2,7 @@
 
 Before you go: **Ctrl W** Power Word: Fortitude, **Ctrl T** Inner Fire, **Ctrl R** Divine Spirit or Shadow Protection.
 
-**2** is Power Word: Shield: your "press first" bubble. **1** is Shadowform once you have it.
+**2** is Power Word: Shield: your "press first" bubble. **1** is Shadowform once you have it: it only turns it on, never off, so a slip can't drop it.
 
 ## Shadow (levelling, solo)
 
@@ -45,4 +45,4 @@ No frames? **Shift W** Flash Heal, **Shift R** Renew, **Shift Q** Greater Heal, 
 
 ## After the fight
 
-Drink. **Ctrl G** Hearthstone home.
+Drink. Hearthstone home (a click: drag it into your click-only room).

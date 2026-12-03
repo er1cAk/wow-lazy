@@ -1,12 +1,12 @@
 # Warrior
 
-Stances on **1** Battle · **2** Defensive · **3** Berserker. Warriors run on **rage**: you get it by hitting and getting hit, and it fades out of combat.
+Stances are on the **stance bar** on top of the number row: click to change. In a fight the keys switch for you: a key whose spell needs another stance switches you there first, press it again to cast. Warriors run on **rage**: you get it by hitting and getting hit, and it fades out of combat.
 
 Before you go: **Ctrl W** Battle Shout.
 
 ## Arms (Battle Stance, levelling)
 
-1. **Before:** **1** Battle Stance, **Ctrl W** Battle Shout.
+1. **Before:** click Battle Stance, **Ctrl W** Battle Shout.
 2. **Open:** **C** Charge (gives rage and stuns briefly); press **C** again in the fight for Bloodrage. Can't charge? **Z** Shoot.
 3. **Loop:**
    - **R** Rend once (bleed).
@@ -19,7 +19,7 @@ Before you go: **Ctrl W** Battle Shout.
 
 ## Protection (Defensive Stance, tank)
 
-1. **Pull:** **Z** Shoot, or **C** (switches you to Battle) → **C** Charge → **2** Defensive.
+1. **Pull:** **Z** Shoot, or **C** (switches you to Battle) → **C** Charge → click Defensive, or **Shift W** (switches you to Defensive).
 2. **Grab them:** **Ctrl T** Thunder Clap and **Ctrl R** Demoralizing Shout on groups.
 3. **Loop:**
    - **T** Shield Slam when ready.
@@ -31,16 +31,16 @@ Before you go: **Ctrl W** Battle Shout.
 
 ## Fury (Berserker Stance)
 
-**3** Berserker, **C** Intercept in (with Bloodrage in the same press once you're fighting), **T** Bloodthirst when ready, **R** Whirlwind, **W** Heroic Strike (or **Q** Cleave on groups), **G** Execute below 20% (else Victory Rush), **A** Pummel to interrupt, **X** Recklessness or Death Wish on hard fights.
+Click Berserker, **C** Intercept in (with Bloodrage in the same press once you're fighting), **T** Bloodthirst when ready, **R** Whirlwind, **W** Heroic Strike (or **Q** Cleave on groups), **G** Execute below 20% (else Victory Rush), **A** Pummel to interrupt, **X** Recklessness or Death Wish on hard fights.
 
 ## In trouble
 
-- **Shift W** Shield Block, **Shift R** Shield Wall (big cooldown).
+- **Shift W** Shield Block, **Shift R** Shield Wall (big cooldown). Both need a shield; outside Defensive the first press switches you there.
 - **Shift Q** Victory Rush right after a kill: a hit that heals you. With the Last Stand talent, this key is Last Stand (extra health for a while).
 - **Shift T** Intimidating Shout: mobs run in fear (mouse over an add to aim it).
-- **Shift G** Berserker Rage: breaks fear.
+- **Shift G** Berserker Rage: breaks fear (outside Berserker the first press switches you there).
 - **V** your racial: Orc Shatter Curse, Troll Rapid Regeneration, Human Will to Survive, Dwarf Stoneform, Undead Will of the Forsaken, Tauren War Stomp.
 
 ## After the fight
 
-Eat. **Ctrl G** Hearthstone home.
+Eat. Hearthstone home (a click: drag it into your click-only room).

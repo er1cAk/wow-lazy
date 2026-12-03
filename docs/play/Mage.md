@@ -33,4 +33,4 @@ Frost slows everything, so mobs rarely reach you.
 
 ## After the fight
 
-Eat and drink your own food and water. **Ctrl G** Hearthstone home.
+Eat and drink your own food and water. Hearthstone home (a click: drag it into your click-only room).

@@ -1,6 +1,6 @@
 # Rogue
 
-**1** Stealth (also on **A**). **2** Blind and **3** Gouge take a mob out of the fight for a moment.
+**1** Stealth (also on **A**): it only stealths you, never takes you out, so a slip while sneaking does nothing. **2** Blind and **3** Gouge take a mob out of the fight for a moment.
 
 Rogues build **combo points** (dots on the target) and spend them. Energy refills fast.
 
@@ -31,4 +31,4 @@ Rogues build **combo points** (dots on the target) and spend them. Energy refill
 
 ## After the fight
 
-Eat. Poisons go on your weapons from your bags. **Ctrl G** Hearthstone home.
+Eat. Poisons go on your weapons from your bags. Hearthstone home (a click: drag it into your click-only room).

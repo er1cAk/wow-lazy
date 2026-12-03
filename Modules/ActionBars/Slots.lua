@@ -3,7 +3,7 @@
 --
 -- Strict keyboard layout (Lib/KeyOrder.lua has the picture): one small keyboard per layer, side by side
 -- (Shift | plain | Ctrl), every key at its own spot.
---   MODES   plain number row    1 2 3 (forms / stances / auras ...), 4 5 your potions
+--   MODES   plain number row    1 2 3 (auras / aspects / totems / pets; a form only from caster form), 4 5 your potions
 --   MAIN    plain top + home    Q W R T, A G; the game swaps it for forms and stances (FORM1-3)
 --   BOTTOM  plain bottom row    Z X C (fight), V B (racials)
 --   SHIFT / CTRL                Q W R T, G for each layer
@@ -35,8 +35,8 @@ ns.ActionBars = {
   SLOT = SLOT,
   FRAME = FRAME,
 
-  -- /lazy bars empties only what it fills: the keys this character's plan names (in every form), the
-  -- racial keys and Ctrl G, so nothing from an older plan stays behind. Every other key is yours: what
+  -- /lazy bars empties only what it fills: the keys this character's plan names (in every form) and the
+  -- racial keys, so nothing from an older plan stays behind. Every other key is yours: what
   -- you put there stays. On the grid bars below, spots without a key (E S D F, the 6th column) are kept
   -- empty, so the bars stay a picture of the keyboard. Set CLEAR_FIRST to false to empty nothing.
   CLEAR_FIRST = true,
@@ -46,13 +46,21 @@ ns.ActionBars = {
   ITEM_BARS = { SLOT.ITEMS_SHIFT, SLOT.ITEMS_CTRL },
   BAR_SIZE = 12,
 
-  -- Forms and stances live on the number row (keys 1 2 3), so the game's own stance bar is a duplicate.
-  HIDE_STANCE_BAR = true,
-
   CLASSES = {}, -- filled by Classes/*.lua, keyed by class token (DRUID, WARRIOR, ...)
   RACES = {},   -- filled by Races/*.lua, keyed by upper-case race token (TAUREN, SCOURGE, ...)
   SPELLS = {},  -- filled by Spells/*.lua (generated from the game's data): every spell each class can learn
-  ITEMS = {     -- items Lazy places: bar, key, itemID
-    { bar = SLOT.CTRL, kind = "mod", key = "G", item = 6948 }, -- Hearthstone (Ctrl+G)
+
+  -- What older versions of Lazy put on keys it no longer fills. Taken off once per character if it's
+  -- still there and the key isn't Lazy's any more; anything else you put on those keys stays. Add an
+  -- entry and raise RETIRED_VERSION when a key stops being Lazy's.
+  -- The keyboard is for fighting (Erik): switching form or stance on purpose and the Hearthstone are
+  -- clicks (the game's stance bar, your click-only room).
+  RETIRED_VERSION = 1,
+  RETIRED = {
+    { bar = SLOT.CTRL, kind = "mod", keys = { "G" }, items = { [6948] = "Hearthstone" } },
+    { bar = SLOT.MODES, kind = "numbers", keys = { "1", "2", "3" }, spells = {
+      "Battle Stance", "Defensive Stance", "Berserker Stance", "Cat Form", "Bear Form", "Dire Bear Form",
+      "Moonkin Form", "Travel Form", "Aquatic Form", "Shadowform", "Stealth", "Aspect of the Cheetah",
+    } },
   },
 }
